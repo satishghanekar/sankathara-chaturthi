@@ -1,5 +1,7 @@
 // Interactions: what readers do, checked in every browser engine (and on phone emulation for @mobile).
 import { test, expect } from "@playwright/test";
+import jsQR from "jsqr";
+import { PNG } from "pngjs";
 import { openSite, settle, SETUPS, PREFS_KEY, tapMore, buildAll, readText, settingsTab, langMismatches, axeEveryTheme, noViolations } from "./helpers.mjs";
 
 const prefs = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), PREFS_KEY);
@@ -271,6 +273,25 @@ test("Share opens App, Share, QR, Print and Help, and closes cleanly @mobile", a
   await expect(page.locator("#tmb")).toBeFocused();
   // the home card has no buttons of its own any more
   await expect(page.locator("#home #shr")).toHaveCount(0);
+});
+
+// The QR code has the Home button's Ganesha in its middle (tests/tools/qr.mjs): a phone's camera must still read it,
+// large on the QR pop-up and small, as on the printout's closing page
+test("The QR code with Ganesha in its middle still reads as the site's address, large and small", async ({ page }) => {
+  await openSite(page, SETUPS.english);
+  await tapMore(page, "#qrb");
+  const q = page.locator("#qrm .qri svg");
+  await expect(q).toBeVisible();
+  await expect(q.locator("g path")).toHaveCount(8); // Ganesha's lines, from #ash
+  for (const size of [300, 120]) {
+    await page.evaluate((size) => {
+      const s = /** @type {SVGElement} */ (document.querySelector("#qrm .qri svg"));
+      s.style.width = s.style.height = size + "px";
+    }, size);
+    const png = PNG.sync.read(await q.screenshot());
+    const read = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+    expect(read && read.data, `read at ${size}px`).toBe("https://sankathara-chaturthi.pages.dev/?add");
+  }
 });
 
 // Print is a choice in the Share menu on every screen (Satish, 2026-11-13): like the others it closes the menu, and
