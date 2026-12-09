@@ -1,0 +1,33 @@
+{
+ "categories": [
+  {
+   "id": "book",
+   "name": {
+    "mr": "छापील पुस्तिका",
+    "en": "Printed Book"
+   }
+  }
+ ],
+ "pdfs": [
+  {
+   "id": "book-devanagari",
+   "file": "pdfs/sankatahara-chaturthi.pdf",
+   "title": "संकटहर चतुर्थी (देवनागरी)",
+   "titleEn": "Sankatahara Chaturthi (Devanagari)",
+   "category": "book",
+   "language": "mr",
+   "pages": 28,
+   "size": 1480310
+  },
+  {
+   "id": "book-english",
+   "file": "pdfs/sankatahara-chaturthi-en.pdf",
+   "title": "संकटहर चतुर्थी (इंग्रजी अक्षरांत)",
+   "titleEn": "Sankatahara Chaturthi (English letters)",
+   "category": "book",
+   "language": "en",
+   "pages": 31,
+   "size": 1433412
+  }
+ ]
+}

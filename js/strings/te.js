@@ -386,6 +386,8 @@ export default {
     print: "ముద్రించు",
     home: "ముఖపుట",
     library: "సంగ్రహం",
+    chants: "పాఠాలు",
+    books: "పుస్తకాలు",
     smaller: " చిన్నది",
     larger: " పెద్దది",
     allSettings: "అన్ని సెట్టింగ్‌లు",
@@ -402,6 +404,11 @@ export default {
     name: "తెలుగు",
   },
   // The Sankashti line on Home, its place and its dates (js/features/sankashti.js)
+  // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)
+  pdfs: {
+    saved: "ఈ ఫోన్‌లో సేవ్ అయింది",
+    online: "ఆన్‌లైన్‌లో మాత్రమే",
+  },
   sankashti: {
     /** @param {number} wd @param {number} d @param {number} m @param {number} y */
     day: function (wd, d, m, y) {

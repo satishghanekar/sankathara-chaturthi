@@ -366,6 +366,8 @@ export default {
     print: "प्रिंट",
     home: "मुख्यपृष्ठ",
     library: "संग्रह",
+    chants: "पाठ",
+    books: "पोथी",
     smaller: " लहान",
     larger: " मोठे",
     allSettings: "सर्व सेटिंग्ज",
@@ -379,6 +381,11 @@ export default {
   },
   language: {
     name: "मराठी",
+  },
+  // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)
+  pdfs: {
+    saved: "या फोनवर जतन",
+    online: "फक्त ऑनलाइन",
   },
   sankashti: {
     /** @param {number} wd @param {number} d @param {number} m @param {number} y */

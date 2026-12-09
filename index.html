@@ -8,7 +8,7 @@
 <title>Sankathara Chaturthi</title>
 <meta name="theme-color" content="#7b1113">
 <!-- The site version: the offline copy's name. Change it here and in sw.js on a new release -->
-<meta name="version" content="aarti-v1.34.0">
+<meta name="version" content="aarti-v1.35.0">
 <!-- Fonts are served from this site (fonts/), so nothing is fetched from Google and they work offline -->
 <link rel="preload" href="fonts/tiro-marathi-devanagari.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/noto-sans-deva-devanagari.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,6 +94,8 @@
 <link rel="modulepreload" href="js/features/session-card.js">
 <link rel="modulepreload" href="js/features/play.js">
 <link rel="modulepreload" href="js/features/youtube.js">
+<link rel="modulepreload" href="js/core/pdfs.js">
+<link rel="modulepreload" href="js/features/pdfs.js">
 <link rel="modulepreload" href="js/features/contents-list.js">
 <link rel="modulepreload" href="js/features/clicks.js">
 <link rel="modulepreload" href="js/features/pinch.js">
@@ -192,10 +194,15 @@
   <!-- Everything but the search box, in a scroll of its own on phones and tablets, so the box below is never inside
        the scroll (an iPhone kept scrolling the list to the box's place at its end) -->
   <div class="libsc">
-  <!-- Back (‹) and the title, as in Nitya Upasana (which has its Chants | Books tabs here too) -->
+  <!-- Back (‹) and the title, as in Nitya Upasana; the tabs Chants | Books (#jtb) take the title's place when
+       content/pdfs.json lists a book (js/features/contents-list.js, js/features/pdfs.js) -->
   <div class="libhd">
     <button type="button" id="jbk"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="sr"><span data-w="page.back">Back</span></span></button>
     <h2 id="jlt"><span data-w="page.library">Library</span></h2>
+    <div id="jtb" role="group" aria-labelledby="jlt" hidden>
+      <button type="button" data-v="texts" aria-pressed="true"><span data-w="page.chants">Chants</span></button>
+      <button type="button" data-v="pdf" aria-pressed="false"><span data-w="page.books">Books</span></button>
+    </div>
   </div>
   <!-- Recent (js/features/search.js rcShow): the last places this person went to from search or from here, newest first,
        while the search box is empty; × takes one away, Clear all of them (Satish, 2026-10-27) -->
@@ -522,7 +529,7 @@
       <h3>Buttons at the top</h3>
       <ul>
         <li><b>Home</b> (Ganesha and title): back to the start. While you read, the title shows the piece on screen (for example <i lang="mr">५. दत्ताची आरती</i>).</li>
-        <li><b>Library</b> (the book in the bottom bar, and at the end of each text): every text under वैदिक मंत्र and आरती, to jump to any of them, or type a few letters of a title or a line in Marathi, English or the letters your texts are shown in to find it. Matching texts come first, under <b>Texts</b>, then the lines inside them, under <b>Lines</b>; while the box is empty, <b>Recent</b> lists the places you went to from search. Plain letters are enough, and spelling is forgiving: <i>sukhakarta</i>, <i>ganpati</i> and <i>vithal</i> find <i>sukhakartā</i>, <i>Ganapati</i> and <i>Vitthal</i>, and a typo in a longer word is forgiven. The matching words are shown in bold; tap a text to open it, or a line to go to that line. On a phone the search box is at the foot of the page, within reach of your thumb; on a computer it is at the top, you can type straight away, and use ↑ ↓ and Enter.</li>
+        <li><b>Library</b> (the book in the bottom bar, and at the end of each text): every text under वैदिक मंत्र and आरती, to jump to any of them, or type a few letters of a title or a line in Marathi, English or the letters your texts are shown in to find it. Matching texts come first, under <b>Texts</b>, then the lines inside them, under <b>Lines</b>; while the box is empty, <b>Recent</b> lists the places you went to from search. Plain letters are enough, and spelling is forgiving: <i>sukhakarta</i>, <i>ganpati</i> and <i>vithal</i> find <i>sukhakartā</i>, <i>Ganapati</i> and <i>Vitthal</i>, and a typo in a longer word is forgiven. The matching words are shown in bold; tap a text to open it, or a line to go to that line. On a phone the search box is at the foot of the page, within reach of your thumb; on a computer it is at the top, you can type straight away, and use ↑ ↓ and Enter. Its <b>Books</b> tab, beside <b>Chants</b>, has the ready-made printed book of the evening, in Devanagari and in English letters: tap one to open it in your phone's PDF viewer, where you can print or share it. A cloud before each shows an arrow while it is online only and a ✓ once it is kept on this phone, to open without internet.</li>
         <li><b>Share</b> (the square with an arrow; the word Share beside it on a computer): a small menu with <b>App</b> (add to your Home Screen), <b>Share</b>, <b>QR</b>, <b>Print</b> (see <i>Print</i> below) and <b>Help</b>.</li>
         <li><b>⚙ Settings:</b> opens as its own page under the top bar; <b>‹</b> (or your phone's Back) returns you to where you were. See below.</li>
         <li>The language (main, second or both) and the dhrupad (once at the top, or after every verse) are under <b>Reading</b> (the sliders) in the bottom bar, and in Settings. In “once” mode, tap <b>↻ ध्रुपद</b> under a stanza to see the refrain; tap anywhere to close it.</li>

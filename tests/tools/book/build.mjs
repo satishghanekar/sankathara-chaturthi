@@ -7,11 +7,14 @@
 // their everyday English lines (EB Garamond, page numbers in digits): npm run book -- en, book-en.docx and book-en.pdf.
 // The contents' page numbers are read back from the PDF (each text's first page has its large title) and, when they
 // changed, the book is built once more with them.
+// The PDF is then copied into the app, content/pdfs/sankatahara-chaturthi.pdf (or -en.pdf), with its pages and size in
+// content/pdfs.json, for the Library's Books tab (js/features/pdfs.js); commit both, with a new version.
 import * as D from "docx";
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { pdfInfo } from "../pdf-info.mjs";
 
 const HERE = new URL("./", import.meta.url);
 const R = new URL("../../../", import.meta.url);
@@ -528,3 +531,18 @@ for (let pass = 1; pass <= 2; pass++) {
   }
   console.log("contents' page numbers updated:", starts.join(", "), "— building again");
 }
+
+// the book in the app (the Library's Books tab): the PDF, and its pages and size in content/pdfs.json
+const inApp = `pdfs/sankatahara-chaturthi${SUFFIX}.pdf`,
+  list = new URL("content/pdfs.json", R);
+mkdirSync(new URL("content/pdfs/", R), { recursive: true });
+copyFileSync(pdf, new URL("content/" + inApp, R));
+const o = JSON.parse(readFileSync(list, "utf8")),
+  entry = o.pdfs.find((p) => p.file === inApp);
+if (!entry) {
+  console.error(`content/pdfs.json has no entry for ${inApp}: add one`);
+  process.exit(1);
+}
+Object.assign(entry, await pdfInfo(inApp));
+writeFileSync(list, JSON.stringify(o, null, 1) + "\n");
+console.log(`In the app: content/${inApp} (${entry.pages} pages, ${entry.size} bytes). Commit it with a new version.`);

@@ -382,6 +382,8 @@ export default {
     print: "ಮುದ್ರಿಸಿ",
     home: "ಮುಖಪುಟ",
     library: "ಸಂಗ್ರಹ",
+    chants: "ಪಾಠ",
+    books: "ಪುಸ್ತಕಗಳು",
     smaller: " ಚಿಕ್ಕದು",
     larger: " ದೊಡ್ಡದು",
     allSettings: "ಎಲ್ಲ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -398,6 +400,11 @@ export default {
     name: "ಕನ್ನಡ",
   },
   // The Sankashti line on Home, its place and its dates (js/features/sankashti.js)
+  // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)
+  pdfs: {
+    saved: "ಈ ಫೋನಿನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+    online: "ಆನ್‌ಲೈನ್ ಮಾತ್ರ",
+  },
   sankashti: {
     /** @param {number} wd @param {number} d @param {number} m @param {number} y */
     day: function (wd, d, m, y) {

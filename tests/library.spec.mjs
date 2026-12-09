@@ -1,7 +1,8 @@
 // The Library (#jump), as in Nitya Upasana (its tests/library.spec.mjs): the search box at the foot of the screen on
 // phones and tablets (at the top on wide screens), each search's best results at the top, and Recent.
 import { test, expect } from "@playwright/test";
-import { openSite, settle, SETUPS } from "./helpers.mjs";
+import { readFileSync } from "node:fs";
+import { openSite, settle, SETUPS, axeEveryTheme, noViolations, settingsTab } from "./helpers.mjs";
 
 // the piece at the top of the screen
 const onPiece = (page) =>
@@ -140,4 +141,134 @@ test("Recent: the places gone to from search, newest first; × takes one away, C
   await page.evaluate(() => document.getElementById("asq").click());
   await page.locator("#rcc").click();
   await expect(page.locator("#rcn")).toBeHidden();
+});
+
+// ---- The Books tab (content/pdfs.json, js/features/pdfs.js), as in Nitya Upasana: the printed book, in Devanagari and
+// in English letters. The PDFs are served as a small sample PDF, so a test never waits on the real ones ----
+const SAMPLE_PDF = readFileSync(new URL("./unit/fixtures/sample.pdf", import.meta.url));
+async function withPdfs(page, list) {
+  if (list) await page.route("**/content/pdfs.json", (r) => r.fulfill({ json: list }));
+  await page.route("**/content/pdfs/**", (r) => r.fulfill({ body: SAMPLE_PDF, contentType: "application/pdf" }));
+}
+
+test("no books listed: the Library has no tabs @mobile", async ({ page }) => {
+  await withPdfs(page, { pdfs: [] });
+  await openSite(page, SETUPS.marathi);
+  await page.locator("#asq").click();
+  await expect(page.locator("#jtb")).toBeHidden();
+  await expect(page.locator("#jlt")).toBeVisible();
+  await expect(page.locator("#jl .pdfg")).toHaveCount(0);
+  await expect(page.locator("#q")).toBeVisible();
+});
+
+test("Chants | Books: the printed book in Devanagari and in English letters, each opening in a new tab; the Library opens on Chants again @mobile", async ({
+  page,
+}) => {
+  await withPdfs(page);
+  await openSite(page, SETUPS.both);
+  await page.locator("#asq").click();
+  const tabs = page.locator("#jtb button");
+  await expect(tabs.nth(0)).toHaveAccessibleName("Chants");
+  await expect(tabs.nth(1)).toHaveAccessibleName("Books");
+  await expect(page.locator("#jtb")).toHaveAccessibleName("Library");
+  await expect(tabs.nth(0)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#jl .pdfg").first()).toBeHidden();
+  // the texts are there as before, before the books
+  await expect(page.locator("#jl .tocg:not(.pdfg)").first()).toBeVisible();
+  // a search shown when the tab changes is cleared
+  await page.locator("#q").fill("sukh");
+  await expect(page.locator("#res li").first()).toBeVisible();
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#q")).toBeHidden();
+  await expect(page.locator("#q")).toHaveValue("");
+  await expect(page.locator("#res li")).toHaveCount(0);
+  await expect(page.locator("#jl .tocg:not(.pdfg)").first()).toBeHidden();
+  // the books' own category, named in both reading languages
+  await expect(page.locator("#jl .pdfg .gh .mr")).toHaveText(["छापील पुस्तिका"]);
+  await expect(page.locator("#jl .pdfg .gh .en")).toHaveText(["Printed Book"]);
+  const links = page.locator("#jl .pdfg a.pdf");
+  await expect(links).toHaveCount(2);
+  await expect(links.locator(".m .en")).toHaveText(["Sankatahara Chaturthi (Devanagari)", "Sankatahara Chaturthi (English letters)"]);
+  await expect(links.nth(0)).toHaveAttribute("href", "content/pdfs/sankatahara-chaturthi.pdf");
+  await expect(links.nth(1)).toHaveAttribute("href", "content/pdfs/sankatahara-chaturthi-en.pdf");
+  // each one's pages and size, from content/pdfs.json
+  await expect(links.locator(".lt .en")).toHaveText([/^28 pages · 1\.\d MB$/, /^31 pages · 1\.\d MB$/]);
+  // a cloud before each title: online only, as none has been opened on this phone yet
+  await expect(links.locator('.pst[data-saved="false"]')).toHaveCount(2);
+  await expect(links.nth(0)).toHaveAttribute("target", "_blank");
+  await expect(links.nth(0)).toHaveAttribute("rel", "noopener");
+  // a book opens in a tab of its own, in the browser's PDF viewer, the Library staying open behind it
+  // (headless Chromium saves a PDF rather than showing it, so the tab never shows it: the new tab asking for it is enough)
+  const [tab, asked] = await Promise.all([
+    page.context().waitForEvent("page"),
+    page.context().waitForEvent("request", (r) => /\/content\/pdfs\/sankatahara-chaturthi-en\.pdf$/.test(r.url())),
+    links.nth(1).click(),
+  ]);
+  expect(asked.frame().page()).toBe(tab);
+  await tab.close();
+  await expect(page.locator("#jump")).toBeVisible();
+  // closed and opened again: on Chants, with the search box
+  await page.locator("#jbk").click();
+  await page.locator("#asq").click();
+  await expect(tabs.nth(0)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#q")).toBeVisible();
+  await expect(page.locator("#jl .pdfg").first()).toBeHidden();
+});
+
+test("the Books tab in Marathi menus @mobile", async ({ page }) => {
+  await withPdfs(page);
+  await openSite(page, SETUPS["marathi-menus"]);
+  await page.locator("#asq").click();
+  await expect(page.locator("#jtb button").nth(0)).toHaveAccessibleName("पाठ");
+  await expect(page.locator("#jtb button").nth(1)).toHaveAccessibleName("पोथी");
+  await page.locator("#jtb button").nth(1).click();
+  await expect(page.locator("#jl .pdfg a.pdf").first()).toHaveAccessibleName(/^संकटहर चतुर्थी \(देवनागरी\)\s*२८ पाने · १\.[०-९] MB\s*, फक्त ऑनलाइन$/);
+});
+
+test("the Books tab follows Kannada letters and English only", async ({ browser }) => {
+  for (const [setup, first] of [
+    ["kannada", "ಸಂಕಟಹರ ಚತುರ್ಥೀ"],
+    ["english", "Sankatahara Chaturthi (Devanagari)"],
+  ]) {
+    const page = await browser.newPage();
+    await withPdfs(page);
+    await openSite(page, SETUPS[setup]);
+    await page.locator("#asq").click();
+    await page.locator("#jtb button").nth(1).click();
+    await expect.poll(() => page.locator("#jl .pdfg a.pdf").first().innerText()).toMatch(new RegExp("^" + first.replace(/[()]/g, "\\$&")));
+    await page.close();
+  }
+});
+
+test("axe: the Books tab, in every theme; 44px tabs", async ({ page }) => {
+  await withPdfs(page);
+  await openSite(page, SETUPS.both);
+  await page.locator("#asq").click();
+  await page.locator("#jtb button").nth(1).click();
+  for (const b of await page.locator("#jtb button").all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await axeEveryTheme(page, "#jump")).toEqual(noViolations());
+});
+
+// The menu language changed in Settings: the tabs and the books' "online only" as after a reload
+test("Marathi menus, changed in Settings: the Books tab as after a reload", async ({ page }) => {
+  await withPdfs(page);
+  await openSite(page, SETUPS.marathi);
+  const library = async () => {
+    await page.locator("#asq").click();
+    await page.locator("#jtb button").nth(1).click();
+    await expect(page.locator("#jl a.pdf .pss").first()).not.toBeEmpty();
+    const t = await page.locator("#jump .libhd, #jl").evaluateAll((es) => es.map((e) => e.textContent.replace(/\s+/g, " ")).join("|"));
+    await page.locator("#jbk").click();
+    return t;
+  };
+  await page.locator("#aa").click();
+  await settingsTab(page, "screen");
+  await page.locator('#su button[data-v="mr"]').click();
+  await page.locator("#xc").click();
+  const live = await library();
+  expect(live).toContain("फक्त ऑनलाइन");
+  await page.reload();
+  await settle(page);
+  expect(live).toEqual(await library());
 });

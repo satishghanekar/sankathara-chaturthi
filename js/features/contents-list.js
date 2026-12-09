@@ -2,11 +2,16 @@
 // Library (#jump): every text by section (वैदिक मंत्र, आरती), with search (js/features/search.js: the box at the foot of
 // the page on phones, and Recent), as in Nitya Upasana. Opened by the book button in the bottom bar (#asq) and at the
 // end of each piece; a title opens its text (js/features/clicks.js), and Back (the button here, the phone's Back, or
-// Escape) returns. Built from the texts themselves (CONTENT, js/text/load.js); Nitya Upasana's Library also has its
-// Books tab and the family's own categories, which this site has not.
+// Escape) returns. Built from the texts themselves (CONTENT, js/text/load.js); Nitya Upasana's Library also has the
+// family's own categories, which this site has not.
+// The tabs, Chants | Books (पाठ | पोथी; #jtb), as in Nitya Upasana, are shown only when content/pdfs.json lists a PDF,
+// beside Back in place of the title (js/features/pdfs.js, which runs first and puts the books at the end of #jl): the
+// Books tab sets data-tab="pdf" on #jump, and the styles (css/13-library.css) show the books' groups in #jl in place of
+// the search box and the texts. The Library opens on Chants each time.
 // One part of the site script; js/main.js runs each part's init() in order. See js/README.md.
 
 import { setJ } from "./overlays.js";
+import { hasPdfs, marks } from "./pdfs.js";
 import { dv, esc, scr as to, scrKey } from "../core/words.js";
 import { menuWords } from "../core/strings.js";
 
@@ -31,6 +36,23 @@ export function clearSearch() {
   if (qq) qq.blur();
 }
 
+/** Texts or PDFs @param {"texts" | "pdf"} v */
+export function libTab(v) {
+  var jp = document.getElementById("jump"),
+    tb = document.getElementById("jtb");
+  if (!jp || !tb) return;
+  if (v === "pdf") {
+    clearSearch();
+    jp.setAttribute("data-tab", "pdf");
+    marks();
+  } else jp.removeAttribute("data-tab");
+  [].forEach.call(tb.querySelectorAll("button"), function (/** @type {HTMLElement} */ b) {
+    b.setAttribute("aria-pressed", String(b.dataset.v === v));
+  });
+  jp.scrollTop = 0;
+  /** @type {HTMLElement} */ (jp.querySelector(".libsc")).scrollTop = 0;
+}
+
 export function init() {
   ul = /** @type {HTMLElement} */ (document.getElementById("jl"));
   var bk = document.getElementById("jbk");
@@ -38,7 +60,19 @@ export function init() {
     bk.onclick = function () {
       setJ(false);
     };
-  ul.innerHTML = listHtml();
+  // the texts before the books, which js/features/pdfs.js has put in already
+  ul.insertAdjacentHTML("afterbegin", listHtml());
+  var tb = document.getElementById("jtb");
+  if (tb && hasPdfs()) {
+    tb.hidden = false;
+    // the tabs take the title's place beside Back; screen readers still hear it
+    var t = document.getElementById("jlt");
+    if (t) t.classList.add("sr");
+    tb.addEventListener("click", function (e) {
+      var b = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest("button[data-v]"));
+      if (b) libTab(b.dataset.v === "pdf" ? "pdf" : "texts");
+    });
+  }
 }
 
 // ---- the Library's list (#jl): one .tocg per section, the markup the styles read (as Nitya Upasana's) ----

@@ -366,6 +366,8 @@ export default {
     print: "છાપો",
     home: "મુખ્ય પાનું",
     library: "સંગ્રહ",
+    chants: "પાઠ",
+    books: "પુસ્તકો",
     smaller: " નાનું",
     larger: " મોટું",
     allSettings: "બધી સેટિંગ્સ",
@@ -382,6 +384,11 @@ export default {
     name: "ગુજરાતી",
   },
   // The Sankashti line on Home, its place and its dates (js/features/sankashti.js)
+  // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)
+  pdfs: {
+    saved: "આ ફોનમાં સાચવ્યું",
+    online: "ફક્ત ઑનલાઇન",
+  },
   sankashti: {
     /** @param {number} wd @param {number} d @param {number} m @param {number} y */
     day: function (wd, d, m, y) {

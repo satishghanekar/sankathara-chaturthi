@@ -18,6 +18,7 @@ import { fillWords, menuWords } from "../core/strings.js";
 import { num, shown, ui } from "../core/words.js";
 import { whoMark } from "./who-sings.js";
 import { playMark } from "./play.js";
+import { pdfLang } from "./pdfs.js";
 
 /** @type {{ y: number, acc: number, hold: number, h: number, show: any }} the tucking bars: the last scroll, the scroll
  * added up, no tucking until, the page height, the timer that brings them back */
@@ -296,7 +297,7 @@ export function apply() {
     e.setAttribute("data-lang", P.lang);
   });
   /** @type {NodeListOf<HTMLElement>} */ (
-    document.querySelectorAll(".bar,#shr,#asc,#none,.libhd,.rch,#spv,#panel,#home > *,#qrm,#terms,#prm,#install-page,#upm,#rsh,#szt,#szr,#fl")
+    document.querySelectorAll(".bar,#shr,#asc,#none,.libhd,.rch,#jtb,#spv,#panel,#home > *,#qrm,#terms,#prm,#install-page,#upm,#rsh,#szt,#szr,#fl")
   ).forEach(function (e) {
     e.setAttribute("data-lang", P.ui);
   });
@@ -351,6 +352,10 @@ export function apply() {
   cardFoldSet();
   // the session's heading and titles follow the reading languages, its words the menu language
   sessionLang();
+  // the Books tab's "online only" / "saved on this phone" (menu language)
+  try {
+    pdfLang();
+  } catch (e) {}
   /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("#st button")).forEach(function (b) {
     b.setAttribute("aria-pressed", String(b.dataset.v === P.th));
   });

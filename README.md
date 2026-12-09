@@ -30,6 +30,7 @@ What a reader sees and can do is described in the site's own **Help** (Share in 
 | `js/main.js` and `js/core/`, `js/text/`, `js/features/` | All the behaviour (settings, dates, search, print, offline…), one file per topic (see `js/README.md`). |
 | `content/texts/` | The texts, one plain-text file each (`aarti-sukhkarta.txt`, …): each line in Marathi/Hindi/Sanskrit with its everyday English line under it, the title and the author line. **Edit the texts here** (see *How to add a text*). |
 | `content/library.json` | The library: the categories (Vedic Chant, Aarti, Stotra, Ashtak, Bhajan), each with its texts' ids in reading order. (The page's language is `index.html`'s `<html lang>` and the code's `PAGE_LANGUAGE`, `js/text/content.js`; when a text has Go to, `js/text/outline.js`'s `OUTLINE`.) The words the site adds to a text (language names, the dhrupad's label, Previous / Next, the credit's words) are the menu words', `text` in `js/strings/`, in each language's own words. Everything about a text is in its own file. Written exactly as in Nitya Upasana, so texts move between the two sites (see *Taking a text from Nitya Upasana*). |
+| `content/pdfs.json`, `content/pdfs/` | The Library's Books tab: the printed book (`sankatahara-chaturthi.pdf` in Devanagari, `sankatahara-chaturthi-en.pdf` in English letters), listed with its titles, its category (its own, named under `categories`), language, pages and size. `npm run book` (in `tests/`) makes each PDF again and writes it and its pages and size here; `npm run pdfs` fills in the pages and size after a PDF is put in by hand. |
 | `content/credits.json` | Who and what the texts come from, each written once, as in Nitya Upasana: the people (their name in Marathi and English, their time, their English Wikipedia page) and the sources. A text's header names them by their key. |
 | `content/wiki.json` | Written by `npm run wiki` (in `tests/`), never by hand, as in Nitya Upasana: each page a person or source links to, by the name the links use, with its title on each Wikipedia the site opens. The site never asks Wikipedia anything itself. |
 | `content/routines.json` | The routine Home lists, written as in Nitya Upasana: `{"evening": {"mode": "fixed", "texts": […]}}` (and `morning`, `afternoon` when they have texts; a session with none is not shown). A session is read in the order it lists its texts, which may differ from the Library's (the checks hold it to texts of the Library, each once). The reading page's sections (वैदिक मंत्र, आरती), their order and the piece numbers come from `content/library.json`, as in Nitya Upasana. |
@@ -58,9 +59,13 @@ To watch a publish: Cloudflare dashboard → **Workers & Pages** → **sankathar
 ## The printed book
 
 Besides the app's own Print, there is a ready-made printed book (पुस्तिका) of the evening's texts, in Devanagari and in
-English letters, half-letter pages, as a Word file and a PDF: `cd tests && npm run book` (Devanagari) or
-`npm run book -- en` (English), on a Mac with Word. It is made from the texts in `content/texts/`, so make it again after
-a text changes. `tests/README.md` says how it works.
+English letters, half-letter pages, as a Word file and a PDF. Both PDFs are in the app: Library → **Books** (पोथी)
+opens one in the phone's own PDF viewer, to print or share, and keeps it on the phone once opened.
+
+To make them again: `cd tests && npm run book` (Devanagari) and `npm run book -- en` (English), on a Mac with Word.
+Each writes its Word file and PDF to `tests/tools/book/out/`, and copies the PDF into the app (`content/pdfs/`, its
+pages and size in `content/pdfs.json`). They are made from the texts in `content/texts/`, so make them again after a text
+changes and publish them with a new version. `tests/README.md` says how it works.
 
 ## Making a change by hand
 

@@ -2,9 +2,10 @@
    Part 12 of 14 of the site styles. index.html loads the parts in number order, and the order
    matters: a later rule for the same element refines an earlier one (see css/README.md).
    Nitya Upasana's 13-library.css, the parts this site has: the search results' groups (texts, then lines), the search
-   box at the foot of the Library on phones (#qbar), Recent (#rcn) and the list following the text size. Left out: its
-   Books tab, its categories sheet, and its "Library beside Home" desktop. The rest of the Library's look is in the
-   same files as in Nitya (02, 03, 06, 07, 08, 10 and 99). Built by js/features/contents-list.js and js/features/search.js.
+   box at the foot of the Library on phones (#qbar), Recent (#rcn), the list following the text size, and the tabs
+   Chants | Books (#jtb) with the books (.pdfg in #jl: the printed book). Left out: its categories sheet, and its
+   "Library beside Home" desktop. The rest of the Library's look is in the same files as in Nitya (02, 03, 06, 07, 08,
+   10 and 99). Built by js/features/contents-list.js, js/features/pdfs.js and js/features/search.js.
 */
 
 /* ==== Search results: texts, then lines (a whole text, by title, id, first line or category, before the lines) ==== */
@@ -307,4 +308,71 @@
   #jl #lbr {
     column-span: all;
   }
+}
+
+/* ==== Chants | Books, पाठ | पोथी (#jtb, js/features/contents-list.js), as in Nitya Upasana: shown only when the
+   Library has books (content/pdfs.json), the look of Settings' tabs (#spv, 09-settings-page.css), beside Back in the
+   Library's top row. The Books tab (data-tab="pdf" on #jump) shows the books in place of the search and the texts ==== */
+#jtb {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--hdrt);
+}
+#jtb[hidden],
+#jump[data-tab="pdf"] #qbar,
+#jump[data-tab="pdf"] #rcn,
+#jump[data-tab="pdf"] #q,
+#jump[data-tab="pdf"] #none,
+#jump[data-tab="pdf"] #res,
+#jump[data-tab="pdf"] #jl > :not(.pdfg),
+#jump:not([data-tab="pdf"]) #jl > .pdfg {
+  display: none;
+}
+#jtb button {
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font: 400 var(--fz-m)/1.2 var(--lat);
+  cursor: pointer;
+}
+#jtb[data-lang="mr"] button {
+  font-family: var(--body);
+}
+#jtb button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+#jtb button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+/* A book's cloud, before its title (js/features/pdfs.js marks()): online only, muted; saved on this phone, in the
+   accent colour. In the number's place, so the titles line up as the texts' do */
+#jl .tocg ol.toc .pst {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: -4px;
+  color: var(--muted);
+}
+#jl .tocg ol.toc .pst[data-saved="true"] {
+  color: var(--accent);
+}
+#jl .tocg ol.toc .pst svg {
+  display: block;
+}
+/* (no search box under the books: room at the end of the list for the phone's home bar instead) */
+:root:not([data-rail="1"]) #jump[data-tab="pdf"] .libsc {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
 }

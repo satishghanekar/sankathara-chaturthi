@@ -47,11 +47,14 @@ test("every file in js/parts.js exists", () => {
 });
 
 test("js/parts.js lists the texts in content/library.json, so every text is kept for offline use", () => {
+  // and the list of the Library's books (content/pdfs.json), not the books themselves (each is kept once opened), as in
+  // Nitya Upasana
   expect(parts.content).toEqual([
     "content/library.json",
     "content/wiki.json",
     "content/credits.json",
     "content/routines.json",
+    "content/pdfs.json",
     ...IDS.map((id) => "content/texts/" + id + ".txt"),
   ]);
   for (const f of parts.content) expect(parts.all).toContain(f);
@@ -108,8 +111,9 @@ test("the scripts, styles and page stay within their size budget", () => {
   // recording, and its word in five languages, 258.08 KB then; 270 KB since 2026-11-26:
   // Play mode, js/features/play.js, js/features/youtube.js and js/core/play-queue.js, and its words in five languages,
   // 268.63 KB then; 272 KB since 2026-12-09: Play in the app as a setting (#168) and the Vighneshvara Ashtottara's file
-  // in js/parts.js, 270.26 KB then on a Mac)
-  expect(gz([...parts.scripts, ...parts.modules]), "scripts, gzip bytes").toBeLessThanOrEqual(272_000);
+  // in js/parts.js, 270.26 KB then on a Mac; 277 KB since 2026-12-09: as in Nitya Upasana, the Library's Books tab with
+  // the printed book, js/core/pdfs.js and js/features/pdfs.js, and its words in five languages, 276.08 KB then on a Mac)
+  expect(gz([...parts.scripts, ...parts.modules]), "scripts, gzip bytes").toBeLessThanOrEqual(277_000);
   // (58.5 KB since 2026-11-11: the symbols' face and the chosen script's at the head of every font list, Traditional's
   // English and bold faces, as in Nitya Upasana: 58.09 KB then on a Mac; 60.5 KB since 2026-11-13: the bars as floating
   // pills, css/16-floating-bars.css, as in Nitya Upasana: 59.95 KB then; 62 KB since
@@ -134,8 +138,9 @@ test("the scripts, styles and page stay within their size budget", () => {
   // since 2026-11-20: the maker's line with Contact and Terms of use, and the Terms dialog, 22.68 KB then; 24 KB since
   // 2026-11-21: the welcome's two steps and Help on them, 23.4 KB then; 25 KB since 2026-11-24: as in Nitya Upasana, who
   // sings, the pill's singing choices with their drawings and the Reading sheet's rows, 24.2 KB then)
-  // 25.5 KB since 2026-12-09: the QR code at the highest error correction, with Ganesha in its middle (tools/qr.mjs)
-  expect(gz(["index.html"]), "index.html, gzip bytes").toBeLessThanOrEqual(25_500);
+  // 25.5 KB since 2026-12-09: the QR code at the highest error correction, with Ganesha in its middle (tools/qr.mjs);
+  // 26 KB since 2026-12-09: the Library's tabs Chants | Books and Help on the printed book, 25.64 KB then
+  expect(gz(["index.html"]), "index.html, gzip bytes").toBeLessThanOrEqual(26_000);
 });
 
 // The Content-Security-Policy in _headers (Cloudflare Pages sends it; tests/serve.mjs too, so every test runs under it):

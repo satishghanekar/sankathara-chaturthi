@@ -19,7 +19,8 @@
     "print-pages": "node tools/print-pages.mjs",
     "safari-print": "node tools/safari-print.mjs",
     "sizes": "node tools/download-size.mjs",
-    "book": "node tools/book/build.mjs"
+    "book": "node tools/book/build.mjs",
+    "pdfs": "node tools/pdf-info.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

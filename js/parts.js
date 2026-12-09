@@ -75,6 +75,8 @@ var SITE_PARTS = (function () {
     "features/session-card",
     "features/play",
     "features/youtube",
+    "core/pdfs",
+    "features/pdfs",
     "features/contents-list",
     "features/clicks",
     "features/pinch",
@@ -101,12 +103,14 @@ var SITE_PARTS = (function () {
   });
   // The texts: the library (the reading page's sections, each with its texts), the site's settings and the evening
   // routine, then one file per text, as listed in content/library.json (js/text/load.js reads them;
-  // tests/site-files.spec.mjs checks this list against it)
+  // tests/site-files.spec.mjs checks this list against it). The list of the Library's books (pdfs.json) is kept too,
+  // not the PDFs themselves: sw.js keeps each one once it has been opened on the phone.
   var content = [
     "library.json",
     "wiki.json",
     "credits.json",
     "routines.json",
+    "pdfs.json",
     "texts/vedic-chant-atharvashirsha.txt",
     "texts/aarti-sukhkarta.txt",
     "texts/aarti-shendur-laal-chadhayo.txt",
