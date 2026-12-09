@@ -18,12 +18,14 @@
     "sister": "node tools/sister-check.mjs",
     "print-pages": "node tools/print-pages.mjs",
     "safari-print": "node tools/safari-print.mjs",
-    "sizes": "node tools/download-size.mjs"
+    "sizes": "node tools/download-size.mjs",
+    "book": "node tools/book/build.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.64.1",
+    "docx": "^9.16.2",
     "eslint": "^9.39.5",
     "eslint-plugin-compat": "^6.2.1",
     "globals": "^15.15.0",
