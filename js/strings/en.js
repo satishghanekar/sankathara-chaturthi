@@ -377,6 +377,8 @@ export default {
     print: "Print",
     home: "Home",
     library: "Library",
+    chants: "Chants",
+    books: "Books",
     smaller: " smaller",
     larger: " larger",
     allSettings: "All settings",
@@ -393,6 +395,11 @@ export default {
     name: "English",
   },
   // The place and the Sankashti dates, as in Nitya Upasana (js/features/date-card.js: skFmt, the place, its messages)
+  // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)
+  pdfs: {
+    saved: "saved on this phone",
+    online: "online only",
+  },
   sankashti: {
     /** "Tue, Oct 28" (with the year when not this year: "Tue, Oct 28, 2027")
      * @param {number} wd the weekday (0 = Sunday) @param {number} d @param {number} m (0 = January) @param {number} y or 0 */

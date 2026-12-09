@@ -14,21 +14,25 @@ formats already and are sent as they are.
 | --- | ---: | ---: |
 | Fonts | 22 | 1.6 MB |
 | Pictures | 6 | 358 KB |
-| Code | 60 | 211 KB |
-| Styles | 15 | 72 KB |
-| Menu words (every menu language) | 5 | 40 KB |
-| The page | 2 | 24 KB |
-| Texts and calendar data | 20 | 23 KB |
-| **All** | 130 | **2.3 MB** |
+| Code | 66 | 231 KB |
+| Styles | 15 | 77 KB |
+| Menu words (every menu language) | 5 | 44 KB |
+| The page | 2 | 26 KB |
+| Texts and calendar data | 21 | 24 KB |
+| **All** | 137 | **2.3 MB** |
 
 Opening the app again downloads nothing: it opens from the saved copy.
 
 ## A new version
 
 A new version (a new version number in sw.js and index.html) saves a whole fresh copy, every file again except the
-fonts, which never change in place and are copied from the old copy: about 0.7 MB.
+fonts, which never change in place and are copied from the old copy: about 0.8 MB.
 
-Nothing else is downloaded later: every part of the site is in the first download.
+## Only when it is used
+
+| What | Size |
+| --- | --- |
+| A PDF from the Library | 1.4 MB to 1.5 MB each (2 PDFs, 2.9 MB in all), only when it is opened |
 
 ## Making it smaller
 

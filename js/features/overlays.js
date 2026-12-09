@@ -15,7 +15,7 @@ import { mark } from "./bars.js";
 import { fsFlush, spTab, szSet } from "./settings-panel.js";
 import { ovDone, ovPush } from "./history.js";
 import { spSet } from "./languages.js";
-import { clearSearch } from "./contents-list.js";
+import { clearSearch, libTab } from "./contents-list.js";
 
 /**
  * Everything that opens over the page, dialogs first: the first one open in this order is the one on top.
@@ -191,8 +191,9 @@ const PAGES = {
       fsFlush();
     },
     hidden: function () {
-      // the search starts empty next time, with the whole list
+      // the search starts empty next time, with the whole list, on the Chants tab
       clearSearch();
+      libTab("texts");
     },
   },
 };

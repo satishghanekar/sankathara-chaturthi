@@ -6,16 +6,18 @@
 // letters when that is the chosen language. js/main.js waits for this before it starts the other parts;
 // js/core/page.js then builds the pieces where index.html keeps their place (#pieces).
 // It also fetches content/routines.json, the evening routine the home page lists (js/features/session-card.js), at the
-// same time; without it the texts still load and the list is empty.
+// same time; without it the texts still load and the list is empty. And content/pdfs.json, the books the Library's
+// Books tab lists (js/features/pdfs.js); without it the tab is not shown.
 
 import { buildContent } from "./content.js";
 
 /**
- * What was loaded, for the parts that need it after start-up: the library (content/library.json) and the routine
- * (content/routines.json; null when it could not be loaded), as in Nitya Upasana
- * @type {{ library: import("./content.js").Library | null, routine: import("../core/routine.js").Routine | null }}
+ * What was loaded, for the parts that need it after start-up: the library (content/library.json), the routine
+ * (content/routines.json; null when it could not be loaded) and the Library's books (content/pdfs.json, as read; null
+ * without it, and then the Books tab is not shown), as in Nitya Upasana
+ * @type {{ library: import("./content.js").Library | null, routine: import("../core/routine.js").Routine | null, pdfs: unknown }}
  */
-export const loaded = { library: null, routine: null };
+export const loaded = { library: null, routine: null, pdfs: null };
 
 /**
  * @param {string} url
@@ -93,5 +95,14 @@ export function load(words) {
       w.SCR.page();
     });
   });
-  return Promise.all([texts, routine]).then(function () {});
+  // the Library's books (content/pdfs.json), fetched alongside too: the printed book, js/features/pdfs.js
+  var pdfs = json("content/pdfs.json").then(
+    function (/** @type {unknown} */ o) {
+      loaded.pdfs = o;
+    },
+    function (/** @type {unknown} */ e) {
+      console.warn(e);
+    },
+  );
+  return Promise.all([texts, routine, pdfs]).then(function () {});
 }

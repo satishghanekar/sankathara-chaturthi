@@ -1,15 +1,16 @@
 // Service worker: keeps a copy of the site on the phone so it opens without internet.
 // V is the site's version (shown as "v1.2" in Settings → About). It must match <meta name="version"> in index.html; change both on a new release.
-const V = "aarti-v1.34.0";
+const V = "aarti-v1.35.0";
 // The page's styles and scripts, the font files and the pictures to keep: one list for the page and this worker, in js/parts.js
 importScripts("js/parts.js");
 const PARTS = SITE_PARTS.all;
 const FONTS = SITE_PARTS.fonts;
 const IMAGES = SITE_PARTS.images;
 // A new version (a new V) saves a whole fresh copy before it takes over. The font files never change in place, so they
-// are copied from the previous version's saved copy instead of downloaded again. If any file can't be fetched (a weak
-// connection), the install fails and the previous version stays in use until the next launch tries again, so the
-// saved copy is never a mix of two versions and never missing a part; why it failed is kept (NOTE, below).
+// are copied from the previous version's saved copy instead of downloaded again, and so are the books (PDFs) a reader
+// opened when they are unchanged (keepPdfs). If any file can't be fetched (a weak connection), the install fails and
+// the previous version stays in use until the next launch tries again, so the saved copy is never a mix of two
+// versions and never missing a part; why it failed is kept (NOTE, below).
 // Why a new version could not be saved, kept for Settings → About (js/features/offline.js) in a cache of its own: one
 // entry, {v, why}, the version and what failed. An iPhone's home-screen app stayed on 1.73.0 after every update while
 // the site said 1.74.0, and nothing showed why (Satish, 2026-11-18). The next version that installs removes it.
@@ -54,6 +55,10 @@ self.addEventListener("install", (e) => {
     if (bad.length && old.length) throw new Error(bad.map((x) => x.message).join(", "));
     step = "saving the files";
     await Promise.all(res.map((r, i) => (r instanceof Error ? 0 : c.put(new URL(files[i], location.href).href, r))));
+    // the books a reader opened (content/pdfs/, kept once opened: the fetch handler below) come along too, so a new
+    // version doesn't make them download again; never one that can't be checked, and never in the way of the install
+    step = "keeping the books";
+    if (old.length) await keepPdfs(c, old).catch(() => {});
   })();
   // An install that never finishes (Safari's storage can stall) counts as failed after 3 minutes, with what it was doing
   const late = new Promise((_, no) => setTimeout(() => no(new Error(`still ${step} after 3 minutes`)), 180000));
@@ -72,6 +77,24 @@ async function failed(x) {
   const all = await self.clients.matchAll({ includeUncontrolled: true, type: "window" }).catch(() => []);
   for (const w of all) w.postMessage({ updateFailed: V, why });
 }
+// A kept PDF is copied to the new version's copy when the new list (content/pdfs.json, saved just before) still names
+// it at the same size, to the byte, as in Nitya Upasana. A book made again (npm run book) has another size, and
+// tests/unit/pdfs.test.mjs fails until content/pdfs.json says so, so the old one stays behind and the new one is
+// downloaded the next time it is opened.
+async function keepPdfs(c, old) {
+  const list = await c.match(new URL("content/pdfs.json", location.href).href);
+  if (!list) return;
+  for (const p of (await list.json()).pdfs || []) {
+    if (typeof p.file !== "string" || typeof p.size !== "number") continue;
+    const url = new URL("content/" + p.file, location.href).href;
+    for (const k of old) {
+      const m = await (await caches.open(k)).match(url);
+      if (!m) continue;
+      if ((await m.clone().blob()).size === p.size) await c.put(url, m);
+      break;
+    }
+  }
+}
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches
@@ -83,8 +106,9 @@ self.addEventListener("activate", (e) => {
 // Same-site files come from the saved copy of this version whenever it has them, at once and without asking the
 // network: the page opens as fast as the phone can read it, with or without internet. Nothing is downloaded again
 // until a new version is published (sw.js changes, and the install above saves the new copy; the page in use keeps
-// running and the next launch opens the new version). A file not saved yet (a first visit still saving) is fetched
-// and then kept.
+// running and the next launch opens the new version). A file not saved yet (a first visit still saving, a book from
+// the Library's Books tab) is fetched and then kept; a book is kept once opened and from then on always opened from
+// the phone (the Books tab marks the ones kept, js/features/pdfs.js).
 // "Check for updates" (js/features/offline.js) marks its requests ?fresh (Safari's worker never sees a request's cache
 // mode), and the page saving missing files asks with cache 'reload': those go straight to the network.
 // Nothing here may leave the page waiting: if the saved copy can't be read within 2 s, or anything
@@ -102,7 +126,9 @@ self.addEventListener("fetch", (e) => {
   let done;
   const bg = new Promise((res) => (done = res));
   e.waitUntil(bg);
-  const nav = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);
+  // A PDF from the Library (content/pdfs/) opens in the browser's own viewer: it is a file, never the page
+  const pdf = /\.pdf$/i.test(u.pathname);
+  const nav = !pdf && (r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname));
   const key = nav ? new URL("./", location.href).href : u.origin + u.pathname;
   const go = async () => {
     const c = await wait(caches.open(V), 2000);
@@ -122,6 +148,11 @@ self.addEventListener("fetch", (e) => {
       const h = await wait(c.match("./", { ignoreSearch: true }), 2000);
       if (h) return h;
     }
+    if (pdf)
+      return new Response(
+        "ही पीडीएफ अजून या फोनवर जतन झालेली नाही: इंटरनेट असताना एकदा उघडा.\nThis PDF is not saved on this phone yet: open it once with internet.",
+        { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } },
+      );
     return new Response("Offline", { status: 503 });
   };
   e.respondWith(
