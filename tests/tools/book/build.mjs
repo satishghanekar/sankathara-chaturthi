@@ -3,7 +3,8 @@
 // Shivanjali book is; the three bhajans without who sings, each line once; a footer on every page with the text's name
 // and credit and the page number in Devanagari; a contents page with page numbers and no sections; the Vighneshvara
 // Ashtottara two names a line, just before the first aarti; no leading spaces; no closing page.
-// Run from tests/: npm run book. It writes tools/book/out/book.docx and book.pdf.
+// Run from tests/: npm run book. It writes tools/book/out/book.docx and book.pdf. The English book, the same texts in
+// their everyday English lines (EB Garamond, page numbers in digits): npm run book -- en, book-en.docx and book-en.pdf.
 // The contents' page numbers are read back from the PDF (each text's first page has its large title) and, when they
 // changed, the book is built once more with them.
 import * as D from "docx";
@@ -20,27 +21,63 @@ const file = (name) => readFileSync(new URL(name, HERE));
 const { parseText } = await import(new URL("js/text/format.js", R).href);
 const J = (f) => JSON.parse(readFileSync(new URL("content/" + f, R), "utf8"));
 const credits = J("credits.json");
+const EN = process.argv[2] === "en";
+const SUFFIX = EN ? "-en" : "";
+// the book's own words in each language
+const W = EN
+  ? {
+      om: "|| Om Gam Ganapataye Namah ||",
+      title: "Sankatahara Chaturthi",
+      kinds: "Mantra · Stotra · Bhajan · Aarti",
+      contents: "Contents",
+      page: "Page",
+      dhrupad: "Dhrupad: ",
+      times3: "3 times",
+      singer: "Singer: Jagjit Singh (Shri Ganesh, 2005)",
+      cover: "Shri Ganesha and the fifteen phases of the moon",
+      rule: "ornament",
+    }
+  : {
+      om: "॥ ॐ गं गणपतये नमः ॥",
+      title: "संकटहर चतुर्थी",
+      kinds: "मंत्र · स्तोत्र · भजन · आरती",
+      contents: "अनुक्रम",
+      page: "पान",
+      dhrupad: "ध्रुपद : ",
+      times3: "३ वेळा",
+      singer: "गायक : जगजीत सिंह (श्री गणेश, २००५)",
+      cover: "श्री गणेश आणि चंद्राच्या पंधरा कला",
+      rule: "नक्षी",
+    };
+// a line's end marks and a stanza's number, as each language writes them
+const END = EN ? /\s*\|{1,2}\s*$/ : /\s*[।॥]\s*$/;
+const BAR = EN ? "||" : "॥";
 
 // the evening's texts in the routine's order, the Ashtottara moved to just before the first aarti
 const ASHTOTTARA = "stotra-vighneshvara-ashtottara-shatanamavali";
 const ids = J("routines.json").evening.texts.filter((x) => x !== ASHTOTTARA);
 ids.splice(ids.indexOf("aarti-sukhkarta"), 0, ASHTOTTARA);
 
-const dn = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+const dn = (n) => (EN ? String(n) : String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]));
 const MAROON = "7B1113",
   GOLD = "8A6320",
   INK = "1F1714",
   CREAM = "FBF3E2";
-const FONT = { mr: "Tiro Devanagari Marathi", hi: "Tiro Devanagari Hindi", sa: "Tiro Devanagari Sanskrit", head: "Tiro Devanagari Marathi" };
-const FONT_FILES = [
-  ["TiroDevanagariMarathi-Regular.ttf", FONT.mr],
-  ["TiroDevanagariHindi-Regular.ttf", FONT.hi],
-  ["TiroDevanagariSanskrit-Regular.ttf", FONT.sa],
-];
+const FONT = EN
+  ? { mr: "EB Garamond", hi: "EB Garamond", sa: "EB Garamond", en: "EB Garamond", head: "EB Garamond" }
+  : { mr: "Tiro Devanagari Marathi", hi: "Tiro Devanagari Hindi", sa: "Tiro Devanagari Sanskrit", head: "Tiro Devanagari Marathi" };
+const FONT_FILES = EN
+  ? [["EBGaramond-Regular.ttf", "EB Garamond"]]
+  : [
+      ["TiroDevanagariMarathi-Regular.ttf", FONT.mr],
+      ["TiroDevanagariHindi-Regular.ttf", FONT.hi],
+      ["TiroDevanagariSanskrit-Regular.ttf", FONT.sa],
+    ];
+const LANG = EN ? "en-US" : "mr-IN";
 const C = D.AlignmentType;
 const f = (n) => ({ ascii: n, hAnsi: n, cs: n, eastAsia: n });
 const run = (text, font, pt, color = INK) =>
-  new D.TextRun({ text, font: f(font), size: Math.round(pt * 2), color, language: { value: "mr-IN", bidirectional: "mr-IN" } });
+  new D.TextRun({ text, font: f(font), size: Math.round(pt * 2), color, language: { value: LANG, bidirectional: LANG } });
 const img = (name, w, h, alt) =>
   new D.ImageRun({ type: "png", data: file(name), transformation: { width: w, height: h }, altText: { name: alt, title: alt, description: alt } });
 const para = (children, o = {}) => new D.Paragraph({ children, alignment: C.CENTER, spacing: { before: 0, after: 0 }, ...o, keepLines: true });
@@ -66,8 +103,9 @@ function rows(orig, max, hard = true) {
   }
   return out.filter(Boolean);
 }
-// the credit in Marathi, as the app writes it (content/credits.json)
+// the credit in Marathi or English, as the app writes it (content/credits.json)
 function credit(raw) {
+  if (EN) return creditEn(raw);
   const m = /^credit: (.*)$/m.exec(raw);
   if (!m) return [];
   const [main, also] = m[1].split(", also ");
@@ -79,6 +117,20 @@ function credit(raw) {
   const p = credits.people[key];
   const out = [role === "author" ? "रचना : " + full(p) : role === "attributed" ? p.name.mr + " यांचे मानले जाते" : "संकलन : " + p.name.mr + " " + (det || "")];
   if (also) out.push(`(अशीही मान्यता : ${credits.people[also].name.mr})`);
+  return out;
+}
+function creditEn(raw) {
+  const m = /^credit: (.*)$/m.exec(raw);
+  if (!m) return [];
+  const [main, also] = m[1].split(", also ");
+  const [who, , det] = main.split(" | ");
+  const [role, key] = who.split(" ");
+  const full = (p) => p.name.en + (p.time ? ` (${p.time.en})` : "");
+  if (role === "traditional") return ["Traditional"];
+  if (role === "source") return [credits.sources[key].name.en + (det ? ` (${det})` : "")];
+  const p = credits.people[key];
+  const out = [role === "author" ? "By " + full(p) : role === "attributed" ? "Attributed to " + p.name.en : "Compiled by " + p.name.en + " " + (det || "")];
+  if (also) out.push(`(also credited to ${credits.people[also].name.en})`);
   return out;
 }
 
@@ -123,6 +175,8 @@ const PT = {
   "aarti-jai-jagdish-hare": 13,
   [ASHTOTTARA]: 13,
 };
+// the English book's own sizes, where its lines run wider or narrower than the Devanagari
+const PT_EN = { "vedic-chant-atharvashirsha": 15, "stotra-ganesha-pancharatnam": 13.5 };
 const BREAK = { "stotra-ganesha-pancharatnam": [4] };
 const WIDE = 6192; // the text width, twips
 const margin = { top: 620, bottom: 700, left: 864, right: 864, header: 300, footer: 380 };
@@ -137,7 +191,7 @@ const texts = ids.map((id, i) => {
 for (const x of texts) {
   if (x.id === "bhajan-vande-ganapati") x.t = { ...x.t, title: "वंदे गणपति विघ्नविनाशन" };
   // the CD names Jagjit Singh as the singer, not the lyricist
-  if (["bhajan-vande-ganapati", "bhajan-ganapati-bappa-morya"].includes(x.id)) x.credit = ["गायक : जगजीत सिंह (श्री गणेश, २००५)"];
+  if (["bhajan-vande-ganapati", "bhajan-ganapati-bappa-morya"].includes(x.id)) x.credit = [W.singer];
   if (!SIMPLE[x.id]) continue;
   const ph = (l) =>
     l
@@ -151,8 +205,42 @@ for (const x of texts) {
     extra = mine.filter((p) => !src.has(p));
   if (lost.length || extra.length) problems.push(`${x.id}: not in the book ${JSON.stringify(lost)}, not in the app ${JSON.stringify(extra)}`);
   x.t.blocks.forEach((b) => b.lines.forEach((l) => printed.push(l.orig)));
-  x.simple = SIMPLE[x.id].map((v, i) => ({ kind: i ? "stanza" : "dhrupad", n: i, lines: v.map((o, k) => ({ orig: o + (k === v.length - 1 ? " ॥" : " ।") })) }));
+  // in English, each phrase as the app's text writes it in its English line
+  const en = new Map();
+  if (EN)
+    x.t.blocks.forEach((b) =>
+      b.lines.forEach((l) => {
+        const a = ph(l.orig),
+          e = l.en
+            .replace(/[¦|]/g, "")
+            .split(",")
+            .map((p) => p.trim())
+            .filter(Boolean);
+        if (a.length === e.length) a.forEach((p, i) => en.set(p, e[i]));
+      }),
+    );
+  const say = (o) => {
+    if (!EN) return o;
+    const out = o.split(",").map((p) => en.get(p.trim()));
+    if (out.includes(undefined)) problems.push(`${x.id}: no English for "${o}"`);
+    return out.join(", ");
+  };
+  const marks = EN ? [" ||", " |"] : [" ॥", " ।"];
+  x.simple = SIMPLE[x.id].map((v, i) => ({
+    kind: i ? "stanza" : "dhrupad",
+    n: i,
+    lines: v.map((o, k) => ({ orig: say(o) + (k === v.length - 1 ? marks[0] : marks[1]) })),
+  }));
 }
+// the English book: every line its English line, every title its English title (the Devanagari kept, src, for the checks)
+if (EN)
+  for (const x of texts)
+    x.t = {
+      ...x.t,
+      title: x.id === "bhajan-vande-ganapati" ? "Vande Ganapati Vighnavinashan" : x.t.titleEn || x.t.title,
+      language: "en",
+      blocks: x.t.blocks.map((b) => ({ ...b, lines: b.lines.map((l) => ({ ...l, src: l.orig, orig: l.en })) })),
+    };
 
 // each line's printed width (twips), measured with the real fonts, so a text's column is centred as one block
 const br = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : { channel: "chrome" });
@@ -175,7 +263,7 @@ async function piece(x) {
   const t = x.simple ? { ...x.t, blocks: x.simple } : x.t,
     { id } = x,
     lang = FONT[t.language] || FONT.mr,
-    pt = PT[id] || PT.default,
+    pt = (EN && PT_EN[id]) || PT[id] || PT.default,
     out = [];
   if (t.layout === "prose") {
     // as in the Shivanjali book: the title between dandas, all black, first lines stepped in, wide even lines, no gaps
@@ -185,7 +273,7 @@ async function piece(x) {
         alignment: C.CENTER,
         keepNext: true,
         spacing: { before: 60, after: 60 },
-        children: [run("॥ " + t.title + " ॥", lang, 22, "000000")],
+        children: [run(BAR + " " + t.title + " " + BAR, lang, 22, "000000")],
       }),
     );
     const paras = [];
@@ -193,7 +281,7 @@ async function piece(x) {
       if (i && b.kind !== "stanza" && b.lines[0].orig === t.blocks[0].lines[0].orig) return; // the book does not repeat भद्रं कर्णेभिः at the end
       let words = b.lines
         .map((l) => {
-          printed.push(l.orig);
+          printed.push(l.src || l.orig);
           return l.orig
             .replace(/¦/g, "")
             .replace(/\s*\/\/\s*/g, " ")
@@ -201,26 +289,28 @@ async function piece(x) {
         })
         .join(" ");
       const join = i === 1 || (b.kind === "stanza" && !b.para && paras.at(-1).kind === "stanza");
-      if (i === 1) words = words.replace(/^॥ /, ""); // the opening शान्तिः runs on after the verse's own ॥
+      if (i === 1) words = words.replace(EN ? /^\|\| / : /^॥ /, ""); // the opening शान्तिः runs on after the verse's own ॥
       if (join) paras.at(-1).s += " " + words;
       else paras.push({ kind: b.kind, s: words });
     });
     // no break inside सग्ंहिता (Word joins ग्ं and ह into a wrong conjunct), nor before a danda or a verse's number
     const nb = (v) =>
-      v
-        .replace(/ग्ं(?=ह)/g, "ग्ं‌")
-        .replace(/ (?=[।॥])/g, " ")
-        .replace(/॥ (?=[०-९])/g, "॥ ")
-        .replace(/^॥ /, "॥ ");
+      EN
+        ? v.replace(/ (?=\|)/g, "\u00a0").replace(/\|\| (?=\d)/g, "||\u00a0")
+        : v
+            .replace(/ग्ं(?=ह)/g, "ग्ं\u200c")
+            .replace(/ (?=[।॥])/g, "\u00a0")
+            .replace(/॥ (?=[०-९])/g, "॥\u00a0")
+            .replace(/^॥ /, "॥\u00a0");
     for (const p of paras) {
-      const short = p.s.startsWith("॥");
+      const short = p.s.startsWith(BAR);
       out.push(
         new D.Paragraph({
           children: [run(nb(p.s), lang, pt, "000000")],
           alignment: short ? C.CENTER : C.LEFT,
           indent: short ? undefined : { firstLine: 480 },
           widowControl: false,
-          spacing: { before: 0, after: 0, line: 690, lineRule: D.LineRuleType.EXACT },
+          spacing: { before: 0, after: 0, line: EN ? 440 : 690, lineRule: D.LineRuleType.EXACT },
         }),
       );
     }
@@ -232,22 +322,28 @@ async function piece(x) {
       alignment: C.CENTER,
       keepNext: true,
       spacing: { before: 120, after: 10 },
-      children: [run(t.title, lang, t.title.length > 20 ? 23 : 26, MAROON)],
+      children: [run(t.title, lang, EN ? (t.title.length > 28 ? 21 : 24) : t.title.length > 20 ? 23 : 26, MAROON)],
     }),
   );
   // who wrote it is in every page's footer, so not under the title as well
-  out.push(para([img("rule.png", 150, 19, "नक्षी")], { keepNext: true, spacing: { before: 30, after: 70 } }));
+  out.push(para([img("rule.png", 150, 19, W.rule)], { keepNext: true, spacing: { before: 30, after: 70 } }));
   const every = !!x.simple || /^refrain: every-verse/m.test(x.raw);
   const asWritten = (!x.simple && /^stanza-numbers: as-written/m.test(x.raw)) || t.layout === "lines";
   const lines = t.layout === "lines";
   const cue = every
     ? t.blocks
         .find((b) => b.kind === "dhrupad")
-        .lines[0].orig.split(/[।,]|॥/)[0]
+        .lines[0].orig.split(EN ? /[|,]/ : /[।,]|॥/)[0]
         .replace(/¦/g, "")
         .trim()
     : "";
   const blocks = [];
+  // in English, a pair of names too wide for the page goes on two rows
+  const tooWide = new Set();
+  if (EN && lines) {
+    const all = t.blocks.flatMap((b) => b.lines.map((l) => l.orig));
+    (await widths(all, lang, pt)).forEach((w, i) => w > WIDE - 500 && tooWide.add(all[i]));
+  }
   t.blocks.forEach((b, bi) => {
     if (b.kind === "note" || b.kind === "dhrupad-repeated" || b.repeated) return;
     const box = b.kind !== "stanza",
@@ -255,16 +351,18 @@ async function piece(x) {
     let bl = b.lines;
     if (id === "aarti-ghalin-lotangan" && box) bl = bl.slice(0, 2); // written three times there: once, and "३ वेळा"
     bl.forEach((l, li) => {
-      printed.push(l.orig);
+      printed.push(l.src || l.orig);
       // a names-list two names a line; the one too long for that, alone
-      const rs = lines ? (l.orig.includes("शैलेन्द्र") ? l.orig.split(/(?<=।) (?=ॐ)/) : [l.orig]) : rows(l.orig, 35);
+      const long = (l.src || l.orig).includes("शैलेन्द्र") || tooWide.has(l.orig);
+      const rs = lines ? (long ? l.orig.split(EN ? /(?<=\|) (?=Om)/ : /(?<=।) (?=ॐ)/) : [l.orig]) : rows(l.orig, EN ? 46 : 35);
       rs.forEach((r, ri) => {
         let s = r;
-        if (li === bl.length - 1 && ri === rs.length - 1 && b.kind === "stanza" && !asWritten) s = s.replace(/\s*[।॥]\s*$/, "") + ` ॥ ${dn(b.n)} ॥`;
-        ls.push({ s });
+        if (li === bl.length - 1 && ri === rs.length - 1 && b.kind === "stanza" && !asWritten) s = s.replace(END, "") + ` ${BAR} ${dn(b.n)} ${BAR}`;
+        // in English, never a "|" or a verse's number alone at the start of a line
+        ls.push({ s: EN ? s.replace(/ (?=\|)/g, "\u00a0").replace(/\| (?=\d)/g, "|\u00a0") : s });
       });
     });
-    if (id === "aarti-ghalin-lotangan" && box) ls.push({ s: "३ वेळा", small: true });
+    if (id === "aarti-ghalin-lotangan" && box) ls.push({ s: W.times3, small: true });
     blocks.push({ b, bi, ls, box });
   });
   // every line from the same edge, the column centred on the page by its widest line
@@ -296,7 +394,7 @@ async function piece(x) {
       const roomy = !!x.simple || ["stotra-ganesha-pancharatnam", "aarti-jai-ganesh-deva"].includes(id);
       const size = roomy ? 12.5 : mid ? 11.5 : 11;
       out.push(
-        para([run("॥  ", lang, size, GOLD), run("ध्रुपद : " + cue + " …", lang, size, MAROON), run("  ॥", lang, size, GOLD)], {
+        para([run(BAR + "  ", lang, size, GOLD), run(W.dhrupad + cue + " …", lang, size, MAROON), run("  " + BAR, lang, size, GOLD)], {
           spacing: { before: roomy || mid ? 110 : 75, after: roomy || mid ? 190 : 115 },
         }),
       );
@@ -312,10 +410,10 @@ await br.close();
 const none = { style: D.BorderStyle.NONE, size: 0, color: "auto" };
 function build(starts) {
   const cover = [
-    para([run("॥ ॐ गं गणपतये नमः ॥", FONT.sa, 13, GOLD)], { spacing: { before: 700, after: 300 } }),
-    para([img("cover.png", 408, 408, "श्री गणेश आणि चंद्राच्या पंधरा कला")]),
-    para([run("संकटहर चतुर्थी", FONT.head, 42, MAROON)], { spacing: { before: 260, after: 60 } }),
-    para([run("मंत्र · स्तोत्र · भजन · आरती", FONT.mr, 14, GOLD)]),
+    para([run(W.om, FONT.sa, 13, GOLD)], { spacing: { before: 700, after: 300 } }),
+    para([img("cover.png", 408, 408, W.cover)]),
+    para([run(W.title, FONT.head, EN ? 36 : 42, MAROON)], { spacing: { before: 260, after: 60 } }),
+    para([run(W.kinds, FONT.mr, 14, GOLD)]),
   ];
   const c = (w, kids, align, pad, under, span) =>
     new D.TableCell({
@@ -328,14 +426,14 @@ function build(starts) {
     });
   // one list in reading order under a gold line, with the page each text starts on
   const contents = [
-    para([run("अनुक्रम", FONT.head, 26, MAROON)], { spacing: { before: 0, after: 20 } }),
-    para([img("rule.png", 150, 19, "नक्षी")], { spacing: { before: 60, after: 80 } }),
+    para([run(W.contents, FONT.head, 26, MAROON)], { spacing: { before: 0, after: 20 } }),
+    para([img("rule.png", 150, 19, W.rule)], { spacing: { before: 60, after: 80 } }),
     new D.Table({
       borders: D.TableBorders.NONE,
       width: { size: WIDE, type: D.WidthType.DXA },
       columnWidths: [800, 4592, 800],
       rows: [
-        new D.TableRow({ cantSplit: true, children: [c(5392, [], C.LEFT, 0, true, 2), c(800, [run("पान", FONT.mr, 11, GOLD)], C.RIGHT, 0, true)] }),
+        new D.TableRow({ cantSplit: true, children: [c(5392, [], C.LEFT, 0, true, 2), c(800, [run(W.page, FONT.mr, 11, GOLD)], C.RIGHT, 0, true)] }),
         ...texts.map(
           (x, i) =>
             new D.TableRow({
@@ -353,7 +451,10 @@ function build(starts) {
   const type = D.SectionType.NEXT_PAGE;
   // the same footer on every inside page: a thin black line, the words below it, the page number in Devanagari
   const lined = (children, words) => ({
-    properties: { page: { ...page, margin: { ...margin, top: 500, bottom: 1240 }, pageNumbers: { formatType: D.NumberFormat.HINDI_NUMBERS } }, type },
+    properties: {
+      page: { ...page, margin: { ...margin, top: 500, bottom: 1240 }, pageNumbers: { formatType: EN ? D.NumberFormat.DECIMAL : D.NumberFormat.HINDI_NUMBERS } },
+      type,
+    },
     footers: {
       default: new D.Footer({
         children: [
@@ -364,7 +465,7 @@ function build(starts) {
               font: f(FONT.mr),
               size: 24,
               color: "000000",
-              language: { value: "hi-IN", bidirectional: "hi-IN" },
+              language: { value: EN ? "en-US" : "hi-IN", bidirectional: EN ? "en-US" : "hi-IN" },
             }),
           ]),
         ],
@@ -373,7 +474,7 @@ function build(starts) {
     children,
   });
   return new D.Document({
-    title: "संकटहर चतुर्थी",
+    title: W.title,
     creator: "",
     description: "",
     fonts: FONT_FILES.map(([a, name]) => ({ name, data: file(a) })),
@@ -385,14 +486,14 @@ function build(starts) {
     },
     sections: [
       { properties: { page, type }, footers: { default: new D.Footer({ children: [para([])] }) }, children: cover },
-      lined(contents, "अनुक्रम"),
+      lined(contents, W.contents),
       ...texts.map((x) => lined(pieces.get(x), [x.t.title, ...x.credit.slice(0, 1)].join(" · "))),
     ],
   });
 }
 
 // every line of every text is in the book (the repeated dhrupads and notes aside)
-const want = texts.flatMap((x) => x.t.blocks.filter((b) => b.kind !== "note").flatMap((b) => b.lines.map((l) => l.orig)));
+const want = texts.flatMap((x) => x.t.blocks.filter((b) => b.kind !== "note").flatMap((b) => b.lines.map((l) => l.src || l.orig)));
 const lost = want.filter((w) => !printed.includes(w));
 if (lost.length) problems.push("lines never printed: " + JSON.stringify(lost));
 if (problems.length) {
@@ -413,10 +514,10 @@ async function startsIn(pdf) {
   return { starts: out, pages: doc.numPages };
 }
 
-const KNOWN = new URL("starts.json", HERE);
+const KNOWN = new URL(`starts${SUFFIX}.json`, HERE);
 let starts = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, "utf8")) : [];
-const docx = new URL("book.docx", OUT),
-  pdf = new URL("book.pdf", OUT);
+const docx = new URL(`book${SUFFIX}.docx`, OUT),
+  pdf = new URL(`book${SUFFIX}.pdf`, OUT);
 for (let pass = 1; pass <= 2; pass++) {
   writeFileSync(docx, await D.Packer.toBuffer(build(starts)));
   execFileSync("bash", [new URL("topdf.sh", HERE).pathname, docx.pathname, pdf.pathname], { stdio: "inherit" });
