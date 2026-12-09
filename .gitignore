@@ -10,3 +10,4 @@ test-results/
 * [0-9]
 tests/safari-prints/
 .DS_Store
+tests/tools/book/out/
