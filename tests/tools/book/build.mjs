@@ -158,25 +158,8 @@ const SIMPLE = {
     ["मांगत तुलसीदास कर जोरे", "बसहिं रामसिय मानस मोरे"],
   ],
 };
-// font sizes (pt) that keep each text to its pages; a block that starts a new page
-const PT = {
-  default: 14,
-  "vedic-chant-atharvashirsha": 16,
-  "stotra-ganesha-pancharatnam": 15,
-  "bhajan-ganapati-bappa-morya": 15,
-  "bhajan-vande-ganapati": 15.5,
-  "bhajan-gaiye-ganapati-jagvandan": 16,
-  "aarti-shankar": 12.5,
-  "aarti-dattatreya": 12.5,
-  "aarti-dnyaneshwar": 12.5,
-  "aarti-vitthal": 12.5,
-  "aarti-ghalin-lotangan": 13,
-  "aarti-jai-ganesh-deva": 16,
-  "aarti-jai-jagdish-hare": 13,
-  [ASHTOTTARA]: 13,
-};
-// the English book's own sizes, where its lines run wider or narrower than the Devanagari
-const PT_EN = { "vedic-chant-atharvashirsha": 15, "stotra-ganesha-pancharatnam": 13.5 };
+// one font size for every text, 14 pt in both books, as the Shivanjali books' Sanskrit (Satish, 2026-12-09)
+const PT = { default: 14 };
 const BREAK = { "stotra-ganesha-pancharatnam": [4] };
 const WIDE = 6192; // the text width, twips
 const margin = { top: 620, bottom: 700, left: 864, right: 864, header: 300, footer: 380 };
@@ -263,7 +246,7 @@ async function piece(x) {
   const t = x.simple ? { ...x.t, blocks: x.simple } : x.t,
     { id } = x,
     lang = FONT[t.language] || FONT.mr,
-    pt = (EN && PT_EN[id]) || PT[id] || PT.default,
+    pt = PT[id] || PT.default,
     out = [];
   if (t.layout === "prose") {
     // as in the Shivanjali book: the title between dandas, all black, first lines stepped in, wide even lines, no gaps
@@ -341,8 +324,15 @@ async function piece(x) {
   // in English, a pair of names too wide for the page goes on two rows
   const tooWide = new Set();
   if (EN && lines) {
-    const all = t.blocks.flatMap((b) => b.lines.map((l) => l.orig));
-    (await widths(all, lang, pt)).forEach((w, i) => w > WIDE - 500 && tooWide.add(all[i]));
+    // measured as printed: the last row of a group with its number after it
+    const all = t.blocks.flatMap((b) => b.lines.map((l, i) => [l.orig, i === b.lines.length - 1 ? ` ${BAR} ${dn(b.n)} ${BAR}` : ""]));
+    (
+      await widths(
+        all.map(([s, n]) => s + n),
+        lang,
+        pt,
+      )
+    ).forEach((w, i) => w > WIDE - 150 && tooWide.add(all[i][0]));
   }
   t.blocks.forEach((b, bi) => {
     if (b.kind === "note" || b.kind === "dhrupad-repeated" || b.repeated) return;
