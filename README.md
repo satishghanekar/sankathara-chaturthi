@@ -55,6 +55,13 @@ The site is hosted on **Cloudflare Pages**, connected to this repository. Every 
 
 To watch a publish: Cloudflare dashboard → **Workers & Pages** → **sankathara-chaturthi** → **Deployments**. The newest deployment should show *Success*.
 
+## The printed book
+
+Besides the app's own Print, there is a ready-made printed book (पुस्तिका) of the evening's texts, in Devanagari and in
+English letters, half-letter pages, as a Word file and a PDF: `cd tests && npm run book` (Devanagari) or
+`npm run book -- en` (English), on a Mac with Word. It is made from the texts in `content/texts/`, so make it again after
+a text changes. `tests/README.md` says how it works.
+
 ## Making a change by hand
 
 ### Option A: on the GitHub website (no software needed)
