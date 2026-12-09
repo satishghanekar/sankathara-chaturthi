@@ -61,7 +61,7 @@ test("Play all: the evening's recordings in turn, the texts with none passed ove
   await openSite(page, ON, { errors });
   const all = page.locator("#play-all");
   await expect(all).toBeVisible();
-  expect(await shown(all)).toBe("Play all 4 of 15 have a recording · the others are skipped");
+  expect(await shown(all)).toBe("Play all 4 of 16 have a recording · the others are skipped");
   // nothing reaches YouTube before a tap
   expect(asked).toEqual([]);
   await all.click();
@@ -154,7 +154,7 @@ test("a video that can't be played is said, and the next one follows @mobile", a
 test("Play mode's words in Marathi menus @mobile", async ({ page }) => {
   await stubYouTube(page);
   await openSite(page, { ...SETUPS["marathi-menus"], yt: 1 });
-  expect(await shown(page.locator("#play-all"))).toBe("सर्व ऐका १५ पैकी ४ रचनांचे रेकॉर्डिंग आहे · बाकीच्या वगळल्या जातील");
+  expect(await shown(page.locator("#play-all"))).toBe("सर्व ऐका १६ पैकी ४ रचनांचे रेकॉर्डिंग आहे · बाकीच्या वगळल्या जातील");
   await page.locator("#play-all").click();
   await expect(page.locator("#play-count")).toHaveText("४ पैकी १ वाजत आहे");
 });

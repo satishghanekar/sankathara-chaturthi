@@ -107,8 +107,9 @@ test("the scripts, styles and page stay within their size budget", () => {
   // languages, 256.1 KB then; 259 KB since 2026-11-26: as in Nitya Upasana, the Listen card at the top of a text with a
   // recording, and its word in five languages, 258.08 KB then; 270 KB since 2026-11-26:
   // Play mode, js/features/play.js, js/features/youtube.js and js/core/play-queue.js, and its words in five languages,
-  // 268.63 KB then)
-  expect(gz([...parts.scripts, ...parts.modules]), "scripts, gzip bytes").toBeLessThanOrEqual(270_000);
+  // 268.63 KB then; 272 KB since 2026-12-09: Play in the app as a setting (#168) and the Vighneshvara Ashtottara's file
+  // in js/parts.js, 270.26 KB then on a Mac)
+  expect(gz([...parts.scripts, ...parts.modules]), "scripts, gzip bytes").toBeLessThanOrEqual(272_000);
   // (58.5 KB since 2026-11-11: the symbols' face and the chosen script's at the head of every font list, Traditional's
   // English and bold faces, as in Nitya Upasana: 58.09 KB then on a Mac; 60.5 KB since 2026-11-13: the bars as floating
   // pills, css/16-floating-bars.css, as in Nitya Upasana: 59.95 KB then; 62 KB since
