@@ -63,17 +63,17 @@
 डिसें.
 ‹ मागील वर्षाच्या तारखा
 सर्व
-१५
+१६
 पूजा
-२
+३
 भजन
 ३
 आरती
 १०
 संध्याकाळ · Evening
-१५ रचना
+१६ रचना
 सर्व ऐका
-१५ पैकी ४ रचनांचे रेकॉर्डिंग आहे · बाकीच्या वगळल्या जातील
+१६ पैकी ४ रचनांचे रेकॉर्डिंग आहे · बाकीच्या वगळल्या जातील
 १.
 गणपत्यथर्वशीर्षोपनिषत्
 Ganapati Atharvashirsha
@@ -95,42 +95,46 @@ Vande Ganapati Vighnavinashan
 Gaiye Ganapati Jagavandan
 हिंदी
 ६.
+श्री विघ्नेश्वराष्टोत्तरशतनामावलिः
+Shri Vighneshvara Ashtottara Shatanamavali
+संस्कृत
+७.
 सुखकर्ता दुःखहर्ता
 Sukhkarta Dukhharta
 मराठी
-७.
+८.
 शेंदुर लाल चढ़ायो
 Shendur Laal Chadhayo
 हिंदी
-८.
+९.
 देवीची आरती
 Devi Aarti
 मराठी
-९.
+१०.
 शंकराची आरती
 Shankar Aarti
 मराठी
-१०.
+११.
 दत्ताची आरती
 Dattatreya Aarti
 मराठी
-११.
+१२.
 ज्ञानेश्वरांची आरती
 Dnyaneshwar Aarti
 मराठी
-१२.
+१३.
 विठ्ठलाची आरती
 Vitthal Aarti
 मराठी
-१३.
+१४.
 घालीन लोटांगण
 Ghalin Lotangan
 मराठी
-१४.
+१५.
 आरती जय गणेश देवा
 Aarti Jai Ganesh Deva
 हिंदी
-१५.
+१६.
 आरती जय जगदीश हरे
 Aarti Jai Jagdish Hare
 हिंदी

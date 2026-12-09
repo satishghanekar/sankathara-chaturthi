@@ -119,6 +119,7 @@ var SITE_PARTS = (function () {
     "texts/aarti-jai-ganesh-deva.txt",
     "texts/aarti-jai-jagdish-hare.txt",
     "texts/stotra-ganesha-pancharatnam.txt",
+    "texts/stotra-vighneshvara-ashtottara-shatanamavali.txt",
     "texts/bhajan-ganapati-bappa-morya.txt",
     "texts/bhajan-vande-ganapati.txt",
     "texts/bhajan-gaiye-ganapati-jagvandan.txt",

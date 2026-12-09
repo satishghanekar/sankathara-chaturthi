@@ -16,6 +16,7 @@ aarti-ghalin-lotangan: none
 aarti-jai-ganesh-deva: none
 aarti-jai-jagdish-hare: none
 stotra-ganesha-pancharatnam: none
+stotra-vighneshvara-ashtottara-shatanamavali: none
 bhajan-ganapati-bappa-morya: none
 bhajan-vande-ganapati: none
 bhajan-gaiye-ganapati-jagvandan: none
