@@ -375,13 +375,24 @@ async function piece(x) {
   const every = !!x.simple || /^refrain: every-verse/m.test(x.raw);
   const asWritten = (!x.simple && /^stanza-numbers: as-written/m.test(x.raw)) || t.layout === "lines";
   const lines = t.layout === "lines";
-  const cue = every
+  const head = every
     ? t.blocks
         .find((b) => b.kind === "dhrupad")
         .lines[0].orig.split(EN ? /[|,]/ : /[।,]|॥/)[0]
         .replace(/¦/g, "")
         .trim()
     : "";
+  // a refrain's first line too long for one cue line (गणपति आज पधारो श्री रामजी की धुन में): its words up to 30 letters
+  let cue = head;
+  if (head.length > 36) {
+    // whole words from the start, stopping at the first that would pass 30 letters
+    const words = head.split(" ");
+    cue = words[0];
+    for (const w of words.slice(1)) {
+      if ((cue + " " + w).length > 30) break;
+      cue += " " + w;
+    }
+  }
   const blocks = [];
   // in English, a pair of names too wide for the page goes on two rows
   const tooWide = new Set();
@@ -425,11 +436,13 @@ async function piece(x) {
       pt,
     );
   const left = Math.max(0, Math.round((WIDE - Math.max(...ws)) / 2));
+  // a names-list's last name alone (॥ १११ ॥) never starts a page: the group before it goes with it
+  const lastAlone = lines && blocks.length > 1 && blocks.at(-1).ls.length === 1 ? blocks.at(-2).bi : -1;
   blocks.forEach(({ b, bi, ls, box }) => {
     const pb = (BREAK[id] || []).includes(bi);
     ls.forEach((l, i) => {
       const end = i === ls.length - 1;
-      const o = { keepNext: !end || (every && b.kind === "stanza"), pageBreakBefore: pb && i === 0, alignment: C.LEFT };
+      const o = { keepNext: !end || bi === lastAlone || (every && b.kind === "stanza"), pageBreakBefore: pb && i === 0, alignment: C.LEFT };
       o.spacing = { before: i === 0 && bi > 0 ? (lines ? 150 : 60) : 0, after: 0, line: lines ? 300 : 252 };
       if (box) {
         const e = { style: D.BorderStyle.SINGLE, size: 8, color: "B98A3A", space: 5 },
@@ -476,7 +489,8 @@ function build(starts) {
       borders: { top: none, left: none, right: none, bottom: under ? { style: D.BorderStyle.SINGLE, size: 6, color: "B98A3A" } : none },
       children: [para(kids, { alignment: align, keepNext: !!under })],
     });
-  // one list in reading order under a gold line, with the page each text starts on
+  // one list in reading order under a gold line, with the page each text starts on; rows close enough for all
+  // twenty texts on one page
   const contents = [
     para([run(W.contents, FONT.head, 26, MAROON)], { spacing: { before: 0, after: 20 } }),
     para([img("rule.png", 150, 19, W.rule)], { spacing: { before: 60, after: 80 } }),
@@ -491,9 +505,9 @@ function build(starts) {
             new D.TableRow({
               cantSplit: true,
               children: [
-                c(800, [run(dn(x.n), FONT.mr, 14.5, GOLD)], C.CENTER, 46),
-                c(4592, [run(x.t.title, FONT.mr, 14.5)], C.LEFT, 46),
-                c(800, [run(starts[i] ? dn(starts[i]) : "", FONT.mr, 14.5)], C.RIGHT, 46),
+                c(800, [run(dn(x.n), FONT.mr, 13.5, GOLD)], C.CENTER, 28),
+                c(4592, [run(x.t.title, FONT.mr, 13.5)], C.LEFT, 28),
+                c(800, [run(starts[i] ? dn(starts[i]) : "", FONT.mr, 13.5)], C.RIGHT, 28),
               ],
             }),
         ),
