@@ -597,7 +597,9 @@ export function createWriter(o) {
       cl = plang() === "both" ? (LEAD === "en" ? "en" : "mr") : plang() === "en" ? "en" : "mr",
       sec = mk("section", "pvclose");
     sec.appendChild(orn("end"));
-    var box = sec.appendChild(mk("div", "pvk pvsrc"));
+    // the list of sources is not one unbreakable block: with twenty texts it is taller than a page turned sideways, so
+    // it runs on between its rows (each kept whole, its heading kept with the first; css/15-print.css)
+    var box = sec.appendChild(mk("div", "pvsrc"));
     box.appendChild(title("h3", "pvsrch", menuWords("print", /** @type {any} */ (window).SCR.k || "mr").sources, menuWords("print", "en").sources));
     // (not a .pvtoc: the contents is the one list of the texts printed)
     var ol = box.appendChild(mk("ol", "pvsl"));
