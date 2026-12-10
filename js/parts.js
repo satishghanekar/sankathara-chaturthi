@@ -34,6 +34,7 @@ var SITE_PARTS = (function () {
     "text/load",
     "text/content",
     "text/format",
+    "text/printed-once",
     "text/outline",
     "core/page",
     "core/state",
