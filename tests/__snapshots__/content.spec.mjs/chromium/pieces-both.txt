@@ -525,7 +525,7 @@ Sankati Pavave Nirvani Rakshave Survarvandana || 3 ||
 Shendur Laal Chadhayo
 ध्रुपद Refrain
 
-जय जय श्री गणराज विद्या सुखदाता ।
+जय जय श्री गणराज विद्यासुखदाता ।
 
 धन्य तुम्हारा दर्शन मेरा मन रमता ।
 
@@ -1802,23 +1802,11 @@ Chorus
 
 गाइये गणपति जगवंदन
 
-गाइये गणपति जगवंदन ॥
-
 Gaiye Ganapati Jagavandan
 
-Gaiye Ganapati Jagavandan ||
+शंकर सुवन भवानी नंदन, ​गाइये गणपति जगवंदन ॥
 
-शंकर सुवन भवानी नंदन
-
-शंकर सुवन भवानी नंदन
-
-गाइये गणपति जगवंदन ॥
-
-Shankar Suvan Bhavani Nandan
-
-Shankar Suvan Bhavani Nandan
-
-Gaiye Ganapati Jagavandan ||
+Shankar Suvan Bhavani Nandan, Gaiye Ganapati Jagavandan ||
 
 सिद्धि सदन गजवदन विनायक
 
@@ -2256,11 +2244,11 @@ Gauri Tanaya Bhalachandra
 
 Gajavadan Atisundaram ||
 
-रुप मनहर तन पिताम्बर
+रूप मनहर तन पीताम्बर
 
 ओंकार लम्बोदरम
 
-रुप मनहर तन पिताम्बर
+रूप मनहर तन पीताम्बर
 
 ओंकार लम्बोदरम ॥
 
