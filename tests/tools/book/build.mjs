@@ -383,7 +383,16 @@ async function piece(x) {
         .trim()
     : "";
   // a refrain's first line too long for one cue line (गणपति आज पधारो श्री रामजी की धुन में): its words up to 30 letters
-  const cue = head.length > 36 ? head.split(" ").reduce((a, w) => (!a || (a + " " + w).length <= 30 ? (a ? a + " " : "") + w : a), "") : head;
+  let cue = head;
+  if (head.length > 36) {
+    // whole words from the start, stopping at the first that would pass 30 letters
+    const words = head.split(" ");
+    cue = words[0];
+    for (const w of words.slice(1)) {
+      if ((cue + " " + w).length > 30) break;
+      cue += " " + w;
+    }
+  }
   const blocks = [];
   // in English, a pair of names too wide for the page goes on two rows
   const tooWide = new Set();
