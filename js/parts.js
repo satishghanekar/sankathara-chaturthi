@@ -127,6 +127,10 @@ var SITE_PARTS = (function () {
     "texts/bhajan-ganapati-bappa-morya.txt",
     "texts/bhajan-vande-ganapati.txt",
     "texts/bhajan-gaiye-ganapati-jagvandan.txt",
+    "texts/bhajan-ganapati-aaj-padharo.txt",
+    "texts/bhajan-tu-sukhkarta.txt",
+    "texts/bhajan-he-gaurinandan.txt",
+    "texts/bhajan-gananayakaya.txt",
   ].map(function (f) {
     return "content/" + f;
   });

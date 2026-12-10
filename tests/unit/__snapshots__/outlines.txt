@@ -20,3 +20,7 @@ stotra-vighneshvara-ashtottara-shatanamavali: none
 bhajan-ganapati-bappa-morya: none
 bhajan-vande-ganapati: none
 bhajan-gaiye-ganapati-jagvandan: none
+bhajan-ganapati-aaj-padharo: none
+bhajan-tu-sukhkarta: none
+bhajan-he-gaurinandan: none
+bhajan-gananayakaya: none
