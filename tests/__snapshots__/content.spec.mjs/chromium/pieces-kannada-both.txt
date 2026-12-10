@@ -525,7 +525,7 @@ Sankati Pavave Nirvani Rakshave Survarvandana || 3 ||
 Shendur Laal Chadhayo
 ಧ್ರುಪದ Refrain
 
-ಜಯ ಜಯ ಶ್ರೀ ಗಣರಾಜ ವಿದ್ಯಾ ಸುಖದಾತಾ ।
+ಜಯ ಜಯ ಶ್ರೀ ಗಣರಾಜ ವಿದ್ಯಾಸುಖದಾತಾ ।
 
 ಧನ್ಯ ತುಮ್ಹಾರಾ ದರ್ಶನ ಮೇರಾ ಮನ ರಮತಾ ।
 
@@ -2256,11 +2256,11 @@ Gauri Tanaya Bhalachandra
 
 Gajavadan Atisundaram ||
 
-ರುಪ ಮನಹರ ತನ ಪಿತಾಮ್ಬರ
+ರೂಪ ಮನಹರ ತನ ಪೀತಾಮ್ಬರ
 
 ಓಂಕಾರ ಲಮ್ಬೋದರಮ
 
-ರುಪ ಮನಹರ ತನ ಪಿತಾಮ್ಬರ
+ರೂಪ ಮನಹರ ತನ ಪೀತಾಮ್ಬರ
 
 ಓಂಕಾರ ಲಮ್ಬೋದರಮ ॥
 
