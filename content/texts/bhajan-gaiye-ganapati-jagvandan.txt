@@ -7,7 +7,7 @@ refrain-blocks: 2
 credit: author tulsidas
 recording: [Jagjit Singh](https://www.youtube.com/watch?v=aASYnk-eaXI&t=15)
 lines: 22
-letters: 788
+letters: 457
 ---
 [1]
 [lead]
