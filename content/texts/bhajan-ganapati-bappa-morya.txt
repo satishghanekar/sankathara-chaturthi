@@ -6,7 +6,7 @@ stanza-numbers: as-written
 credit: source jagjit-singh-shri-ganesh
 recording: [Jagjit Singh](https://www.youtube.com/watch?v=2zOJ9aZR-08&t=10)
 lines: 28
-letters: 1354
+letters: 845
 ---
 [1]
 [lead]
