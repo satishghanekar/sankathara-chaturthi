@@ -712,6 +712,9 @@
     border-bottom: 1pt solid var(--accent);
     color: var(--accent);
     font: 600 13pt/1.3 var(--head);
+    /* kept with the first row of the list, which may run on to a second page */
+    break-after: avoid;
+    page-break-after: avoid;
   }
   #pv .pvsrch .pvsec {
     display: inline;

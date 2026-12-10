@@ -32,6 +32,11 @@ const ADDED = [
   "stotra-ganesha-pancharatnam",
   "bhajan-gaiye-ganapati-jagvandan",
   "stotra-vighneshvara-ashtottara-shatanamavali",
+  // the four bhajans from the group's 2025 list, 2026-12-09
+  "bhajan-ganapati-aaj-padharo",
+  "bhajan-tu-sukhkarta",
+  "bhajan-he-gaurinandan",
+  "bhajan-gananayakaya",
 ];
 const migrated = (C) => ({ ...C, categories: (C.categories || C.groups).map((g) => ({ ...g, pieces: g.pieces.filter((p) => !ADDED.includes(p.text)) })) });
 const allLines = (C) => pieces(C).flatMap((p) => [...(p.refrain ? p.refrain.lines : []), ...p.items.flatMap((i) => i.lines || [])]);
@@ -200,7 +205,8 @@ describe("content checks", () => {
       "stotra-ganesha-pancharatnam",
       "stotra-vighneshvara-ashtottara-shatanamavali",
     ]);
-    expect(ofKind(evening, kinds, "bhajan")).toHaveLength(3);
+    // (seven bhajans since 2026-12-09: the four from the group's 2025 list after the three Jagjit Singh ones)
+    expect(ofKind(evening, kinds, "bhajan")).toHaveLength(7);
     expect(ofKind(evening, kinds, "aarti")[0]).toBe("aarti-sukhkarta");
     expect(["pooja", "bhajan", "aarti"].reduce((n, k) => n + ofKind(evening, kinds, k).length, 0)).toBe(evening.length);
   });

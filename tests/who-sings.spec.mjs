@@ -256,10 +256,11 @@ test("printed in the group view: the key, the chorus stepped in with its rule, t
   expect(await style(pv.locator(".pvl.pvw-lead").first(), "border-inline-start-width")).toBe("0px");
   const tog = pv.locator(".pvl.pvw-together .pvtog");
   await expect(tog.first()).toHaveText("सर्व");
-  // only where together's turn starts: Vande's last stanza sings it six lines running, labelled once
-  expect(await tog.count()).toBe(1);
+  // only where together's turn starts: Vande closes stanzas 2, 3 and 4 together, and its last stanza sings the refrain
+  // three lines running, labelled once
+  expect(await tog.count()).toBe(3);
   // every line of the text is printed, the labels aside
-  expect(await pv.locator(".pvl").count()).toBe(32);
+  expect(await pv.locator(".pvl").count()).toBe(19);
 });
 
 test("printed side by side in the group view: the original's cell steps in on a chorus row @chromium-only", async ({ page }) => {

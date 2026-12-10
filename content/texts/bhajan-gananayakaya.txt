@@ -1,0 +1,73 @@
+id: bhajan-gananayakaya
+title: गणनायकाय गणदेवताय
+title-en: Gananayakaya Ganadevataya
+language: sa
+stanza-numbers: as-written
+credit: traditional
+lines: 27
+---
+[1]
+[lead]
+गणनायकाय गणदेवताय ¦गणाध्यक्षाय धीमहि ।
+Gananayakaya Ganadevataya ¦Ganadhyakshaya Dhimahi |
+गुणशरीराय गुणमण्डिताय ¦गुणेशानाय धीमहि ।
+Gunashariraya Gunamanditaya ¦Guneshanaya Dhimahi |
+[together]
+गुणातीताय गुणाधीशाय ¦गुणप्रविष्टाय धीमहि ।
+Gunatitaya Gunadhishaya ¦Gunapravishtaya Dhimahi |
+एकदंताय वक्रतुण्डाय ¦गौरीतनयाय धीमहि ।
+Ekadantaya Vakratundaya ¦Gauritanayaya Dhimahi |
+गजेशानाय भालचन्द्राय ¦श्रीगणेशाय धीमहि ॥
+Gajeshanaya Bhalachandraya ¦Shriganeshaya Dhimahi ||
+
+[2]
+[lead]
+गानचतुराय गानप्राणाय ¦गानान्तरात्मने ।
+Ganachaturaya Ganapranaya ¦Ganantaratmane |
+गानोत्सुकाय गानमत्ताय ¦गानोत्सुकमनसे ।
+Ganotsukaya Ganamattaya ¦Ganotsukamanase |
+गुरुपूजिताय गुरुदेवताय ¦गुरुकुलस्थायिने ।
+Gurupujitaya Gurudevataya ¦Gurukulasthayine |
+गुरुविक्रमाय गुह्यप्रवराय ¦गुरवे गुणगुरवे ।
+Guruvikramaya Guhyapravaraya ¦Gurave Gunagurave |
+गुरुदैत्यगलच्छेत्रे ¦गुरुधर्मसदाराध्याय ।
+Gurudaityagalachchhetre ¦Gurudharmasadaradhyaya |
+गुरुपुत्रपरित्रात्रे ¦गुरुपाखण्डखण्डकाय ।
+Guruputraparitratre ¦Gurupakhandakhandakaya |
+गीतसाराय गीततत्त्वाय ¦गीतगोत्राय धीमहि ।
+Gitasaraya Gitatattvaya ¦Gitagotraya Dhimahi |
+गूढगुल्फाय गन्धमत्ताय ¦गोजयप्रदाय धीमहि ।
+Gudhagulphaya Gandhamattaya ¦Gojayapradaya Dhimahi |
+[together]
+गुणातीताय गुणाधीशाय ¦गुणप्रविष्टाय धीमहि ।
+Gunatitaya Gunadhishaya ¦Gunapravishtaya Dhimahi |
+एकदंताय वक्रतुण्डाय ¦गौरीतनयाय धीमहि ।
+Ekadantaya Vakratundaya ¦Gauritanayaya Dhimahi |
+गजेशानाय भालचन्द्राय ¦श्रीगणेशाय धीमहि ॥
+Gajeshanaya Bhalachandraya ¦Shriganeshaya Dhimahi ||
+
+[3]
+[lead]
+ग्रन्थगीताय ग्रन्थगेयाय ¦ग्रन्थान्तरात्मने ।
+Granthagitaya Granthageyaya ¦Granthantaratmane |
+गीतलीनाय गीताश्रयाय ¦गीतवाद्यपटवे ।
+Gitalinaya Gitashrayaya ¦Gitavadyapatave |
+गेयचरिताय गायकवराय ¦गन्धर्वप्रियकृते ।
+Geyacharitaya Gayakavaraya ¦Gandharvapriyakrite |
+गायकाधीनविग्रहाय ¦गङ्गाजलप्रणयवते ।
+Gayakadhinavigrahaya ¦Gangajalapranayavate |
+गौरीस्तनन्धयाय ¦गौरीहृदयनन्दनाय ।
+Gauristanandhayaya ¦Gaurihridayanandanaya |
+गौरभानुसुताय ¦गौरीगणेश्वराय ।
+Gaurabhanusutaya ¦Gauriganeshvaraya |
+गौरीप्रणयाय गौरीप्रवणाय ¦गौरभावाय धीमहि ।
+Gauripranayaya Gauripravanaya ¦Gaurabhavaya Dhimahi |
+गोसहस्राय गोवर्धनाय ¦गोपगोपाय धीमहि ।
+Gosahasraya Govardhanaya ¦Gopagopaya Dhimahi |
+[together]
+गुणातीताय गुणाधीशाय ¦गुणप्रविष्टाय धीमहि ।
+Gunatitaya Gunadhishaya ¦Gunapravishtaya Dhimahi |
+एकदंताय वक्रतुण्डाय ¦गौरीतनयाय धीमहि ।
+Ekadantaya Vakratundaya ¦Gauritanayaya Dhimahi |
+गजेशानाय भालचन्द्राय ¦श्रीगणेशाय धीमहि ॥
+Gajeshanaya Bhalachandraya ¦Shriganeshaya Dhimahi ||
