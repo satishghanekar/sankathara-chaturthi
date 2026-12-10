@@ -1,6 +1,6 @@
 // The printed book (पुस्तिका): the evening's texts in Devanagari only, half-letter pages, as a Word file (for Google
 // Docs) and a PDF (Word on a Mac renders it, ./topdf.sh). Satish, 2026-12-08/09: the Atharvashirsha set as the
-// Shivanjali book is; the three bhajans without who sings, each line once; a footer on every page with the text's name
+// Shivanjali book is; the bhajans without who sings, each line once; a footer on every page with the text's name
 // and credit and the page number in Devanagari; a contents page with page numbers and no sections; the Vighneshvara
 // Ashtottara two names a line, just before the first aarti; no leading spaces; no closing page.
 // Run from tests/: npm run book. It writes tools/book/out/book.docx and book.pdf. The English book, the same texts in
@@ -137,7 +137,7 @@ function creditEn(raw) {
   return out;
 }
 
-// the three bhajans without who sings: the dhrupad, then every other line once. Checked below: every phrase of the
+// the bhajans without who sings: the dhrupad, then every other line once. Checked below: every phrase of the
 // app's text is here and nothing else, so a change to a bhajan's file stops the build until this is brought in line.
 const SIMPLE = {
   "bhajan-ganapati-bappa-morya": [
@@ -160,6 +160,59 @@ const SIMPLE = {
     ["मोदक प्रिय मुद मंगल दाता", "विद्या वारिधि बुद्धि विधाता"],
     ["मांगत तुलसीदास कर जोरे", "बसहिं रामसिय मानस मोरे"],
   ],
+  // the four from the group's 2025 list (2026-12-09), each line once in the same way
+  "bhajan-ganapati-aaj-padharo": [
+    ["गणपति आज पधारो श्री रामजी की धुन में"],
+    ["गणपति आज पधारो और रिद्धि सिद्धि लाओ", "सुख आनंद बरसाओ श्री रामजी की धुन में", "रामजी की धुन में, श्री रामजी की धुन में"],
+    ["हनुमंत आज पधारो देवा पवन वेग से आओ", "बल बुद्धि दे जाओ श्री रामजी की धुन में"],
+    ["ब्रम्हाजी पधारो माता ब्रम्हाणी को लाओ", "वेद ज्ञान समझाओ श्री रामजी की धुन में"],
+    ["नारद आज पधारो छम छम, छम कर ताल बजाओ", "नारायण गुण गाओ श्री रामजी की धुन में"],
+    ["प्रेम मगन हो जाओ भक्तो राम नाम गुण गाओ", "सुर मंदिर में आओ श्री रामजी की धुन में"],
+  ],
+  "bhajan-tu-sukhkarta": [
+    ["तू सुखकर्ता तू दुःखहर्ता विघ्न विनाशक मोरया", "संकटी रक्षी शरण तुला मी, गणपती बाप्पा मोरया", "मंगल मूर्ती मोरया । गणपती बाप्पा मोरया"],
+    ["मंगलमूर्ती तू गणनायक, वक्रतुंड तू सिद्धिविनायक", "तुझिया द्वारी आज पातलो, ये इच्छित मज द्याया"],
+    ["तू माता तू पिता जगी या, ज्ञाता तू सर्वस्व जगी या", "पामर मी, स्वर उणे भासती तुझी आरती गाया"],
+    ["तू सकलांचा भाग्य विधाता, तू विद्येचा स्वामी दाता", "ज्ञानदीप उजळून आमुचा निमवी नैराश्याला"],
+  ],
+  "bhajan-he-gaurinandan": [
+    ["हे गौरीनन्दन तुमको वन्दन", "शम्भुसुत गणनायकम", "विघ्न हारक दुख़ निवारक", "गणपती प्रथमेश्वरम", "ओम गं गणपतये नमः"],
+    ["रिद्धि सिद्धी सुख समृद्धि", "सर्व मंगल दायकम"],
+    ["गौरी तनया भालचन्द्रा", "गजवदन अतिसुन्दरम"],
+    ["रुप मनहर तन पिताम्बर", "ओंकार लम्बोदरम"],
+    ["उन्दिर वाहन पद्म आसन", "शान्त मुद्रा मोहितम"],
+    ["ग्यान अतुलित बल असीमित", "अष्टधाम सुशोभितम"],
+    ["शुभ लाभ संग लक्ष्मी सहचर", "वर प्रदायक मङ्गलम"],
+  ],
+  "bhajan-gananayakaya": [
+    [
+      "गणनायकाय गणदेवताय गणाध्यक्षाय धीमहि",
+      "गुणशरीराय गुणमण्डिताय गुणेशानाय धीमहि",
+      "गुणातीताय गुणाधीशाय गुणप्रविष्टाय धीमहि",
+      "एकदंताय वक्रतुण्डाय गौरीतनयाय धीमहि",
+      "गजेशानाय भालचन्द्राय श्रीगणेशाय धीमहि",
+    ],
+    [
+      "गानचतुराय गानप्राणाय गानान्तरात्मने",
+      "गानोत्सुकाय गानमत्ताय गानोत्सुकमनसे",
+      "गुरुपूजिताय गुरुदेवताय गुरुकुलस्थायिने",
+      "गुरुविक्रमाय गुह्यप्रवराय गुरवे गुणगुरवे",
+      "गुरुदैत्यगलच्छेत्रे गुरुधर्मसदाराध्याय",
+      "गुरुपुत्रपरित्रात्रे गुरुपाखण्डखण्डकाय",
+      "गीतसाराय गीततत्त्वाय गीतगोत्राय धीमहि",
+      "गूढगुल्फाय गन्धमत्ताय गोजयप्रदाय धीमहि",
+    ],
+    [
+      "ग्रन्थगीताय ग्रन्थगेयाय ग्रन्थान्तरात्मने",
+      "गीतलीनाय गीताश्रयाय गीतवाद्यपटवे",
+      "गेयचरिताय गायकवराय गन्धर्वप्रियकृते",
+      "गायकाधीनविग्रहाय गङ्गाजलप्रणयवते",
+      "गौरीस्तनन्धयाय गौरीहृदयनन्दनाय",
+      "गौरभानुसुताय गौरीगणेश्वराय",
+      "गौरीप्रणयाय गौरीप्रवणाय गौरभावाय धीमहि",
+      "गोसहस्राय गोवर्धनाय गोपगोपाय धीमहि",
+    ],
+  ],
 };
 // one font size for every text, 14 pt in both books, as the Shivanjali books' Sanskrit (Satish, 2026-12-09)
 const PT = { default: 14 };
@@ -181,8 +234,8 @@ for (const x of texts) {
   if (!SIMPLE[x.id]) continue;
   const ph = (l) =>
     l
-      .replace(/[¦॥।]/g, "")
-      .split(",")
+      .replace(/[¦॥]/g, "")
+      .split(/[,।]/)
       .map((p) => p.trim())
       .filter(Boolean);
   const src = new Set(x.t.blocks.flatMap((b) => b.lines.flatMap((l) => ph(l.orig)))),
@@ -198,8 +251,8 @@ for (const x of texts) {
       b.lines.forEach((l) => {
         const a = ph(l.orig),
           e = l.en
-            .replace(/[¦|]/g, "")
-            .split(",")
+            .replace(/[¦]|\|\|/g, "")
+            .split(/[,|]/)
             .map((p) => p.trim())
             .filter(Boolean);
         if (a.length === e.length) a.forEach((p, i) => en.set(p, e[i]));
@@ -207,8 +260,14 @@ for (const x of texts) {
     );
   const say = (o) => {
     if (!EN) return o;
-    const out = o.split(",").map((p) => en.get(p.trim()));
-    if (out.includes(undefined)) problems.push(`${x.id}: no English for "${o}"`);
+    // (a danda inside a line, as in Tu Sukhkarta's chorus, becomes |)
+    const out = o.split(",").map((p) =>
+      p
+        .split("।")
+        .map((q) => en.get(q.trim()))
+        .join(" | "),
+    );
+    if (out.some((p) => p.includes("undefined"))) problems.push(`${x.id}: no English for "${o}"`);
     return out.join(", ");
   };
   const marks = EN ? [" ||", " |"] : [" ॥", " ।"];
