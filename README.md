@@ -193,8 +193,7 @@ Sukhkarta Dukhharta, Varta Vighnachi |
 | `line-ids` | What each line's id starts with (`s1l`: the lines are `s1l1`, `s1l2`, …, counted as the page shows them, repeated dhrupads included). Without it, the `id` and a dot (`aarti-sukhkarta.1`). |
 | `line-id-exceptions` | Only for the old Vitthal Aarti, whose 4th line has always been `s7l4r`: `s7l4=s7l4r`. |
 | `refrain` | `every-verse`: the `[dhrupad]` is shown once at the top, and after every stanza the app adds the "↻ ध्रुपद" note and the dhrupad again (for the धृ button). `always`: the refrain lines are written inside the stanzas and always shown (today's Dnyaneshwar Aarti). Leave it out for none. |
-| `refrain-blocks` | In a text marked with who sings: how many of its first blocks are its refrain when it is printed (default 1). A printout writes a bhajan as bhajan books do: each line once, no one named, the refrain at the top. |
-| `refrain-lines` | Or, when the first block goes on with the first verse (वंदे गणपति विघ्नविनाशन): how many of its first lines are the refrain when it is printed; the rest of the block prints as verse 1. |
+| `refrain-on-paper` | `after-verses`: a one-line dhrupad that the first verse starts with (आरती ज्ञानराजा) prints with no box at the top, its whole line after each verse (with `refrain: every-verse`). |
 | `solo` | `every-line`, in a text marked with who sings: Solo shows every line as written, the chorus's answers too (वंदे गणपति); without it Solo leaves the chorus's answers out. |
 | `refrain-before-first` | `yes` when the dhrupad is also sung before the first stanza (Vitthal Aarti, Jai Ganesh Deva). |
 | `layout` | `prose` prints the text as running paragraphs, like a booklet (the Atharvashirsha). `lines` sets a Vedic chant line by line, as its booklet does, on screen and paper; a long verse reference (॥ ९.००१.०६ ॥) shows on a phone as just the verse (॥ ६ ॥). |
