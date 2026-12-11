@@ -36,7 +36,6 @@ const W = EN
       kinds: "Mantra · Stotra · Bhajan · Aarti",
       contents: "Contents",
       page: "Page",
-      dhrupad: "Dhrupad: ",
       times3: "3 times",
       singer: "Singer: Jagjit Singh (Shri Ganesh, 2005)",
       cover: "Shri Ganesha and the fifteen phases of the moon",
@@ -48,7 +47,6 @@ const W = EN
       kinds: "मंत्र · स्तोत्र · भजन · आरती",
       contents: "अनुक्रम",
       page: "पान",
-      dhrupad: "ध्रुपद : ",
       times3: "३ वेळा",
       singer: "गायक : जगजीत सिंह (श्री गणेश, २००५)",
       cover: "श्री गणेश आणि चंद्राच्या पंधरा कला",
@@ -140,6 +138,11 @@ function creditEn(raw) {
 }
 // one font size for every text, 14 pt in both books, as the Shivanjali books' Sanskrit (Satish, 2026-12-09)
 const PT = { default: 14 };
+// a text that would spill its last lines onto a page of their own has its rows a little closer and the gaps between its
+// verses smaller, the font the same (Satish, 2026-12-11: 33 pages to 29); the English book breaks in other places
+const TIGHT = EN
+  ? { "bhajan-ganapati-aaj-padharo": 0.9, "aarti-shankar": 0.86, "aarti-dattatreya": 0.86, "aarti-vitthal": 0.84, "aarti-jai-jagdish-hare": 0.9 }
+  : { "bhajan-gananayakaya": 0.84, "stotra-vighneshvara-ashtottara-shatanamavali": 0.9, "aarti-shankar": 0.86, "aarti-dattatreya": 0.86 };
 const BREAK = { "stotra-ganesha-pancharatnam": [4] };
 const WIDE = 6192; // the text width, twips
 const margin = { top: 620, bottom: 700, left: 864, right: 864, header: 300, footer: 380 };
@@ -326,24 +329,26 @@ async function piece(x) {
     ls.forEach((l, i) => {
       const end = i === ls.length - 1;
       const o = { keepNext: !end || bi === lastAlone || (every && b.kind === "stanza"), pageBreakBefore: pb && i === 0, alignment: C.LEFT };
-      o.spacing = { before: i === 0 && bi > 0 ? (lines ? 150 : 60) : 0, after: 0, line: lines ? 300 : 252 };
+      const k = TIGHT[id] || 1;
+      o.spacing = { before: i === 0 && bi > 0 ? Math.round((lines ? 150 : 60) * k * k) : 0, after: 0, line: Math.round((lines ? 300 : 252) * k) };
       if (box) {
         const e = { style: D.BorderStyle.SINGLE, size: 8, color: "B98A3A", space: 5 },
           side = { style: D.BorderStyle.SINGLE, size: 4, color: CREAM, space: 7 };
         Object.assign(o, { border: { top: e, bottom: e, left: side, right: side }, shading: { type: D.ShadingType.CLEAR, fill: CREAM, color: "auto" } });
-        o.spacing = { before: i === 0 && bi > 0 ? 160 : 0, after: end ? 130 : 0, line: 264 };
+        o.spacing = { before: i === 0 && bi > 0 ? Math.round(160 * k) : 0, after: end ? Math.round(130 * k) : 0, line: Math.round(264 * k) };
       }
       o.indent = { left, right: box ? Math.max(0, left - 200) : 0 };
       out.push(para([run(l.s, lang, l.small ? 10.5 : pt, box ? MAROON : INK)], o));
     });
     if (every && b.kind === "stanza") {
-      // the dhrupad's cue after every stanza, centred between gold dandas
+      // the dhrupad's cue after every stanza, centred between gold dandas: its opening words and "…", no word
+      // "ध्रुपद" before them (Satish, 2026-12-11: the dandas and the dots say it, as bhajan books print it)
       const mid = ["aarti-sukhkarta", "aarti-shendur-laal-chadhayo", "aarti-devi"].includes(id);
       const roomy = x.bhajan || ["stotra-ganesha-pancharatnam", "aarti-jai-ganesh-deva"].includes(id);
       const size = roomy ? 12.5 : mid ? 11.5 : 11;
       out.push(
-        para([run(BAR + "  ", lang, size, GOLD), run(W.dhrupad + cue + " …", lang, size, MAROON), run("  " + BAR, lang, size, GOLD)], {
-          spacing: { before: roomy || mid ? 110 : 75, after: roomy || mid ? 190 : 115 },
+        para([run(BAR + "  ", lang, size, GOLD), run(cue + " …", lang, size, MAROON), run("  " + BAR, lang, size, GOLD)], {
+          spacing: { before: Math.round((roomy || mid ? 110 : 75) * (TIGHT[id] || 1)), after: Math.round((roomy || mid ? 190 : 115) * (TIGHT[id] || 1) ** 2) },
         }),
       );
     }
