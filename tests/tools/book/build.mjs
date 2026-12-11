@@ -1,7 +1,7 @@
 // The printed book (पुस्तिका): the evening's texts in Devanagari only, A4 pages, as a Word file (for Google
 // Docs) and a PDF (Word on a Mac renders it, ./topdf.sh). Satish, 2026-12-08/09: the Atharvashirsha set as the
 // Shivanjali book is; the bhajans each line once, as printed bhajan books are and as the app prints them
-// (js/text/printed-once.js, one rule for both); a footer on every page with the text's name
+// (js/text/printed-solo.js, one rule for both); a footer on every page with the text's name
 // and credit and the page number in Devanagari; a contents page with page numbers and no sections; the Vighneshvara
 // Ashtottara two names a line, just before the first aarti; no leading spaces; no closing page.
 // Run from tests/: npm run book. It writes tools/book/out/book.docx and book.pdf. The English book, the same texts in
@@ -23,7 +23,7 @@ const OUT = new URL("out/", HERE);
 mkdirSync(OUT, { recursive: true });
 const file = (name) => readFileSync(new URL(name, HERE));
 const { parseText } = await import(new URL("js/text/format.js", R).href);
-const { marked, printedOnce } = await import(new URL("js/text/printed-once.js", R).href);
+const { marked, printedSolo } = await import(new URL("js/text/printed-solo.js", R).href);
 const J = (f) => JSON.parse(readFileSync(new URL("content/" + f, R), "utf8"));
 const credits = J("credits.json");
 const EN = process.argv[2] === "en";
@@ -173,10 +173,10 @@ for (const x of texts) {
   if (x.id === "bhajan-vande-ganapati") x.t = { ...x.t, title: "वंदे गणपति विघ्नविनाशन" };
   // the CD names Jagjit Singh as the singer, not the lyricist
   if (["bhajan-vande-ganapati", "bhajan-ganapati-bappa-morya"].includes(x.id)) x.credit = [W.singer];
-  // a bhajan marked with who sings, as printed bhajan books print it and as the app's printout does: each line once,
-  // the refrain at the top and its cue after every verse (js/text/printed-once.js, the same rule for both)
+  // a bhajan marked with who sings whole, as its solo singer sings it, as the app's printout prints it: every verse as
+  // written and numbered, no refrain box, the lines everyone sings red (js/text/printed-solo.js, the same rule for both)
   x.bhajan = marked(x.t);
-  x.t = printedOnce(x.t);
+  x.t = printedSolo(x.t);
 }
 // the English book: every line its English line, every title its English title (the Devanagari kept, src, for the checks)
 if (EN)
@@ -310,7 +310,10 @@ async function piece(x) {
   }
   t.blocks.forEach((b, bi) => {
     if (b.kind === "note" || b.kind === "dhrupad-repeated" || b.repeated) return;
-    const box = b.kind !== "stanza",
+    // a one-line dhrupad printed only after the verses (refrain-on-paper: after-verses, आरती ज्ञानराजा): no box at the top
+    if (t.refrainOnPaper && b.kind === "dhrupad") return b.lines.forEach((l) => printed.push(l.src || l.orig));
+    // (a bhajan's blocks are its verses, an opening sung once among them: none is a box)
+    const box = !x.bhajan && b.kind !== "stanza",
       ls = [];
     let bl = b.lines;
     if (id === "aarti-ghalin-lotangan" && box) bl = bl.slice(0, 2); // written three times there: once, and "३ वेळा"
@@ -326,7 +329,7 @@ async function piece(x) {
         if (box) s = s.replace(EN ? /\s*\|\|\s*Dhr\.\s*\|\|\s*$/ : /\s*॥\s*धृ\.\s*॥\s*$/, " " + BAR);
         if (li === bl.length - 1 && ri === rs.length - 1 && b.kind === "stanza" && !asWritten) s = s.replace(END, "") + ` ${BAR} ${dn(b.n)} ${BAR}`;
         // in English, never a "|" or a verse's number alone at the start of a line
-        ls.push({ s: EN ? s.replace(/ (?=\|)/g, "\u00a0").replace(/\| (?=\d)/g, "|\u00a0") : s });
+        ls.push({ s: EN ? s.replace(/ (?=\|)/g, "\u00a0").replace(/\| (?=\d)/g, "|\u00a0") : s, all: !!l.who });
       });
     });
     if (id === "aarti-ghalin-lotangan" && box) ls.push({ s: W.times3, small: true });
@@ -348,7 +351,9 @@ async function piece(x) {
       const end = i === ls.length - 1;
       const o = { keepNext: !end || bi === lastAlone || (every && b.kind === "stanza"), pageBreakBefore: pb && i === 0, alignment: C.LEFT };
       const k = TIGHT[id] || 1;
-      o.spacing = zs({ before: i === 0 && bi > 0 ? Math.round((lines ? 150 : 60) * k * k) : 0, after: 0, line: Math.round((lines ? 300 : 252) * k) });
+      // (a bhajan's verses further apart, as there is no cue between them: Satish, 2026-12-11, "extra line spacing")
+      const gap = lines ? 150 : x.bhajan ? 200 : 60;
+      o.spacing = zs({ before: i === 0 && bi > 0 ? Math.round(gap * k * k) : 0, after: 0, line: Math.round((lines ? 300 : 252) * k) });
       if (box) {
         const e = { style: D.BorderStyle.SINGLE, size: 8, color: "B98A3A", space: 5 },
           side = { style: D.BorderStyle.SINGLE, size: 4, color: CREAM, space: 7 };
@@ -357,7 +362,8 @@ async function piece(x) {
       }
       o.indent = { left, right: box ? Math.max(0, left - 200) : 0 };
       if (l.small) o.alignment = C.CENTER; // "३ वेळा" centred in its box (Satish, 2026-12-11)
-      out.push(para([run(l.s, lang, l.small ? 10.5 : pt, box ? MAROON : INK)], o));
+      // a bhajan's lines sung by everyone red, as the dhrupad is ("highlight the chorus part in red")
+      out.push(para([run(l.s, lang, l.small ? 10.5 : pt, box || l.all ? MAROON : INK)], o));
     });
     if (every && b.kind === "stanza") {
       // the dhrupad's cue after every stanza, centred between gold dandas: its opening words and "…", no word
@@ -366,12 +372,19 @@ async function piece(x) {
       const roomy = x.bhajan || ["stotra-ganesha-pancharatnam", "aarti-jai-ganesh-deva"].includes(id);
       const size = roomy ? 12.5 : mid ? 11.5 : 11;
       out.push(
-        para([run(BAR + "  ", lang, size, GOLD), run(cue + " …", lang, size, MAROON), run("  " + BAR, lang, size, GOLD)], {
-          spacing: zs({
-            before: Math.round((roomy || mid ? 110 : 75) * (TIGHT[id] || 1)),
-            after: Math.round((roomy || mid ? 190 : 115) * (TIGHT[id] || 1) ** 2),
-          }),
-        }),
+        para(
+          [
+            run(BAR + "  ", lang, size, GOLD),
+            run(t.refrainOnPaper ? head : cue + " …", lang, size, MAROON) /* the whole line, a one-line dhrupad only after the verses */,
+            run("  " + BAR, lang, size, GOLD),
+          ],
+          {
+            spacing: zs({
+              before: Math.round((roomy || mid ? 110 : 75) * (TIGHT[id] || 1)),
+              after: Math.round((roomy || mid ? 190 : 115) * (TIGHT[id] || 1) ** 2),
+            }),
+          },
+        ),
       );
     }
   });

@@ -1718,7 +1718,9 @@ Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
 
 ನಿರ್ವಿಕಾರ ನಿರ್ಮಲ ಮನಾ ।
 
-ನಿರ್ವಿಕಾರ ನಿರ್ಮಲ ಮನಾ ॥
+ನಿರ್ವಿಕಾರ ನಿರ್ಮಲ ಮನಾ ।
+
+ವಂದೇ ಗಣಪತಿ ವಿಘ್ನವಿನಾಶನ, ​ಹೇ ಲಂಬೋದರ ಗಜಾನನಾ ॥
 
 Kam Krodh Mad Lobh Adi Haro |
 
@@ -1726,19 +1728,17 @@ Kam Krodh Mad Lobh Adi Haro |
 
 Nirvikar Nirmal Mana |
 
-Nirvikar Nirmal Mana ||
-
-ವಂದೇ ಗಣಪತಿ ವಿಘ್ನವಿನಾಶನ, ​ಹೇ ಲಂಬೋದರ ಗಜಾನನಾ ।
-
-ವಂದೇ ಗಣಪತಿ ವಿಘ್ನವಿನಾಶನ, ​ಹೇ ಲಂಬೋದರ ಗಜಾನನಾ ।
-
-ವಂದೇ ಗಣಪತಿ ವಿಘ್ನವಿನಾಶನ, ​ಹೇ ಲಂಬೋದರ ಗಜಾನನಾ ॥
-
-Vande Ganapati Vighnavinashan, He Lambodar Gajanana |
-
-Vande Ganapati Vighnavinashan, He Lambodar Gajanana |
+Nirvikar Nirmal Mana |
 
 Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
+
+॥ ವಂದೇ ಗಣಪತಿ ವಿಘ್ನವಿನಾಶನ, ​ಹೇ ಲಂಬೋದರ ಗಜಾನನಾ ॥
+
+॥ ವಂದೇ ಗಣಪತಿ ವಿಘ್ನವಿನಾಶನ, ​ಹೇ ಲಂಬೋದರ ಗಜಾನನಾ ॥
+
+|| Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
+
+|| Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
 
 ಜಗಜೀತ ಸಿಂಹ, ಶ್ರೀ ಗಣೇಶ (೨೦೦೫)
 
@@ -1812,13 +1812,13 @@ Shankar Suvan Bhavani Nandan |
 
 Gaiye Ganapati Jagavandan ||
 
-ಗಾಇಯೇ ಗಣಪತಿ ಜಗವಂದನ ।
+॥ ಗಾಇಯೇ ಗಣಪತಿ ಜಗವಂದನ ॥
 
-ಗಾಇಯೇ ಗಣಪತಿ ಜಗವಂದನ ॥
+॥ ಗಾಇಯೇ ಗಣಪತಿ ಜಗವಂದನ ॥
 
-Gaiye Ganapati Jagavandan |
+|| Gaiye Ganapati Jagavandan ||
 
-Gaiye Ganapati Jagavandan ||
+|| Gaiye Ganapati Jagavandan ||
 
 ರಚನೆ : ಗೋಸ್ವಾಮೀ ತುಲಸೀದಾಸ ↗ (೧೫೩೨–೧೬೨೩)
 
@@ -1908,13 +1908,13 @@ Prem Magan Ho Jao Bhakto Ram Naam Gun Gao |
 
 Sur Mandir Mein Aao Shri Ramji Ki Dhun Mein ||
 
-ಗಣಪತಿ ಆಜ ಪಧಾರೋ ​ಶ್ರೀ ರಾಮಜೀ ಕೀ ಧುನ ಮೇಂ ।
+॥ ಗಣಪತಿ ಆಜ ಪಧಾರೋ ​ಶ್ರೀ ರಾಮಜೀ ಕೀ ಧುನ ಮೇಂ ॥
 
-ಗಣಪತಿ ಆಜ ಪಧಾರೋ ​ಶ್ರೀ ರಾಮಜೀ ಕೀ ಧುನ ಮೇಂ ॥
+॥ ಗಣಪತಿ ಆಜ ಪಧಾರೋ ​ಶ್ರೀ ರಾಮಜೀ ಕೀ ಧುನ ಮೇಂ ॥
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
+|| Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
+|| Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
 
 ಸಾಂಪ್ರದಾಯಿಕ
 
@@ -1988,13 +1988,13 @@ Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya |
 
 Mangal Murti Morya, Ganapati Bappa Morya ||
 
-ಮಂಗಲ ಮೂರ್ತೀ ಮೋರಯಾ, ​ಗಣಪತೀ ಬಾಪ್ಪಾ ಮೋರಯಾ ।
+॥ ಮಂಗಲ ಮೂರ್ತೀ ಮೋರಯಾ, ​ಗಣಪತೀ ಬಾಪ್ಪಾ ಮೋರಯಾ ॥
 
-ಮಂಗಲ ಮೂರ್ತೀ ಮೋರಯಾ, ​ಗಣಪತೀ ಬಾಪ್ಪಾ ಮೋರಯಾ ॥
+॥ ಮಂಗಲ ಮೂರ್ತೀ ಮೋರಯಾ, ​ಗಣಪತೀ ಬಾಪ್ಪಾ ಮೋರಯಾ ॥
 
-Mangal Murti Morya, Ganapati Bappa Morya |
+|| Mangal Murti Morya, Ganapati Bappa Morya ||
 
-Mangal Murti Morya, Ganapati Bappa Morya ||
+|| Mangal Murti Morya, Ganapati Bappa Morya ||
 
 ಸಾಂಪ್ರದಾಯಿಕ
 
@@ -2056,13 +2056,13 @@ Shubh Labh Sang Lakshmi Sahachar, Var Pradayak Mangalam |
 
 Om Gam Ganapataye Namah ||
 
-ಓಮ ಗಂ ಗಣಪತಯೇ ನಮಃ ।
+॥ ಓಮ ಗಂ ಗಣಪತಯೇ ನಮಃ ॥
 
-ಓಮ ಗಂ ಗಣಪತಯೇ ನಮಃ ॥
+॥ ಓಮ ಗಂ ಗಣಪತಯೇ ನಮಃ ॥
 
-Om Gam Ganapataye Namah |
+|| Om Gam Ganapataye Namah ||
 
-Om Gam Ganapataye Namah ||
+|| Om Gam Ganapataye Namah ||
 
 ಸಾಂಪ್ರದಾಯಿಕ
 
