@@ -340,7 +340,10 @@ export function checkPages(r) {
     expect(missing, "English lines missing from the PDF").toEqual([]);
     // (in English letters as the texts have them: not with IAST, which prints other letters)
     if (r.source && !r.tr) {
-      const lost = pv.pieces.flatMap((id) => r.source[id] || []).map(unmark).filter((l) => !flat.includes(squash(l)) && !(mode === "side" && words(l).test(flat)));
+      const lost = pv.pieces
+        .flatMap((id) => r.source[id] || [])
+        .map(unmark)
+        .filter((l) => !flat.includes(squash(l)) && !(mode === "side" && words(l).test(flat)));
       expect(lost, "lines of the texts missing from the PDF").toEqual([]);
     }
   }
