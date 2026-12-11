@@ -4,137 +4,70 @@ title-en: Ganapati Aaj Padharo
 language: hi
 stanza-numbers: as-written
 credit: traditional
-lines: 41
+lines: 21
 ---
 [1]
 [lead]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[chorus]
-गणपति आज पधारो ¦श्री रामजी की धुन में ॥
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein ||
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
 
 [2]
 [lead]
-गणपति आज पधारो ¦और रिद्धि सिद्धि लाओ
-Ganapati Aaj Padharo ¦Aur Riddhi Siddhi Lao
-[chorus]
-गणपति आज पधारो ¦और रिद्धि सिद्धि लाओ
-Ganapati Aaj Padharo ¦Aur Riddhi Siddhi Lao
-[lead]
-सुख आनंद बरसाओ ¦श्री रामजी की धुन में
-Sukh Anand Barsao ¦Shri Ramji Ki Dhun Mein
-[chorus]
-सुख आनंद बरसाओ ¦श्री रामजी की धुन में
-Sukh Anand Barsao ¦Shri Ramji Ki Dhun Mein
-[lead]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[chorus]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[lead]
-रामजी की धुन में, ¦श्री रामजी की धुन में
-Ramji Ki Dhun Mein, ¦Shri Ramji Ki Dhun Mein
-[chorus]
-रामजी की धुन में, ¦श्री रामजी की धुन में
-Ramji Ki Dhun Mein, ¦Shri Ramji Ki Dhun Mein
-[lead]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[chorus]
-गणपति आज पधारो ¦श्री रामजी की धुन में ॥
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein ||
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
+रामजी की धुन में, ¦श्री रामजी की धुन में ।
+Ramji Ki Dhun Mein, ¦Shri Ramji Ki Dhun Mein |
+मोदक भोग लगाओ ¦श्री रामजी की धुन में ॥
+Modak Bhog Lagao ¦Shri Ramji Ki Dhun Mein ||
 
 [3]
 [lead]
-हनुमंत आज पधारो ¦देवा पवन वेग से आओ
-Hanumant Aaj Padharo ¦Deva Pavan Veg Se Aao
-[chorus]
-हनुमंत आज पधारो ¦देवा पवन वेग से आओ
-Hanumant Aaj Padharo ¦Deva Pavan Veg Se Aao
-[lead]
-बल बुद्धि दे जाओ ¦श्री रामजी की धुन में
-Bal Buddhi De Jao ¦Shri Ramji Ki Dhun Mein
-[chorus]
-बल बुद्धि दे जाओ ¦श्री रामजी की धुन में
-Bal Buddhi De Jao ¦Shri Ramji Ki Dhun Mein
-[lead]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[chorus]
-गणपति आज पधारो ¦श्री रामजी की धुन में ॥
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein ||
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
+गणपति आज पधारो ¦और रिद्धि सिद्धि लाओ ।
+Ganapati Aaj Padharo ¦Aur Riddhi Siddhi Lao |
+सुख आनंद बरसाओ ¦श्री रामजी की धुन में ॥
+Sukh Anand Barsao ¦Shri Ramji Ki Dhun Mein ||
 
 [4]
 [lead]
-ब्रम्हाजी पधारो ¦माता ब्रम्हाणी को लाओ
-Bramhaji Padharo ¦Mata Bramhani Ko Lao
-[chorus]
-ब्रम्हाजी पधारो ¦माता ब्रम्हाणी को लाओ
-Bramhaji Padharo ¦Mata Bramhani Ko Lao
-[lead]
-वेद ज्ञान समझाओ ¦श्री रामजी की धुन में
-Ved Gyan Samjhao ¦Shri Ramji Ki Dhun Mein
-[chorus]
-वेद ज्ञान समझाओ ¦श्री रामजी की धुन में
-Ved Gyan Samjhao ¦Shri Ramji Ki Dhun Mein
-[lead]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[chorus]
-गणपति आज पधारो ¦श्री रामजी की धुन में ॥
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein ||
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
+हनुमंत आज पधारो ¦देवा पवन वेग से आओ ।
+Hanumant Aaj Padharo ¦Deva Pavan Veg Se Aao |
+बल बुद्धि दे जाओ ¦श्री रामजी की धुन में ॥
+Bal Buddhi De Jao ¦Shri Ramji Ki Dhun Mein ||
 
 [5]
 [lead]
-नारद आज पधारो ¦छम छम, छम कर ताल बजाओ
-Narad Aaj Padharo ¦Chham Chham, Chham Kar Taal Bajao
-[chorus]
-नारद आज पधारो ¦छम छम, छम कर ताल बजाओ
-Narad Aaj Padharo ¦Chham Chham, Chham Kar Taal Bajao
-[lead]
-नारायण गुण गाओ ¦श्री रामजी की धुन में
-Narayan Gun Gao ¦Shri Ramji Ki Dhun Mein
-[chorus]
-नारायण गुण गाओ ¦श्री रामजी की धुन में
-Narayan Gun Gao ¦Shri Ramji Ki Dhun Mein
-[lead]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[chorus]
-गणपति आज पधारो ¦श्री रामजी की धुन में ॥
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein ||
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
+ब्रम्हाजी पधारो ¦माता ब्रम्हाणी को लाओ ।
+Bramhaji Padharo ¦Mata Bramhani Ko Lao |
+वेद ज्ञान समझाओ ¦श्री रामजी की धुन में ॥
+Ved Gyan Samjhao ¦Shri Ramji Ki Dhun Mein ||
 
 [6]
 [lead]
-प्रेम मगन हो जाओ भक्तो ¦राम नाम गुण गाओ
-Prem Magan Ho Jao Bhakto ¦Ram Naam Gun Gao
-[chorus]
-प्रेम मगन हो जाओ भक्तो ¦राम नाम गुण गाओ
-Prem Magan Ho Jao Bhakto ¦Ram Naam Gun Gao
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
+नारद आज पधारो ¦छम छम, छम कर ताल बजाओ ।
+Narad Aaj Padharo ¦Chham Chham, Chham Kar Taal Bajao |
+नारायण गुण गाओ ¦श्री रामजी की धुन में ॥
+Narayan Gun Gao ¦Shri Ramji Ki Dhun Mein ||
+
+[7]
 [lead]
-सुर मंदिर में आओ ¦श्री रामजी की धुन में
-Sur Mandir Mein Aao ¦Shri Ramji Ki Dhun Mein
-[chorus]
-सुर मंदिर में आओ ¦श्री रामजी की धुन में
-Sur Mandir Mein Aao ¦Shri Ramji Ki Dhun Mein
-[lead]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[chorus]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-[lead]
-रामजी की धुन में, ¦श्री रामजी की धुन में
-Ramji Ki Dhun Mein, ¦Shri Ramji Ki Dhun Mein
-[chorus]
-रामजी की धुन में, ¦श्री रामजी की धुन में
-Ramji Ki Dhun Mein, ¦Shri Ramji Ki Dhun Mein
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
+प्रेम मगन हो जाओ भक्तो ¦राम नाम गुण गाओ ।
+Prem Magan Ho Jao Bhakto ¦Ram Naam Gun Gao |
+सुर मंदिर में आओ ¦श्री रामजी की धुन में ॥
+Sur Mandir Mein Aao ¦Shri Ramji Ki Dhun Mein ||
+
+[8]
 [together]
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
-गणपति आज पधारो ¦श्री रामजी की धुन में
-Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein
+गणपति आज पधारो ¦श्री रामजी की धुन में ।
+Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein |
 गणपति आज पधारो ¦श्री रामजी की धुन में ॥
 Ganapati Aaj Padharo ¦Shri Ramji Ki Dhun Mein ||
