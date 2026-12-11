@@ -839,59 +839,61 @@ My part
 Lead
 Chorus
 
-Ganapati Bappa Morya, Mangal Murti Morya
+Ganapati Bappa Morya, Mangal Murti Morya |
 
 Ganapati Bappa Morya, Mangal Murti Morya ||
 
-Siddhivinayak Morya, Girijanandan Morya
+Siddhivinayak Morya, Girijanandan Morya |
 
-Siddhivinayak Morya, Girijanandan Morya
-
-Ganapati Bappa Morya, Mangal Murti Morya ||
-
-Ekdant Jay Morya, Gaurisut Morya
-
-Ekdant Jay Morya, Gaurisut Morya
-
-Jay Lambodar Morya, Agradev Jay Morya
-
-Jay Lambodar Morya, Agradev Jay Morya
+Siddhivinayak Morya, Girijanandan Morya |
 
 Ganapati Bappa Morya, Mangal Murti Morya ||
 
-Vighnavinashak Morya, Jay Dhumeshvar Morya
+Ekdant Jay Morya, Gaurisut Morya |
 
-Vighnavinashak Morya, Jay Dhumeshvar Morya
+Ekdant Jay Morya, Gaurisut Morya |
 
-Gajanana Jay Morya, Vidyavaridhi Morya
+Jay Lambodar Morya, Agradev Jay Morya |
 
-Gajanana Jay Morya, Vidyavaridhi Morya
-
-Ganapati Bappa Morya, Mangal Murti Morya ||
-
-Sukhkarta Jay Morya, Dukhharta Jay Morya
-
-Sukhkarta Jay Morya, Dukhharta Jay Morya
-
-Krupasindhu Jay Morya, Buddhividhata Morya
-
-Krupasindhu Jay Morya, Buddhividhata Morya
+Jay Lambodar Morya, Agradev Jay Morya |
 
 Ganapati Bappa Morya, Mangal Murti Morya ||
 
-Bhavaninandan Morya, Jay Shivnandan Morya
+Vighnavinashak Morya, Jay Dhumeshvar Morya |
 
-Bhavaninandan Morya, Jay Shivnandan Morya
+Vighnavinashak Morya, Jay Dhumeshvar Morya |
 
-Jay Modakpriya Morya, Ashtavinayak Morya
+Gajanana Jay Morya, Vidyavaridhi Morya |
 
-Jay Modakpriya Morya, Ashtavinayak Morya
+Gajanana Jay Morya, Vidyavaridhi Morya |
 
-Siddhivinayak Morya, Girijanandan Morya
+Ganapati Bappa Morya, Mangal Murti Morya ||
 
-Ganapati Bappa Morya, Mangal Murti Morya
+Sukhkarta Jay Morya, Dukhharta Jay Morya |
 
-Ganapati Bappa Morya, Mangal Murti Morya
+Sukhkarta Jay Morya, Dukhharta Jay Morya |
+
+Krupasindhu Jay Morya, Buddhividhata Morya |
+
+Krupasindhu Jay Morya, Buddhividhata Morya |
+
+Ganapati Bappa Morya, Mangal Murti Morya ||
+
+Bhavaninandan Morya, Jay Shivnandan Morya |
+
+Bhavaninandan Morya, Jay Shivnandan Morya |
+
+Jay Modakpriya Morya, Ashtavinayak Morya |
+
+Jay Modakpriya Morya, Ashtavinayak Morya |
+
+Siddhivinayak Morya, Girijanandan Morya |
+
+Siddhivinayak Morya, Girijanandan Morya |
+
+Ganapati Bappa Morya, Mangal Murti Morya |
+
+Ganapati Bappa Morya, Mangal Murti Morya |
 
 Ganapati Bappa Morya, Mangal Murti Morya ||
 
@@ -906,41 +908,37 @@ My part
 Lead
 Chorus
 
-Vande Ganapati Vighnavinashan, He Lambodar Gajanana
+Vande Ganapati Vighnavinashan, He Lambodar Gajanana |
+
+Riddhi Siddhi Ke Data Tum Ho |
+
+Riddhi Siddhi Ke Data Tum Ho |
+
+He Shashishekhar Nandana |
 
 Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
 
-Riddhi Siddhi Ke Data Tum Ho, He Shashishekhar Nandana
+Jo Dhyave Vanchhit Phal Pave |
 
-Riddhi Siddhi Ke Data Tum Ho, He Shashishekhar Nandana
+Jo Dhyave Vanchhit Phal Pave |
 
-Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
+Agradev Tumhen Vandana |
 
-Jo Dhyave Vanchhit Phal Pave
-
-Jo Dhyave Vanchhit Phal Pave
-
-Agradev Tumhen Vandana
-
-Agradev Tumhen Vandana
-
-Riddhi Siddhi Ke Data Tum Ho, He Shashishekhar Nandana
+Agradev Tumhen Vandana |
 
 Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
 
-Kam Krodh Mad Lobh Adi Haro
+Kam Krodh Mad Lobh Adi Haro |
 
-Kam Krodh Mad Lobh Adi Haro
+Kam Krodh Mad Lobh Adi Haro |
 
-Nirvikar Nirmal Mana
+Nirvikar Nirmal Mana |
 
-Nirvikar Nirmal Mana
+Nirvikar Nirmal Mana ||
 
-Riddhi Siddhi Ke Data Tum Ho, He Shashishekhar Nandana
+Vande Ganapati Vighnavinashan, He Lambodar Gajanana |
 
-Vande Ganapati Vighnavinashan, He Lambodar Gajanana
-
-Vande Ganapati Vighnavinashan, He Lambodar Gajanana
+Vande Ganapati Vighnavinashan, He Lambodar Gajanana |
 
 Vande Ganapati Vighnavinashan, He Lambodar Gajanana ||
 
@@ -955,41 +953,41 @@ My part
 Lead
 Chorus
 
-Gaiye Ganapati Jagavandan
+Gaiye Ganapati Jagavandan |
 
 Shankar Suvan Bhavani Nandan, Gaiye Ganapati Jagavandan ||
 
-Siddhi Sadan Gajvadan Vinayak
+Siddhi Sadan Gajvadan Vinayak |
 
-Siddhi Sadan Gajvadan Vinayak
+Siddhi Sadan Gajvadan Vinayak |
 
-Krupa Sindhu Sundar Sab Layak
+Krupa Sindhu Sundar Sab Layak |
 
-Krupa Sindhu Sundar Sab Layak
-
-Shankar Suvan Bhavani Nandan, Gaiye Ganapati Jagavandan ||
-
-Modak Priya Mud Mangal Data
-
-Modak Priya Mud Mangal Data
-
-Vidya Varidhi Buddhi Vidhata
-
-Vidya Varidhi Buddhi Vidhata
+Krupa Sindhu Sundar Sab Layak |
 
 Shankar Suvan Bhavani Nandan, Gaiye Ganapati Jagavandan ||
 
-Mangat Tulasidas Kar Jore
+Modak Priya Mud Mangal Data |
 
-Mangat Tulasidas Kar Jore
+Modak Priya Mud Mangal Data |
 
-Basahin Ramsiy Manas More
+Vidya Varidhi Buddhi Vidhata |
 
-Basahin Ramsiy Manas More
+Vidya Varidhi Buddhi Vidhata |
 
-Shankar Suvan Bhavani Nandan, Gaiye Ganapati Jagavandan
+Shankar Suvan Bhavani Nandan, Gaiye Ganapati Jagavandan ||
 
-Gaiye Ganapati Jagavandan
+Mangat Tulasidas Kar Jore |
+
+Mangat Tulasidas Kar Jore |
+
+Basahin Ramsiy Manas More |
+
+Basahin Ramsiy Manas More |
+
+Shankar Suvan Bhavani Nandan, Gaiye Ganapati Jagavandan |
+
+Gaiye Ganapati Jagavandan |
 
 Gaiye Ganapati Jagavandan ||
 
@@ -1004,85 +1002,85 @@ My part
 Lead
 Chorus
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
 
 Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
 
-Ganapati Aaj Padharo Aur Riddhi Siddhi Lao
+Ganapati Aaj Padharo Aur Riddhi Siddhi Lao |
 
-Ganapati Aaj Padharo Aur Riddhi Siddhi Lao
+Ganapati Aaj Padharo Aur Riddhi Siddhi Lao |
 
-Sukh Anand Barsao Shri Ramji Ki Dhun Mein
+Sukh Anand Barsao Shri Ramji Ki Dhun Mein |
 
-Sukh Anand Barsao Shri Ramji Ki Dhun Mein
+Sukh Anand Barsao Shri Ramji Ki Dhun Mein |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
 
-Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein
+Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein |
 
-Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein
+Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
-
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
-
-Hanumant Aaj Padharo Deva Pavan Veg Se Aao
-
-Hanumant Aaj Padharo Deva Pavan Veg Se Aao
-
-Bal Buddhi De Jao Shri Ramji Ki Dhun Mein
-
-Bal Buddhi De Jao Shri Ramji Ki Dhun Mein
-
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
 
 Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
 
-Bramhaji Padharo Mata Bramhani Ko Lao
+Hanumant Aaj Padharo Deva Pavan Veg Se Aao |
 
-Bramhaji Padharo Mata Bramhani Ko Lao
+Hanumant Aaj Padharo Deva Pavan Veg Se Aao |
 
-Ved Gyan Samjhao Shri Ramji Ki Dhun Mein
+Bal Buddhi De Jao Shri Ramji Ki Dhun Mein |
 
-Ved Gyan Samjhao Shri Ramji Ki Dhun Mein
+Bal Buddhi De Jao Shri Ramji Ki Dhun Mein |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
-
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
-
-Narad Aaj Padharo Chham Chham, Chham Kar Taal Bajao
-
-Narad Aaj Padharo Chham Chham, Chham Kar Taal Bajao
-
-Narayan Gun Gao Shri Ramji Ki Dhun Mein
-
-Narayan Gun Gao Shri Ramji Ki Dhun Mein
-
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
 
 Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
 
-Prem Magan Ho Jao Bhakto Ram Naam Gun Gao
+Bramhaji Padharo Mata Bramhani Ko Lao |
 
-Prem Magan Ho Jao Bhakto Ram Naam Gun Gao
+Bramhaji Padharo Mata Bramhani Ko Lao |
 
-Sur Mandir Mein Aao Shri Ramji Ki Dhun Mein
+Ved Gyan Samjhao Shri Ramji Ki Dhun Mein |
 
-Sur Mandir Mein Aao Shri Ramji Ki Dhun Mein
+Ved Gyan Samjhao Shri Ramji Ki Dhun Mein |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
 
-Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein
+Narad Aaj Padharo Chham Chham, Chham Kar Taal Bajao |
 
-Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein
+Narad Aaj Padharo Chham Chham, Chham Kar Taal Bajao |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Narayan Gun Gao Shri Ramji Ki Dhun Mein |
 
-Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein
+Narayan Gun Gao Shri Ramji Ki Dhun Mein |
+
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
+
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
+
+Prem Magan Ho Jao Bhakto Ram Naam Gun Gao |
+
+Prem Magan Ho Jao Bhakto Ram Naam Gun Gao |
+
+Sur Mandir Mein Aao Shri Ramji Ki Dhun Mein |
+
+Sur Mandir Mein Aao Shri Ramji Ki Dhun Mein |
+
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
+
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
+
+Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein |
+
+Ramji Ki Dhun Mein, Shri Ramji Ki Dhun Mein |
+
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
+
+Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein |
 
 Ganapati Aaj Padharo Shri Ramji Ki Dhun Mein ||
 
@@ -1097,49 +1095,49 @@ My part
 Lead
 Chorus
 
-Tu Sukhkarta Tu Dukhharta Vighna Vinashak Morya
+Tu Sukhkarta Tu Dukhharta Vighna Vinashak Morya |
 
-Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya
+Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya |
+
+Mangal Murti Morya | Ganapati Bappa Morya |
+
+Mangal Murti Morya | Ganapati Bappa Morya ||
+
+Mangalmurti Tu Gananayak |
+
+Vakratund Tu Siddhivinayak |
+
+Tujhiya Dvari Aaj Patalo, Ye Ichchhit Maj Dyaya |
+
+Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya |
+
+Mangal Murti Morya | Ganapati Bappa Morya |
+
+Mangal Murti Morya | Ganapati Bappa Morya ||
+
+Tu Mata Tu Pita Jagi Ya |
+
+Dnyata Tu Sarvasva Jagi Ya |
+
+Pamar Mi, Svar Une Bhasati Tujhi Aarati Gaya |
+
+Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya |
+
+Mangal Murti Morya | Ganapati Bappa Morya |
+
+Mangal Murti Morya | Ganapati Bappa Morya ||
+
+Tu Sakalancha Bhagya Vidhata, Tu Vidyecha Svami Data |
+
+Dnyanadip Ujalun Amucha Nimavi Nairashyala |
+
+Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya |
 
 Mangal Murti Morya | Ganapati Bappa Morya |
 
 Mangal Murti Morya | Ganapati Bappa Morya |
 
-Mangalmurti Tu Gananayak,
-
-Vakratund Tu Siddhivinayak
-
-Tujhiya Dvari Aaj Patalo, Ye Ichchhit Maj Dyaya
-
-Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya
-
-Mangal Murti Morya | Ganapati Bappa Morya |
-
-Mangal Murti Morya | Ganapati Bappa Morya |
-
-Tu Mata Tu Pita Jagi Ya,
-
-Dnyata Tu Sarvasva Jagi Ya
-
-Pamar Mi, Svar Une Bhasati Tujhi Aarati Gaya
-
-Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya
-
-Mangal Murti Morya | Ganapati Bappa Morya |
-
-Mangal Murti Morya | Ganapati Bappa Morya |
-
-Tu Sakalancha Bhagya Vidhata, Tu Vidyecha Svami Data
-
-Dnyanadip Ujalun Amucha Nimavi Nairashyala
-
-Sankati Rakshi Sharan Tula Mi, Ganapati Bappa Morya
-
-Mangal Murti Morya | Ganapati Bappa Morya |
-
-Mangal Murti Morya | Ganapati Bappa Morya |
-
-Mangal Murti Morya | Ganapati Bappa Morya |
+Mangal Murti Morya | Ganapati Bappa Morya ||
 
 Traditional
 
@@ -1152,81 +1150,81 @@ My part
 Lead
 Chorus
 
-He Gaurinandan Tumko Vandan
+He Gaurinandan Tumko Vandan |
 
-Shambhusut Gananayakam
+Shambhusut Gananayakam |
 
-Vighna Harak Dukh Nivarak
+Vighna Harak Dukh Nivarak |
 
-Ganapati Prathameshvaram
+Ganapati Prathameshvaram |
 
-Om Gam Ganapataye Namah
+Om Gam Ganapataye Namah |
 
-Om Gam Ganapataye Namah
+Om Gam Ganapataye Namah |
 
-He Gaurinandan Tumko Vandan
+He Gaurinandan Tumko Vandan |
 
-Shambhusut Gananayakam
+Shambhusut Gananayakam |
 
-Vighna Harak Dukh Nivarak
+Vighna Harak Dukh Nivarak |
 
-Ganapati Prathameshvaram
+Ganapati Prathameshvaram |
 
-Om Gam Ganapataye Namah
+Om Gam Ganapataye Namah |
 
 Om Gam Ganapataye Namah ||
 
-Riddhi Siddhi Sukh Samriddhi
+Riddhi Siddhi Sukh Samriddhi |
 
-Sarva Mangal Dayakam
+Sarva Mangal Dayakam |
 
-Riddhi Siddhi Sukh Samriddhi
+Riddhi Siddhi Sukh Samriddhi |
 
 Sarva Mangal Dayakam ||
 
-Gauri Tanaya Bhalachandra
+Gauri Tanaya Bhalachandra |
 
-Gajavadan Atisundaram
+Gajavadan Atisundaram |
 
-Gauri Tanaya Bhalachandra
+Gauri Tanaya Bhalachandra |
 
 Gajavadan Atisundaram ||
 
-Rup Manahar Tan Pitambar
+Rup Manahar Tan Pitambar |
 
-Omkar Lambodaram
+Omkar Lambodaram |
 
-Rup Manahar Tan Pitambar
+Rup Manahar Tan Pitambar |
 
 Omkar Lambodaram ||
 
-Undir Vahan Padma Asan
+Undir Vahan Padma Asan |
 
-Shant Mudra Mohitam
+Shant Mudra Mohitam |
 
-Undir Vahan Padma Asan
+Undir Vahan Padma Asan |
 
 Shant Mudra Mohitam ||
 
-Gyan Atulit Bal Asimit
+Gyan Atulit Bal Asimit |
 
-Ashtadham Sushobhitam
+Ashtadham Sushobhitam |
 
-Gyan Atulit Bal Asimit
+Gyan Atulit Bal Asimit |
 
 Ashtadham Sushobhitam ||
 
-Shubh Labh Sang Lakshmi Sahachar
+Shubh Labh Sang Lakshmi Sahachar |
 
-Var Pradayak Mangalam
+Var Pradayak Mangalam |
 
-Shubh Labh Sang Lakshmi Sahachar
+Shubh Labh Sang Lakshmi Sahachar |
 
-Var Pradayak Mangalam
+Var Pradayak Mangalam |
 
-Om Gam Ganapataye Namah
+Om Gam Ganapataye Namah |
 
-Om Gam Ganapataye Namah
+Om Gam Ganapataye Namah |
 
 Om Gam Ganapataye Namah ||
 
