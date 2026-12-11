@@ -59,7 +59,7 @@ To watch a publish: Cloudflare dashboard → **Workers & Pages** → **sankathar
 ## The printed book
 
 Besides the app's own Print, there is a ready-made printed book (पुस्तिका) of the evening's texts, in Devanagari and in
-English letters, half-letter pages, as a Word file and a PDF. Both PDFs are in the app: Library → **Books** (पोथी)
+English letters, A4 pages, as a Word file and a PDF. Both PDFs are in the app: Library → **Books** (पोथी)
 opens one in the phone's own PDF viewer, to print or share, and keeps it on the phone once opened.
 
 To make them again: `cd tests && npm run book` (Devanagari) and `npm run book -- en` (English), on a Mac with Word.

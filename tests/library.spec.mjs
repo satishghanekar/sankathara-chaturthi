@@ -193,7 +193,7 @@ test("Chants | Books: the printed book in Devanagari and in English letters, eac
   await expect(links.nth(0)).toHaveAttribute("href", "content/pdfs/sankatahara-chaturthi.pdf");
   await expect(links.nth(1)).toHaveAttribute("href", "content/pdfs/sankatahara-chaturthi-en.pdf");
   // each one's pages and size, from content/pdfs.json
-  await expect(links.locator(".lt .en")).toHaveText([/^29 pages · 1\.\d MB$/, /^32 pages · 1\.\d MB$/]);
+  await expect(links.locator(".lt .en")).toHaveText([/^28 pages · 1\.\d MB$/, /^30 pages · 1\.\d MB$/]);
   // a cloud before each title: online only, as none has been opened on this phone yet
   await expect(links.locator('.pst[data-saved="false"]')).toHaveCount(2);
   await expect(links.nth(0)).toHaveAttribute("target", "_blank");
@@ -223,7 +223,7 @@ test("the Books tab in Marathi menus @mobile", async ({ page }) => {
   await expect(page.locator("#jtb button").nth(0)).toHaveAccessibleName("पाठ");
   await expect(page.locator("#jtb button").nth(1)).toHaveAccessibleName("पोथी");
   await page.locator("#jtb button").nth(1).click();
-  await expect(page.locator("#jl .pdfg a.pdf").first()).toHaveAccessibleName(/^संकटहर चतुर्थी \(देवनागरी\)\s*२९ पाने · १\.[०-९] MB\s*, फक्त ऑनलाइन$/);
+  await expect(page.locator("#jl .pdfg a.pdf").first()).toHaveAccessibleName(/^संकटहर चतुर्थी \(देवनागरी\)\s*२८ पाने · १\.[०-९] MB\s*, फक्त ऑनलाइन$/);
 });
 
 test("the Books tab follows Kannada letters and English only", async ({ browser }) => {

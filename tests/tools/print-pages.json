@@ -16,9 +16,9 @@
   "bhajan-ganapati-bappa-morya": 1,
   "bhajan-vande-ganapati": 1,
   "bhajan-gaiye-ganapati-jagvandan": 1,
-  "bhajan-ganapati-aaj-padharo": 1,
+  "bhajan-ganapati-aaj-padharo": 2,
   "bhajan-tu-sukhkarta": 1,
-  "bhajan-he-gaurinandan": 2,
+  "bhajan-he-gaurinandan": 1,
   "bhajan-gananayakaya": 2
  },
  "both": {
@@ -38,9 +38,9 @@
   "bhajan-ganapati-bappa-morya": 1,
   "bhajan-vande-ganapati": 1,
   "bhajan-gaiye-ganapati-jagvandan": 1,
-  "bhajan-ganapati-aaj-padharo": 1,
+  "bhajan-ganapati-aaj-padharo": 2,
   "bhajan-tu-sukhkarta": 1,
-  "bhajan-he-gaurinandan": 2,
+  "bhajan-he-gaurinandan": 1,
   "bhajan-gananayakaya": 2
  },
  "english": {
@@ -128,7 +128,7 @@
   "bhajan-gaiye-ganapati-jagvandan": 1,
   "bhajan-ganapati-aaj-padharo": 1,
   "bhajan-tu-sukhkarta": 1,
-  "bhajan-he-gaurinandan": 2,
+  "bhajan-he-gaurinandan": 1,
   "bhajan-gananayakaya": 1
  },
  "marathi-landscape": {
@@ -150,7 +150,7 @@
   "bhajan-gaiye-ganapati-jagvandan": 1,
   "bhajan-ganapati-aaj-padharo": 1,
   "bhajan-tu-sukhkarta": 1,
-  "bhajan-he-gaurinandan": 2,
+  "bhajan-he-gaurinandan": 1,
   "bhajan-gananayakaya": 2
  },
  "marathi-modern": {

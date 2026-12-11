@@ -916,8 +916,9 @@ test("the printout draws nothing with a background colour @chromium-only", async
   const { readFileSync } = await import("node:fs");
   const css = readFileSync(new URL("../css/15-print.css", import.meta.url), "utf8");
   const bgs = [...css.matchAll(/([^{}]+)\{[^}]*\bbackground(?:-color)?:\s*([^;]+);/g)].map((m) => m[1].trim().split("\n").pop().trim() + " → " + m[2]);
+  // (and the dhrupad's cream box as in the printed book, 2026-12-11: a tint only, its gold lines are borders)
   expect(
-    bgs.every((b) => /#fff|#f2efea/.test(b)),
+    bgs.every((b) => /#fff|#f2efea|var\(--book-cream\)/.test(b)),
     bgs.join(", "),
   ).toBe(true);
 });
