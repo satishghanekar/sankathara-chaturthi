@@ -12,7 +12,6 @@ lines: 27
 Gananayakaya Ganadevataya ¦Ganadhyakshaya Dhimahi |
 गुणशरीराय गुणमण्डिताय ¦गुणेशानाय धीमहि ।
 Gunashariraya Gunamanditaya ¦Guneshanaya Dhimahi |
-[together]
 गुणातीताय गुणाधीशाय ¦गुणप्रविष्टाय धीमहि ।
 Gunatitaya Gunadhishaya ¦Gunapravishtaya Dhimahi |
 एकदंताय वक्रतुण्डाय ¦गौरीतनयाय धीमहि ।
@@ -38,9 +37,9 @@ Guruputraparitratre ¦Gurupakhandakhandakaya |
 Gitasaraya Gitatattvaya ¦Gitagotraya Dhimahi |
 गूढगुल्फाय गन्धमत्ताय ¦गोजयप्रदाय धीमहि ।
 Gudhagulphaya Gandhamattaya ¦Gojayapradaya Dhimahi |
-[together]
 गुणातीताय गुणाधीशाय ¦गुणप्रविष्टाय धीमहि ।
 Gunatitaya Gunadhishaya ¦Gunapravishtaya Dhimahi |
+[together]
 एकदंताय वक्रतुण्डाय ¦गौरीतनयाय धीमहि ।
 Ekadantaya Vakratundaya ¦Gauritanayaya Dhimahi |
 गजेशानाय भालचन्द्राय ¦श्रीगणेशाय धीमहि ॥
@@ -64,9 +63,9 @@ Gaurabhanusutaya ¦Gauriganeshvaraya |
 Gauripranayaya Gauripravanaya ¦Gaurabhavaya Dhimahi |
 गोसहस्राय गोवर्धनाय ¦गोपगोपाय धीमहि ।
 Gosahasraya Govardhanaya ¦Gopagopaya Dhimahi |
-[together]
 गुणातीताय गुणाधीशाय ¦गुणप्रविष्टाय धीमहि ।
 Gunatitaya Gunadhishaya ¦Gunapravishtaya Dhimahi |
+[together]
 एकदंताय वक्रतुण्डाय ¦गौरीतनयाय धीमहि ।
 Ekadantaya Vakratundaya ¦Gauritanayaya Dhimahi |
 गजेशानाय भालचन्द्राय ¦श्रीगणेशाय धीमहि ॥
