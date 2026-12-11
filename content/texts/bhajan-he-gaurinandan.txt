@@ -8,107 +8,107 @@ lines: 39
 ---
 [1]
 [lead]
-हे गौरीनन्दन तुमको वन्दन ।
-He Gaurinandan Tumko Vandan |
-शम्भुसुत गणनायकम ।
-Shambhusut Gananayakam |
-विघ्न हारक दुख़ निवारक ।
-Vighna Harak Dukh Nivarak |
-गणपती प्रथमेश्वरम ।
-Ganapati Prathameshvaram |
-ओम गं गणपतये नमः ।
-Om Gam Ganapataye Namah |
-ओम गं गणपतये नमः ।
-Om Gam Ganapataye Namah |
+हे गौरीनन्दन तुमको वन्दन
+He Gaurinandan Tumko Vandan
+शम्भुसुत गणनायकम
+Shambhusut Gananayakam
+विघ्न हारक दुख़ निवारक
+Vighna Harak Dukh Nivarak
+गणपती प्रथमेश्वरम
+Ganapati Prathameshvaram
+ओम गं गणपतये नमः
+Om Gam Ganapataye Namah
+ओम गं गणपतये नमः
+Om Gam Ganapataye Namah
 [chorus]
-हे गौरीनन्दन तुमको वन्दन ।
-He Gaurinandan Tumko Vandan |
-शम्भुसुत गणनायकम ।
-Shambhusut Gananayakam |
-विघ्न हारक दुख़ निवारक ।
-Vighna Harak Dukh Nivarak |
-गणपती प्रथमेश्वरम ।
-Ganapati Prathameshvaram |
-ओम गं गणपतये नमः ।
-Om Gam Ganapataye Namah |
+हे गौरीनन्दन तुमको वन्दन
+He Gaurinandan Tumko Vandan
+शम्भुसुत गणनायकम
+Shambhusut Gananayakam
+विघ्न हारक दुख़ निवारक
+Vighna Harak Dukh Nivarak
+गणपती प्रथमेश्वरम
+Ganapati Prathameshvaram
+ओम गं गणपतये नमः
+Om Gam Ganapataye Namah
 ओम गं गणपतये नमः ॥
 Om Gam Ganapataye Namah ||
 
 [2]
 [lead]
-रिद्धि सिद्धी सुख समृद्धि ।
-Riddhi Siddhi Sukh Samriddhi |
-सर्व मंगल दायकम ।
-Sarva Mangal Dayakam |
+रिद्धि सिद्धी सुख समृद्धि
+Riddhi Siddhi Sukh Samriddhi
+सर्व मंगल दायकम
+Sarva Mangal Dayakam
 [chorus]
-रिद्धि सिद्धी सुख समृद्धि ।
-Riddhi Siddhi Sukh Samriddhi |
+रिद्धि सिद्धी सुख समृद्धि
+Riddhi Siddhi Sukh Samriddhi
 सर्व मंगल दायकम ॥
 Sarva Mangal Dayakam ||
 
 [3]
 [lead]
-गौरी तनया भालचन्द्रा ।
-Gauri Tanaya Bhalachandra |
-गजवदन अतिसुन्दरम ।
-Gajavadan Atisundaram |
+गौरी तनया भालचन्द्रा
+Gauri Tanaya Bhalachandra
+गजवदन अतिसुन्दरम
+Gajavadan Atisundaram
 [chorus]
-गौरी तनया भालचन्द्रा ।
-Gauri Tanaya Bhalachandra |
+गौरी तनया भालचन्द्रा
+Gauri Tanaya Bhalachandra
 गजवदन अतिसुन्दरम ॥
 Gajavadan Atisundaram ||
 
 [4]
 [lead]
-रूप मनहर तन पीताम्बर ।
-Rup Manahar Tan Pitambar |
-ओंकार लम्बोदरम ।
-Omkar Lambodaram |
+रूप मनहर तन पीताम्बर
+Rup Manahar Tan Pitambar
+ओंकार लम्बोदरम
+Omkar Lambodaram
 [chorus]
-रूप मनहर तन पीताम्बर ।
-Rup Manahar Tan Pitambar |
+रूप मनहर तन पीताम्बर
+Rup Manahar Tan Pitambar
 ओंकार लम्बोदरम ॥
 Omkar Lambodaram ||
 
 [5]
 [lead]
-उन्दिर वाहन पद्म आसन ।
-Undir Vahan Padma Asan |
-शान्त मुद्रा मोहितम ।
-Shant Mudra Mohitam |
+उन्दिर वाहन पद्म आसन
+Undir Vahan Padma Asan
+शान्त मुद्रा मोहितम
+Shant Mudra Mohitam
 [chorus]
-उन्दिर वाहन पद्म आसन ।
-Undir Vahan Padma Asan |
+उन्दिर वाहन पद्म आसन
+Undir Vahan Padma Asan
 शान्त मुद्रा मोहितम ॥
 Shant Mudra Mohitam ||
 
 [6]
 [lead]
-ग्यान अतुलित बल असीमित ।
-Gyan Atulit Bal Asimit |
-अष्टधाम सुशोभितम ।
-Ashtadham Sushobhitam |
+ग्यान अतुलित बल असीमित
+Gyan Atulit Bal Asimit
+अष्टधाम सुशोभितम
+Ashtadham Sushobhitam
 [chorus]
-ग्यान अतुलित बल असीमित ।
-Gyan Atulit Bal Asimit |
+ग्यान अतुलित बल असीमित
+Gyan Atulit Bal Asimit
 अष्टधाम सुशोभितम ॥
 Ashtadham Sushobhitam ||
 
 [7]
 [lead]
-शुभ लाभ संग लक्ष्मी सहचर ।
-Shubh Labh Sang Lakshmi Sahachar |
-वर प्रदायक मङ्गलम ।
-Var Pradayak Mangalam |
+शुभ लाभ संग लक्ष्मी सहचर
+Shubh Labh Sang Lakshmi Sahachar
+वर प्रदायक मङ्गलम
+Var Pradayak Mangalam
 [chorus]
-शुभ लाभ संग लक्ष्मी सहचर ।
-Shubh Labh Sang Lakshmi Sahachar |
-वर प्रदायक मङ्गलम ।
-Var Pradayak Mangalam |
+शुभ लाभ संग लक्ष्मी सहचर
+Shubh Labh Sang Lakshmi Sahachar
+वर प्रदायक मङ्गलम
+Var Pradayak Mangalam
 [together]
-ओम गं गणपतये नमः ।
-Om Gam Ganapataye Namah |
-ओम गं गणपतये नमः ।
-Om Gam Ganapataye Namah |
+ओम गं गणपतये नमः
+Om Gam Ganapataye Namah
+ओम गं गणपतये नमः
+Om Gam Ganapataye Namah
 ओम गं गणपतये नमः ॥
 Om Gam Ganapataye Namah ||
