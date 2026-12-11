@@ -113,8 +113,9 @@ test("the scripts, styles and page stay within their size budget", () => {
   // 268.63 KB then; 272 KB since 2026-12-09: Play in the app as a setting (#168) and the Vighneshvara Ashtottara's file
   // in js/parts.js, 270.26 KB then on a Mac; 277 KB since 2026-12-09: as in Nitya Upasana, the Library's Books tab with
   // the printed book, js/core/pdfs.js and js/features/pdfs.js, and its words in five languages, 276.08 KB then on a Mac; 280 KB since 2026-12-09:
-  // a bhajan printed each line once, js/text/printed-once.js, 278.92 KB then on a Mac)
-  expect(gz([...parts.scripts, ...parts.modules]), "scripts, gzip bytes").toBeLessThanOrEqual(280_000);
+  // a bhajan printed each line once, js/text/printed-once.js, 278.92 KB then on a Mac; 281 KB since 2026-12-11: as in
+  // Nitya Upasana, the printout as the printed book, the dhrupad's opening words after each verse, 280.31 KB then)
+  expect(gz([...parts.scripts, ...parts.modules]), "scripts, gzip bytes").toBeLessThanOrEqual(281_000);
   // (58.5 KB since 2026-11-11: the symbols' face and the chosen script's at the head of every font list, Traditional's
   // English and bold faces, as in Nitya Upasana: 58.09 KB then on a Mac; 60.5 KB since 2026-11-13: the bars as floating
   // pills, css/16-floating-bars.css, as in Nitya Upasana: 59.95 KB then; 62 KB since
@@ -133,8 +134,9 @@ test("the scripts, styles and page stay within their size budget", () => {
   // 2026-11-24 too: the pill shown while the page scrolls as the singing choices and the Reading sheet's rows, 74.8 KB
   // then on a Mac)
   // (76.5 KB since 2026-11-26: as in Nitya Upasana, the Listen card at the top of a text with a recording, 75.83 KB then
-  // on GitHub's; 78 KB since 2026-11-26: Play mode, its button, video and bar, 77.02 KB then on a Mac)
-  expect(gz(parts.css), "styles, gzip bytes").toBeLessThanOrEqual(78_000);
+  // on GitHub's; 78 KB since 2026-11-26: Play mode, its button, video and bar, 77.02 KB then on a Mac; 79 KB since
+  // 2026-12-11: as in Nitya Upasana, the printout as the printed book, 78.42 KB then on a Mac)
+  expect(gz(parts.css), "styles, gzip bytes").toBeLessThanOrEqual(79_000);
   // (22.5 KB since 2026-11-19: as in Nitya Upasana, the install page and Help's iOS 26 picture: 22.04 KB then; 23 KB
   // since 2026-11-20: the maker's line with Contact and Terms of use, and the Terms dialog, 22.68 KB then; 24 KB since
   // 2026-11-21: the welcome's two steps and Help on them, 23.4 KB then; 25 KB since 2026-11-24: as in Nitya Upasana, who

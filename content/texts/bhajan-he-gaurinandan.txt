@@ -10,7 +10,7 @@ lines: 14
 [lead]
 हे गौरीनन्दन तुमको वन्दन, ¦शम्भुसुत गणनायकम ।
 He Gaurinandan Tumko Vandan, ¦Shambhusut Gananayakam |
-विघ्न हारक दुख़ निवारक, ¦गणपती प्रथमेश्वरम ।
+विघ्न हारक दुःख निवारक, ¦गणपती प्रथमेश्वरम ।
 Vighna Harak Dukh Nivarak, ¦Ganapati Prathameshvaram |
 [together]
 ओम गं गणपतये नमः ॥
@@ -38,7 +38,7 @@ Om Gam Ganapataye Namah ||
 
 [4]
 [lead]
-ग्यान अतुलित बल असीमित, ¦अष्टधाम सुशोभितम ।
+ज्ञान अतुलित बल असीमित, ¦अष्टधाम सुशोभितम ।
 Gyan Atulit Bal Asimit, ¦Ashtadham Sushobhitam |
 शुभ लाभ संग लक्ष्मी सहचर, ¦वर प्रदायक मङ्गलम ।
 Shubh Labh Sang Lakshmi Sahachar, ¦Var Pradayak Mangalam |
