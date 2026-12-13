@@ -47,6 +47,8 @@ const STATES = [
   ["QR open", SETUPS.marathi, (p) => tapMore(p, "#qrb")],
   ["More menu open", SETUPS.marathi, (p) => openMore(p)],
   ["Print open", SETUPS.marathi, (p) => tapPrint(p)],
+  ["Print book open", SETUPS.marathi, (p) => tapMore(p, "#menu-book")],
+  ["Print book open, dark, Marathi menus", { ...SETUPS["marathi-menus"], th: "dark" }, (p) => tapMore(p, "#menu-book")],
   ["picture open", SETUPS.marathi, (p) => p.locator("#iconb").click()],
 ];
 
@@ -67,13 +69,14 @@ const DIALOGS = [
   ["Help", "#hlpb", "#help"],
   ["QR", "#qrb", "#qrm"],
   ["Print", "#menu-print", "#prm"],
+  ["Print book", "#menu-book", "#bkm"],
 ];
 for (const [name, opener, dialog] of DIALOGS) {
   test(`keyboard: every control in ${name} is reachable with Tab, and focus stays inside`, async ({ page, browserName }) => {
     // WebKit only tabs to links and form fields unless the "Press Tab to highlight each item" option is on
     test.skip(browserName === "webkit", "Safari's default Tab skips buttons");
     await openSite(page, SETUPS.marathi);
-    // Help, QR and Print are in the Share menu
+    // Help, QR, Print book and Print are in the Share menu
     if (opener !== "#aa") await openMore(page);
     await page.locator(opener).focus();
     await page.keyboard.press("Enter");

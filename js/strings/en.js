@@ -352,6 +352,10 @@ export default {
     close: "Close",
     whatToPrint: "‹ What to print",
     printPdf: "Print / PDF",
+    printBook: "Print book",
+    printTexts: "Print texts",
+    printBookIntro: "The ready-made book: every text, with cover and contents. It opens as a PDF; print or share it from there.",
+    printBookOwn: "To choose your own texts, use <b>Print texts</b>.",
     whatToPrint2: "What to print",
     howToPrint: "How to print",
     language: "Language",
@@ -393,6 +397,14 @@ export default {
   // The language's own name, in its own letters: Settings → Menus and buttons (js/features/settings-panel.js)
   language: {
     name: "English",
+  },
+  // Print book, from the Share menu (js/features/print-book.js): each book's pages, and its close button
+  printBook: {
+    /** @param {number} n */
+    pages: function (n) {
+      return n + (n === 1 ? " page" : " pages");
+    },
+    close: "Close",
   },
   // The place and the Sankashti dates, as in Nitya Upasana (js/features/date-card.js: skFmt, the place, its messages)
   // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)

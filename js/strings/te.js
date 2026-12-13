@@ -361,6 +361,10 @@ export default {
     close: "మూసివేయి",
     whatToPrint: "‹ ఏమి ముద్రించాలి",
     printPdf: "ముద్రించు / PDF",
+    printBook: "పుస్తకం ముద్రించు",
+    printTexts: "పాఠాలను ఎంచుకుని ముద్రించు",
+    printBookIntro: "సిద్ధంగా ఉన్న పుస్తకం: అన్ని పాఠాలు, ముఖచిత్రం మరియు విషయసూచికతో. ఇది PDFగా తెరుచుకుంటుంది; అక్కడి నుండి ముద్రించండి లేదా పంచుకోండి.",
+    printBookOwn: "మీ పాఠాలను మీరే ఎంచుకోవడానికి <b>పాఠాలను ఎంచుకుని ముద్రించు</b> వాడండి.",
     whatToPrint2: "ఏమి ముద్రించాలి",
     howToPrint: "ఎలా ముద్రించాలి",
     language: "భాష",
@@ -402,6 +406,14 @@ export default {
   // The language's own name, in its own letters: Settings → Menus and buttons (js/features/settings-panel.js)
   language: {
     name: "తెలుగు",
+  },
+  // Print book, from the Share menu (js/features/print-book.js): each book's pages, and its close button
+  printBook: {
+    /** @param {number} n */
+    pages: function (n) {
+      return n + (n === 1 ? " పేజీ" : " పేజీలు");
+    },
+    close: "మూసివేయండి",
   },
   // The Sankashti line on Home, its place and its dates (js/features/sankashti.js)
   // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)

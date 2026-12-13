@@ -341,6 +341,10 @@ export default {
     close: "બંધ કરો",
     whatToPrint: "‹ શું છાપવું",
     printPdf: "છાપો / PDF",
+    printBook: "પુસ્તિકા છાપો",
+    printTexts: "પાઠ પસંદ કરીને છાપો",
+    printBookIntro: "તૈયાર પુસ્તિકા: બધા પાઠ, મુખપૃષ્ઠ અને અનુક્રમણિકા સાથે. તે PDF તરીકે ખૂલે છે; ત્યાંથી છાપો કે મોકલો.",
+    printBookOwn: "પોતાના પાઠ પસંદ કરવા <b>પાઠ પસંદ કરીને છાપો</b> વાપરો.",
     whatToPrint2: "શું છાપવું",
     howToPrint: "કેવી રીતે છાપવું",
     language: "ભાષા",
@@ -382,6 +386,14 @@ export default {
   // The language's own name, in its own letters: Settings → Menus and buttons (js/features/settings-panel.js)
   language: {
     name: "ગુજરાતી",
+  },
+  // Print book, from the Share menu (js/features/print-book.js): each book's pages, and its close button
+  printBook: {
+    /** @param {number} n */
+    pages: function (n) {
+      return n + (n === 1 ? " પાનું" : " પાનાં");
+    },
+    close: "બંધ કરો",
   },
   // The Sankashti line on Home, its place and its dates (js/features/sankashti.js)
   // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)

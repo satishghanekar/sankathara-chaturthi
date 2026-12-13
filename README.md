@@ -17,7 +17,7 @@ What a reader sees and can do is described in the site's own **Help** (Share in 
 - **The evening** (`js/features/session-card.js`, `content/routines.json`): the texts recited every Sankathara Chaturthi evening, listed under the card. A title reads the evening from there in one scroll (`data-run`), Next › going on through it and Home after the last; a text opened from the Library or search shows on its own (`.solo`).
 - **Reading**, as in Nitya Upasana: a main and a second language (Marathi, English, or the same words in Kannada, Telugu or Gujarati letters), everyday English (*Sukhkarta*) or IAST (*sukhakartā*, made by the script, see *How the scholarly English is made*), dhrupad once or after every verse, text size and pinch, themes, high contrast, Keep screen on (minutes after the last touch), folds, a highlighted line, and the reading sheet under **Aa**. A recording of a text on YouTube, where one has been checked against the text: a Listen card at the top (its link opens YouTube where the text starts) and a line under the author line. **Play mode**: ▶ Play all over Home's list, or the ▶ beside a Listen card, plays the recordings one after another in YouTube's player inside the app, the words of each on screen, passing over texts with none; the player bar has ⏮ ❚❚ ⏭ and ■ Stop (`js/features/play.js`). Menus are in English or the language the texts are shown in (`js/strings/`).
 - **Text font:** Traditional (Tiro Devanagari, the book-style face; the default), Modern (Noto Sans) or Bold (Noto Serif SemiBold), the same three as Nitya Upasana, each with matching Kannada, Telugu and Gujarati faces and the Vedic svara marks in every script and in IAST (`fonts/README.md`). All are saved for offline on the first visit.
-- **Library and search, Settings, the bars, Print, offline and updates:** Nitya Upasana's, described in `ARCHITECTURE.md`. The top bar has Share (App, Share, QR, Print, Help) and Settings; the bottom bar ‹ Prev, Ganesha (Home), Library, Aa and Next › (on Home just Library and Aa).
+- **Library and search, Settings, the bars, Print, offline and updates:** Nitya Upasana's, described in `ARCHITECTURE.md`. The top bar has Share (App, Share, QR, Print book, Print texts, Help) and Settings; the bottom bar ‹ Prev, Ganesha (Home), Library, Aa and Next › (on Home just Library and Aa).
 - **Pictures:** `picture-360.webp` in the card's ring, `picture.webp` (945 px) full screen on a tap; the icons and `share.jpg` come from Satish's square picture. The pictures as supplied were removed on 2026-11-02 (everything here is published); they are in the repository's history, `originals/`, if ever needed.
 
 ## What is in this repository
@@ -58,9 +58,10 @@ To watch a publish: Cloudflare dashboard → **Workers & Pages** → **sankathar
 
 ## The printed book
 
-Besides the app's own Print, there is a ready-made printed book (पुस्तिका) of the evening's texts, in Devanagari and in
-English letters, A4 pages, as a Word file and a PDF. Both PDFs are in the app: Library → **Books** (पोथी)
-opens one in the phone's own PDF viewer, to print or share, and keeps it on the phone once opened.
+Besides the app's own Print texts, there is a ready-made printed book (पुस्तिका) of the evening's texts, in Devanagari
+and in English letters, A4 pages, as a Word file and a PDF. Both PDFs are in the app: Share → **Print book** and
+Library → **Books** (पोथी) open one in the phone's own PDF viewer, to print or share, and keep it on the phone once
+opened.
 
 To make them again: `cd tests && npm run book` (Devanagari) and `npm run book -- en` (English), on a Mac with Word.
 Each writes its Word file and PDF to `tests/tools/book/out/`, and copies the PDF into the app (`content/pdfs/`, its

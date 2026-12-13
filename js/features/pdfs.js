@@ -154,6 +154,11 @@ function watch() {
   }, 3000);
 }
 
+/** A book was opened from elsewhere (Print book, js/features/print-book.js): its cloud checked again, as from here */
+export function pdfOpened() {
+  watch();
+}
+
 function render() {
   var jl = document.getElementById("jl");
   if (!jl) return;
