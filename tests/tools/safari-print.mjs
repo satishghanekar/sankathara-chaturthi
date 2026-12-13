@@ -21,7 +21,9 @@ const SITE = `http://localhost:${PORT}/`;
 
 // name, settings (over the tests' BASE_PREFS), the texts (their pieces' ids, ticked in What to print: the others are
 // skipped, P.pskip), the width of a page's text in mm
-const PIECES = ["p1", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10"];
+// (every text the site has is asked of the site itself before the first run, PIECES: a list written here missed the
+// texts added since, which then printed too, 2026-12-13)
+let PIECES = [];
 const RUNS = [
   ["marathi-traditional", { lang: "mr", lead: "mr", l2: "en" }, ["p1", "a1", "a3"], 178],
   ["english-iast", { lang: "en", lead: "mr", l2: "en", tr: "iast" }, ["p1", "a1"], 178],
@@ -97,6 +99,9 @@ async function main() {
     await call("POST", `/session/${sid}/window/rect`, { width: 1400, height: 1000, x: 0, y: 0 });
     // (a script waiting for fonts or a cache to clear may take a while in Safari: a minute before it counts as failed)
     await call("POST", `/session/${sid}/timeouts`, { script: 60_000, pageLoad: 60_000 });
+    await call("POST", `/session/${sid}/url`, { url: SITE });
+    await until(sid, "document.documentElement.hasAttribute('data-ready')");
+    PIECES = await js(sid, "return window.CONTENT.categories.flatMap(function (c) { return c.pieces.map(function (p) { return p.id; }); });");
     for (const [name, prefs, ids, width] of RUNS) {
       // a clean start: no saved copy of the site (service worker, caches), the settings as given
       await call("POST", `/session/${sid}/url`, { url: SITE });
@@ -104,7 +109,7 @@ async function main() {
         sid,
         "var done = arguments[arguments.length - 1]; setTimeout(done, 10000); Promise.all([navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0, caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })]).then(function () { done(); }, function () { done(); });",
       );
-      await js(sid, "localStorage.clear(); localStorage.setItem('aarti2-prefs', arguments[0]); localStorage.setItem('nitya-welcome', '2');", [
+      await js(sid, "localStorage.clear(); localStorage.setItem('aarti2-prefs', arguments[0]); localStorage.setItem('sankathara-welcome', '2');", [
         JSON.stringify({ sv: 6, wake: 0, upf: 2, ...prefs, pskip: PIECES.filter((x) => !ids.includes(x)) }),
       ]);
       await call("POST", `/session/${sid}/url`, { url: SITE + "#" + name });
