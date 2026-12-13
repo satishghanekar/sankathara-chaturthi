@@ -132,3 +132,15 @@ describe("files", () => {
     expect(pdfHref(ONE)).toBe("content/pdfs/dasbodh.pdf");
   });
 });
+
+// The printed books' covers have the site's QR code at their foot, "Scan to get the app" and the address as a link
+// (Satish, 2026-12-13): the link is on page 1 of each, to the page that adds the app
+test("each printed book's cover links to the app (the address under its QR code)", async () => {
+  const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  for (const f of ["sankatahara-chaturthi.pdf", "sankatahara-chaturthi-en.pdf"]) {
+    const data = new Uint8Array(readFileSync(new URL("../../content/pdfs/" + f, import.meta.url)));
+    const doc = await getDocument({ data, isEvalSupported: false }).promise;
+    const links = (await (await doc.getPage(1)).getAnnotations()).map((a) => a.url).filter(Boolean);
+    expect(links, f).toContain("https://sankathara-chaturthi.pages.dev/?add");
+  }
+});

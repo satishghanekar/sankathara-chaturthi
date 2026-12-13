@@ -424,6 +424,11 @@ test("a new version keeps the books already opened, unless one was replaced @chr
   const tab = await context.newPage();
   await Promise.all([tab.waitForEvent("download"), tab.goto("content/" + kept.file).catch(() => {})]);
   await tab.close();
+  // the worker saves the book after handing it over: wait until it has (a slower machine was still saving it, CI)
+  await page.waitForFunction(
+    async (f) => !!(await (await caches.open(document.querySelector('meta[name="version"]').content)).match(new URL("content/" + f, location.href).href)),
+    kept.file,
+  );
   // a new version installs (Playwright can't serve the worker a changed script, so the saved copy is moved under an
   // older version's name and the worker installed again: it finds that copy as the previous version's), with another
   // book kept from before it was corrected: the saved copy is not the size the list now gives
