@@ -357,6 +357,10 @@ export default {
     close: "ಮುಚ್ಚಿ",
     whatToPrint: "‹ ಏನನ್ನು ಮುದ್ರಿಸಬೇಕು",
     printPdf: "ಮುದ್ರಿಸಿ / PDF",
+    printBook: "ಪುಸ್ತಕ ಮುದ್ರಿಸಿ",
+    printTexts: "ಪಠ್ಯಗಳನ್ನು ಆರಿಸಿ ಮುದ್ರಿಸಿ",
+    printBookIntro: "ಸಿದ್ಧ ಪುಸ್ತಕ: ಎಲ್ಲ ಪಠ್ಯಗಳು, ಮುಖಪುಟ ಮತ್ತು ಪರಿವಿಡಿಯೊಂದಿಗೆ. ಇದು PDF ಆಗಿ ತೆರೆಯುತ್ತದೆ; ಅಲ್ಲಿಂದ ಮುದ್ರಿಸಿ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಿ.",
+    printBookOwn: "ನಿಮ್ಮದೇ ಪಠ್ಯಗಳನ್ನು ಆರಿಸಲು <b>ಪಠ್ಯಗಳನ್ನು ಆರಿಸಿ ಮುದ್ರಿಸಿ</b> ಬಳಸಿ.",
     whatToPrint2: "ಏನನ್ನು ಮುದ್ರಿಸಬೇಕು",
     howToPrint: "ಹೇಗೆ ಮುದ್ರಿಸಬೇಕು",
     language: "ಭಾಷೆ",
@@ -398,6 +402,14 @@ export default {
   // The language's own name, in its own letters: Settings → Menus and buttons (js/features/settings-panel.js)
   language: {
     name: "ಕನ್ನಡ",
+  },
+  // Print book, from the Share menu (js/features/print-book.js): each book's pages, and its close button
+  printBook: {
+    /** @param {number} n */
+    pages: function (n) {
+      return n + (n === 1 ? " ಪುಟ" : " ಪುಟಗಳು");
+    },
+    close: "ಮುಚ್ಚಿ",
   },
   // The Sankashti line on Home, its place and its dates (js/features/sankashti.js)
   // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)

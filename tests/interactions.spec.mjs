@@ -244,9 +244,9 @@ test("Settings on a phone held sideways: the tabs, the preview beside the readin
   await expect(page.locator("#st")).toBeVisible();
 });
 
-// Share in the top bar, as in Nitya Upasana: App, Share, QR, Print and Help; a choice closes it, Escape
-// closes it with focus on Share
-test("Share opens App, Share, QR, Print and Help, and closes cleanly @mobile", async ({ page }) => {
+// Share in the top bar, as in Nitya Upasana: App, Share, QR, Print and Help; here Print book above Print, which is
+// named Print texts (Satish, 2026-12-13); a choice closes it, Escape closes it with focus on Share
+test("Share opens App, Share, QR, Print book, Print texts and Help, and closes cleanly @mobile", async ({ page }) => {
   await openSite(page, SETUPS.english);
   await expect(page.locator("#shr")).toBeHidden();
   await page.locator("#tmb").click();
@@ -255,14 +255,17 @@ test("Share opens App, Share, QR, Print and Help, and closes cleanly @mobile", a
   expect(await page.locator("#shr button:visible").evaluateAll((l) => l.map((b) => b.id).filter((i) => i !== "inb"))).toEqual([
     "shb",
     "qrb",
+    "menu-book",
     "menu-print",
     "hlpb",
   ]);
   await expect(page.locator("#shr span.mr:visible")).toHaveCount(0);
   // Print is here on every screen and not in the bar, named by its word and as tall as a finger needs
   await expect(page.locator("#prb")).toHaveCount(0);
-  await expect(page.locator("#menu-print")).toHaveAccessibleName("Print");
+  await expect(page.locator("#menu-print")).toHaveAccessibleName("Print texts");
+  await expect(page.locator("#menu-book")).toHaveAccessibleName("Print book");
   expect((await page.locator("#menu-print").boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect((await page.locator("#menu-book").boundingBox()).height).toBeGreaterThanOrEqual(44);
   await page.keyboard.press("Escape");
   await expect(page.locator("#shr")).toBeHidden();
   await expect(page.locator("#tmb")).toBeFocused();

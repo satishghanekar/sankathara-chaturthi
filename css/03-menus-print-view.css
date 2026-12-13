@@ -1474,3 +1474,103 @@ ol.toc a {
 .prrow[hidden] {
   display: none;
 }
+
+/* ==== Print book (#bkm, js/features/print-book.js), from the Share menu: the QR code's dialog with the print
+   builder's title row (✕), a line on what the book is, one row per book (a small cover, its title and pages, ›) and a
+   line pointing to Print texts ==== */
+#bkm {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#bkm[hidden] {
+  display: none;
+}
+#bkm > .bkc {
+  margin-block: auto;
+  width: min(420px, 100%);
+  padding-top: 0;
+  text-align: start;
+}
+#bkm .qrt:focus {
+  outline: none;
+}
+.bkn {
+  margin: 4px 0 12px;
+  font: 400 var(--fz-m)/1.45 var(--lat);
+  color: var(--muted);
+}
+.bkn.bko {
+  margin: 12px 0 0;
+  font-size: var(--fz-s);
+}
+.bkl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bkr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.bkr:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .bkr:hover {
+    border-color: var(--accent);
+  }
+}
+.bkcv {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 46px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 600 var(--fz-m)/1 var(--body);
+  box-shadow: 2px 2px 0 var(--rule);
+}
+.bkt {
+  flex: 1;
+  min-width: 0;
+}
+.bkn1 {
+  display: block;
+  font: 700 var(--fz-l)/1.3 var(--body);
+  color: var(--accent);
+}
+.bkn1[lang="en"] {
+  font-family: var(--lat);
+}
+.bkn2 {
+  display: block;
+  font: 400 var(--fz-s)/1.4 var(--lat);
+  color: var(--muted);
+}
+.bkgo {
+  flex: none;
+  font: 600 var(--fz-xl)/1 var(--lat);
+  color: var(--accent);
+}

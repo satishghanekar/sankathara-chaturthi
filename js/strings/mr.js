@@ -341,6 +341,10 @@ export default {
     close: "बंद",
     whatToPrint: "‹ काय प्रिंट करायचे",
     printPdf: "प्रिंट / PDF",
+    printBook: "पुस्तिका छापा",
+    printTexts: "पाठ निवडून छापा",
+    printBookIntro: "तयार पुस्तिका: सर्व पाठ, मुखपृष्ठ आणि अनुक्रमणिकेसह. ती PDF म्हणून उघडते; तिथून छापा किंवा पाठवा.",
+    printBookOwn: "स्वतः पाठ निवडण्यासाठी <b>पाठ निवडून छापा</b> वापरा.",
     whatToPrint2: "काय प्रिंट करायचे",
     howToPrint: "कसे प्रिंट करायचे",
     language: "भाषा",
@@ -381,6 +385,14 @@ export default {
   },
   language: {
     name: "मराठी",
+  },
+  // Print book, from the Share menu (js/features/print-book.js): each book's pages, and its close button
+  printBook: {
+    /** @param {number} n */
+    pages: function (n) {
+      return dv(n) + (n === 1 ? " पान" : " पाने");
+    },
+    close: "बंद करा",
   },
   // the Library's Books tab: each book's cloud, for screen readers (js/features/pdfs.js)
   pdfs: {

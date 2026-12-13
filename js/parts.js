@@ -78,6 +78,7 @@ var SITE_PARTS = (function () {
     "features/youtube",
     "core/pdfs",
     "features/pdfs",
+    "features/print-book",
     "features/contents-list",
     "features/clicks",
     "features/pinch",
