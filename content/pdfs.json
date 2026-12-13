@@ -17,7 +17,7 @@
    "category": "book",
    "language": "mr",
    "pages": 30,
-   "size": 1520205
+   "size": 1540376
   },
   {
    "id": "book-english",
@@ -27,7 +27,7 @@
    "category": "book",
    "language": "en",
    "pages": 30,
-   "size": 1419041
+   "size": 1428791
   }
  ]
 }
