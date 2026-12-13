@@ -145,8 +145,9 @@ test("the scripts, styles and page stay within their size budget", () => {
   // sings, the pill's singing choices with their drawings and the Reading sheet's rows, 24.2 KB then)
   // 25.5 KB since 2026-12-09: the QR code at the highest error correction, with Ganesha in its middle (tools/qr.mjs);
   // 26 KB since 2026-12-09: the Library's tabs Chants | Books and Help on the printed book, 25.64 KB then; 26.5 KB since
-  // 2026-12-13: Print book in the Share menu, its sheet and Help on it, 26.07 KB then
-  expect(gz(["index.html"]), "index.html, gzip bytes").toBeLessThanOrEqual(26_500);
+  // 2026-12-13: Print book in the Share menu, its sheet and Help on it, 26.07 KB then; 27 KB since 2026-12-13 too: Help
+  // brought up to date (recordings, who sings, the printout), 26.68 KB then
+  expect(gz(["index.html"]), "index.html, gzip bytes").toBeLessThanOrEqual(27_000);
 });
 
 // The Content-Security-Policy in _headers (Cloudflare Pages sends it; tests/serve.mjs too, so every test runs under it):
