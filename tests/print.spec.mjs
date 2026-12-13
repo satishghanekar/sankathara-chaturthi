@@ -863,6 +863,8 @@ test("more than one text: a cover, the contents, the texts, a closing page @chro
       url: pv.querySelector(".pvclose .pvurl").textContent,
       rules: pv.querySelectorAll(".pvs .pvtitle .pvorn-rule").length,
       ends: pv.querySelectorAll(".pvs .pvorn-end").length,
+      ganesha: [...pv.querySelectorAll(".pvs .pvtitle .pvorn-rule, .pvcover .pvorn")].map((o) => !!o.querySelector(".pvorn-g path")),
+      ganeshaInk: getComputedStyle(pv.querySelector(".pvs .pvorn-g")).stroke,
       ebg: document.fonts.check('16px "EB Garamond"'),
     };
   });
@@ -876,6 +878,9 @@ test("more than one text: a cover, the contents, the texts, a closing page @chro
   expect(got.url).toBe("sankathara-chaturthi.pages.dev");
   expect(got.rules).toBe(3);
   expect(got.ends).toBe(3);
+  // Ganesha (the Home button's) under each title and on the cover, as in the printed book, in maroon (Satish 2026-12-13)
+  expect(got.ganesha).toEqual([true, true, true, true, true]);
+  expect(got.ganeshaInk).not.toBe("none");
   expect(got.ebg).toBe(true);
   const pdf = await pdfPages(page, "Letter");
   expect(pdf.pages[pdf.pages.length - 1]).toContain("sankathara-chaturthi.pages.dev");
