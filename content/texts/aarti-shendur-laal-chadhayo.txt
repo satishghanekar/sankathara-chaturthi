@@ -7,7 +7,7 @@ line-ids: s2l
 refrain: every-verse
 credit: author gosavinandan
 lines: 15
-letters: 488
+letters: 487
 ---
 [dhrupad]
 जय जय श्री गणराज विद्यासुखदाता ।
