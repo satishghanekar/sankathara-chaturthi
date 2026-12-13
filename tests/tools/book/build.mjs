@@ -2,8 +2,11 @@
 // Docs) and a PDF (Word on a Mac renders it, ./topdf.sh). Satish, 2026-12-08/09: the Atharvashirsha set as the
 // Shivanjali book is; the bhajans each line once, as printed bhajan books are and as the app prints them
 // (js/text/printed-solo.js, one rule for both); a footer on every page with the text's name
-// and credit and the page number in Devanagari; a contents page with page numbers and no sections; the Vighneshvara
-// Ashtottara two names a line, just before the first aarti; no leading spaces; no closing page.
+// and credit and the page number in Devanagari; a contents page with page numbers; the Vighneshvara Ashtottara two
+// names a line, just before the first aarti; no leading spaces. Satish, 2026-12-13 ("make the ganesha bigger and do
+// all of them"): the app's Ganesha, larger, in place of the lotus (ornaments.mjs), the Atharvashirsha's lines no longer
+// stretched edge to edge, the Ashtottara's names in two even columns where they fit the page (the Devanagari book), the
+// footer a little larger with the page number between gold dots, and the cover framed in gold. No closing page.
 // Run from tests/: npm run book. It writes tools/book/out/book.docx and book.pdf. The English book, the same texts in
 // their everyday English lines (EB Garamond, page numbers in digits): npm run book -- en, book-en.docx and book-en.pdf.
 // The contents' page numbers are read back from the PDF (each text's first page has its large title) and, when they
@@ -205,7 +208,7 @@ const widths = (list, font, pt) =>
     [list, font, pt * S],
   );
 
-async function piece(x) {
+async function body(x) {
   const t = x.t,
     { id } = x,
     lang = FONT[t.language] || FONT.mr,
@@ -253,7 +256,9 @@ async function piece(x) {
       out.push(
         new D.Paragraph({
           children: [run(nb(p.s), lang, pt, "000000")],
-          alignment: short ? C.CENTER : C.JUSTIFIED, // both edges even, as the Shivanjali book (on A4, 2026-12-11)
+          // the lines end where they end, not stretched to both edges (2026-12-11 to 12-13 they were, as the Shivanjali
+          // book): stretched Devanagari opens wide uneven gaps between words
+          alignment: short ? C.CENTER : C.LEFT,
           indent: short ? undefined : { firstLine: z(480) },
           widowControl: false,
           spacing: zs({ before: 0, after: 0, line: Math.round((EN ? 440 : 690) * (TIGHT[id] || 1)), lineRule: D.LineRuleType.EXACT }),
@@ -272,7 +277,7 @@ async function piece(x) {
     }),
   );
   // who wrote it is in every page's footer, so not under the title as well
-  out.push(para([img("rule.png", 150, 19, W.rule)], { keepNext: true, spacing: zs({ before: 30, after: 70 }) }));
+  out.push(para([img("rule.png", 150, 25, W.rule)], { keepNext: true, spacing: zs({ before: 30, after: 70 }) }));
   const every = t.refrain === "every-verse";
   const asWritten = t.stanzaNumbers === "as-written" || t.layout === "lines";
   const lines = t.layout === "lines";
@@ -342,7 +347,29 @@ async function piece(x) {
       lang,
       pt,
     );
-  const left = Math.max(0, Math.round((WIDE - Math.max(...ws)) / 2));
+  all.forEach((l, i) => (l.w = ws[i]));
+  // a names-list's pairs in two even columns: every second name starts at the same place (Satish, 2026-12-13)
+  const PAIR = EN ? /(?<=\|) (?=Om)/ : /(?<=।) (?=ॐ)/;
+  let col = 0;
+  const pairs = lines ? all.filter((l) => PAIR.test(l.s)) : [];
+  if (pairs.length) {
+    pairs.forEach((l) => ([l.a, l.b] = l.s.split(PAIR)));
+    const wa = await widths(
+        pairs.map((l) => l.a),
+        lang,
+        pt,
+      ),
+      wb = await widths(
+        pairs.map((l) => l.b),
+        lang,
+        pt,
+      );
+    col = Math.max(...wa) + z(300);
+    // (only when the two columns fit the page: the English names are too long for it, so they stay as they were)
+    if (col + Math.max(...wb) <= WIDE) pairs.forEach((l, i) => (l.w = col + wb[i]));
+    else pairs.forEach((l) => (l.a = l.b = undefined));
+  }
+  const left = Math.max(0, Math.round((WIDE - Math.max(...all.map((l) => l.w))) / 2));
   // a names-list's last name alone (॥ १११ ॥) never starts a page: the group before it goes with it
   const lastAlone = lines && blocks.length > 1 && blocks.at(-1).ls.length === 1 ? blocks.at(-2).bi : -1;
   blocks.forEach(({ b, bi, ls, box }) => {
@@ -363,7 +390,10 @@ async function piece(x) {
       o.indent = { left, right: box ? Math.max(0, left - 200) : 0 };
       if (l.small) o.alignment = C.CENTER; // "३ वेळा" centred in its box (Satish, 2026-12-11)
       // a bhajan's lines sung by everyone red, as the dhrupad is ("highlight the chorus part in red")
-      out.push(para([run(l.s, lang, l.small ? 10.5 : pt, box || l.all ? MAROON : INK)], o));
+      if (l.a) {
+        o.tabStops = [{ type: D.TabStopType.LEFT, position: left + col }];
+        out.push(para([run(l.a, lang, pt, INK), new D.TextRun({ children: [new D.Tab()] }), run(l.b, lang, pt, INK)], o));
+      } else out.push(para([run(l.s, lang, l.small ? 10.5 : pt, box || l.all ? MAROON : INK)], o));
     });
     if (every && b.kind === "stanza") {
       // the dhrupad's cue after every stanza, centred between gold dandas: its opening words and "…", no word
@@ -391,6 +421,9 @@ async function piece(x) {
   return out;
 }
 
+// (no mark at a text's end: every text starts on a page of its own here, and one pushed five full pages onto a second)
+const piece = body;
+
 const pieces = new Map();
 for (const x of texts) pieces.set(x, await piece(x));
 await br.close();
@@ -398,7 +431,8 @@ await br.close();
 const none = { style: D.BorderStyle.NONE, size: 0, color: "auto" };
 function build(starts) {
   const cover = [
-    para([run(W.om, FONT.sa, 13, GOLD)], { spacing: zs({ before: 700, after: 300 }) }),
+    // (lower than before, so the cover sits in the middle of its frame)
+    para([run(W.om, FONT.sa, 13, GOLD)], { spacing: zs({ before: 1650, after: 300 }) }),
     para([img("cover.png", 408, 408, W.cover)]),
     para([run(W.title, FONT.head, EN ? 36 : 42, MAROON)], { spacing: zs({ before: 260, after: 60 }) }),
     para([run(W.kinds, FONT.mr, 14, GOLD)]),
@@ -416,7 +450,7 @@ function build(starts) {
   // twenty texts on one page
   const contents = [
     para([run(W.contents, FONT.head, 26, MAROON)], { spacing: zs({ before: 0, after: 20 }) }),
-    para([img("rule.png", 150, 19, W.rule)], { spacing: zs({ before: 60, after: 80 }) }),
+    para([img("rule.png", 150, 25, W.rule)], { spacing: zs({ before: 60, after: 80 }) }),
     new D.Table({
       borders: D.TableBorders.NONE,
       width: { size: WIDE, type: D.WidthType.DXA },
@@ -442,6 +476,7 @@ function build(starts) {
   ];
   const type = D.SectionType.NEXT_PAGE;
   // the same footer on every inside page: a thin black line, the words below it, the page number in Devanagari
+  // (no title at the top of a page a text carries on to: the footer names it, Satish, 2026-12-13)
   const lined = (children, words) => ({
     properties: {
       page: {
@@ -451,24 +486,27 @@ function build(starts) {
       },
       type,
     },
-    footers: {
-      default: new D.Footer({
-        children: [
-          para([run(words, FONT.mr, 9.5, "000000")], { border: { top: { style: D.BorderStyle.SINGLE, size: 4, color: "000000", space: 3 } } }),
-          para([
-            new D.TextRun({
-              children: [D.PageNumber.CURRENT],
-              font: f(FONT.mr),
-              size: z(24),
-              color: "000000",
-              language: { value: EN ? "en-US" : "hi-IN", bidirectional: EN ? "en-US" : "hi-IN" },
-            }),
-          ]),
-        ],
-      }),
-    },
+    footers: { default: foot(words) },
     children,
   });
+  // the footer, its words a little larger and the page number between gold dots (Satish, 2026-12-13)
+  const foot = (words) =>
+    new D.Footer({
+      children: [
+        para([run(words, FONT.mr, 10.5, "000000")], { border: { top: { style: D.BorderStyle.SINGLE, size: 4, color: "000000", space: 3 } } }),
+        para([
+          run("•   ", FONT.mr, 10, GOLD),
+          new D.TextRun({
+            children: [D.PageNumber.CURRENT],
+            font: f(FONT.mr),
+            size: z(24),
+            color: "000000",
+            language: { value: EN ? "en-US" : "hi-IN", bidirectional: EN ? "en-US" : "hi-IN" },
+          }),
+          run("   •", FONT.mr, 10, GOLD),
+        ]),
+      ],
+    });
   return new D.Document({
     title: W.title,
     creator: "",
@@ -481,7 +519,26 @@ function build(starts) {
       },
     },
     sections: [
-      { properties: { page, type }, footers: { default: new D.Footer({ children: [para([])] }) }, children: cover },
+      // the cover framed, a thick and a thin gold line round the page, as a pothi's cover is (Satish, 2026-12-13)
+      {
+        properties: {
+          page: {
+            ...page,
+            borders: {
+              pageBorders: { display: D.PageBorderDisplay.ALL_PAGES, offsetFrom: D.PageBorderOffsetFrom.PAGE },
+              ...Object.fromEntries(
+                ["pageBorderTop", "pageBorderBottom", "pageBorderLeft", "pageBorderRight"].map((k) => [
+                  k,
+                  { style: D.BorderStyle.THICK_THIN_MEDIUM_GAP, size: 24, color: "B98A3A", space: 28 },
+                ]),
+              ),
+            },
+          },
+          type,
+        },
+        footers: { default: new D.Footer({ children: [para([])] }) },
+        children: cover,
+      },
       lined(contents, W.contents),
       ...texts.map((x) => lined(pieces.get(x), [x.t.title, ...x.credit.slice(0, 1)].join(" · "))),
     ],
