@@ -556,7 +556,7 @@
     line-height: 1.2;
   }
   #pv .pvtitle .pvorn-rule {
-    margin: 2.5pt 0 0;
+    margin: 0.5pt 0 0;
   }
   /* (a little smaller under a text's title: clear of the marks under its letters, which Safari drew it through when it
      was tucked into the title's line, and no taller than the title's room below it: no text a page longer) */
@@ -566,7 +566,7 @@
   }
   #pv .pvorn-rule svg {
     width: 44mm;
-    height: 2.7mm;
+    height: 5.3mm;
   }
   #pv .pvorn-end {
     margin-top: 7pt;
@@ -834,10 +834,11 @@
     color: var(--accent);
     font-size: 11pt;
   }
-  /* the lotus between its lines large enough to read as one (its rule a little wider than before, as tall as the room) */
+  /* Ganesha (the Home button's, as in the printed book; a lotus till 2026-12-13) between its lines, as large as the
+     room allows (closer to the title, above), and no taller, or a side-by-side aarti that fills its page takes two */
   #pv .pvtitle .pvorn-rule svg {
-    width: 30mm;
-    height: 1.9mm;
+    width: 21mm;
+    height: 2.5mm;
   }
   /* side by side: the dhrupad's lines and its cue centred in each language's column */
   #pv .pvt tr:is(.pvref, .pvcuerow) td {
@@ -856,6 +857,9 @@
   }
   #pv :is(.pvorn-rule, .pvorn-end) {
     color: var(--book-rule);
+  }
+  #pv .pvorn-g {
+    stroke: var(--accent);
   }
   /* stylelint-disable plugin/no-unsupported-browser-features -- named pages: Safari and older browsers keep the digits */
   #pv[data-digits="mr"] {

@@ -64,16 +64,26 @@ export function createWriter(o) {
     if (html !== undefined) e.innerHTML = html;
     return e;
   }
-  // The printout's ornaments, one set used everywhere (Satish 2026-11-17, "a book-like feel"): a rule with a diamond
-  // under a title, three diamonds where a text ends, a lotus on the cover. Drawn (SVG, in the accent colour through
+  // The printout's ornaments, one set used everywhere (Satish 2026-11-17, "a book-like feel"): a rule with Ganesha
+  // under a title, three diamonds where a text ends, Ganesha in rings on the cover. Drawn (SVG, in the accent colour through
   // currentColor), never a background: Safari leaves backgrounds off the paper unless the reader asks for them
   /** @type {Record<string, string>} */
   var ORN = {
-    // two thin lines with a small lotus between them, as under a title in the printed book (Satish, 2026-12-11)
-    rule: '<svg viewBox="0 0 200 14" aria-hidden="true"><path d="M0 9H86M114 9H200" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M100 2c3 3.5 3 6 0 9-3-3-3-5.5 0-9zM100 11c-3.5-.5-7-2.5-9-5.5 3.5.2 6.5 2 9 5.5zM100 11c3.5-.5 7-2.5 9-5.5-3.5.2-6.5 2-9 5.5z" fill="currentColor"/></svg>',
+    // two thin lines with the Home button's Ganesha (#ash in index.html) between them, as under a title in the printed
+    // book (Satish, 2026-12-13: the lotus to "the app's home page ganesha"; tests/tools/book/ornaments.mjs)
+    rule:
+      '<svg viewBox="0 0 200 24" aria-hidden="true"><path d="M0 13H82M118 13H200" fill="none" stroke="currentColor" stroke-width=".8"/>' +
+      '<circle cx="84.5" cy="13" r="1.3" fill="currentColor"/><circle cx="115.5" cy="13" r="1.3" fill="currentColor"/>' +
+      '<g class="pvorn-g" transform="translate(88 0)" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M8.6 5.5c.5-1.9 1.8-3.1 3.4-3.7 1.6.6 2.9 1.8 3.4 3.7"/><path d="M8.4 5.6h7.2"/><path d="M8.4 5.6c-.4 3.6.6 6.3 2.4 7.4.1 3.3 0 6.3 1.9 7.6 1.6 1 3.5 0 3.2-1.8-.2-1-1.3-1.3-1.8-.6"/><path d="M15.6 5.6c.4 3.6-.6 6.2-2.6 7.2"/><path d="M8.4 5.6C5.6 4.5 2.4 6 2.8 9.6c.3 2.6 2.4 3.7 4.8 3"/><path d="M15.6 5.6c2.8-1.1 6 .4 5.6 4-.3 2.6-2.4 3.7-4.8 3"/><path d="M12 7v1.8"/><path d="M9.3 13.6l-.9 1.6"/></g></svg>',
     end: '<svg viewBox="0 0 44 12" aria-hidden="true"><path d="M8 2 12 6 8 10 4 6zM22 1 27 6 22 11 17 6zM36 2 40 6 36 10 32 6z" fill="currentColor"/></svg>',
+    // the cover's: Ganesha in two rings, as on the printed book's cover (it was a lotus till 2026-12-13); the key keeps
+    // its old name
     lotus:
-      '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="32" cy="32" r="30" stroke-width="1.2"/><circle cx="32" cy="32" r="22" stroke-width=".8"/><path d="M32 12c6 10 6 14 0 20-6-6-6-10 0-20zM52 32c-10 6-14 6-20 0 6-6 10-6 20 0zM32 52c-6-10-6-14 0-20 6 6 6 10 0 20zM12 32c10-6 14-6 20 0-6 6-10 6-20 0z"/></g></svg>',
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="32" cy="32" r="30" stroke-width="1.2"/>' +
+      '<circle cx="32" cy="32" r="22" stroke-width=".8"/></g>' +
+      '<g class="pvorn-g" transform="translate(17 16) scale(1.25)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M8.6 5.5c.5-1.9 1.8-3.1 3.4-3.7 1.6.6 2.9 1.8 3.4 3.7"/><path d="M8.4 5.6h7.2"/><path d="M8.4 5.6c-.4 3.6.6 6.3 2.4 7.4.1 3.3 0 6.3 1.9 7.6 1.6 1 3.5 0 3.2-1.8-.2-1-1.3-1.3-1.8-.6"/><path d="M15.6 5.6c.4 3.6-.6 6.2-2.6 7.2"/><path d="M8.4 5.6C5.6 4.5 2.4 6 2.8 9.6c.3 2.6 2.4 3.7 4.8 3"/><path d="M15.6 5.6c2.8-1.1 6 .4 5.6 4-.3 2.6-2.4 3.7-4.8 3"/><path d="M12 7v1.8"/><path d="M9.3 13.6l-.9 1.6"/></g></svg>',
   };
   /** @param {string} kind  "rule", "end" or "lotus" */
   function orn(kind) {
@@ -551,7 +561,7 @@ export function createWriter(o) {
     return e;
   }
   // The cover of a printout of more than one text (as in Nitya Upasana, Satish 2026-11-17, "a book-like feel"): the
-  // lotus, the site's name, how many texts and how long they take, and the day. A frame as tall as what is in it, never
+  // Ganesha, the site's name, how many texts and how long they take, and the day. A frame as tall as what is in it, never
   // the page's height: Safari prints a little smaller and its pages are not known, and its lines are borders, which
   // Safari always prints
   /** @param {HTMLElement} into @param {any} src @param {Extras} ex */
