@@ -6,7 +6,7 @@ legacy-id: a10
 line-ids: s10l
 credit: author shardha-ram-phillauri
 lines: 30
-letters: 928
+letters: 932
 ---
 [1]
 ॐ जय जगदीश हरे, ¦स्वामी जय जगदीश हरे ।
