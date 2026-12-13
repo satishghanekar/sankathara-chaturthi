@@ -43,6 +43,8 @@ const W = EN
       singer: "Singer: Jagjit Singh (Shri Ganesh, 2005)",
       cover: "Shri Ganesha and the fifteen phases of the moon",
       rule: "ornament",
+      scan: "Scan to get the app",
+      qr: "QR code: the app's address",
     }
   : {
       om: "॥ ॐ गं गणपतये नमः ॥",
@@ -54,6 +56,8 @@ const W = EN
       singer: "गायक : जगजीत सिंह (श्री गणेश, २००५)",
       cover: "श्री गणेश आणि चंद्राच्या पंधरा कला",
       rule: "नक्षी",
+      scan: "ॲपसाठी स्कॅन करा",
+      qr: "QR कोड: ॲपचा पत्ता",
     };
 // a line's end marks and a stanza's number, as each language writes them
 const END = EN ? /\s*\|{1,2}\s*$/ : /\s*[।॥]\s*$/;
@@ -431,11 +435,19 @@ await br.close();
 const none = { style: D.BorderStyle.NONE, size: 0, color: "auto" };
 function build(starts) {
   const cover = [
-    // (lower than before, so the cover sits in the middle of its frame)
-    para([run(W.om, FONT.sa, 13, GOLD)], { spacing: zs({ before: 1650, after: 300 }) }),
-    para([img("cover.png", 408, 408, W.cover)]),
+    // the picture a little larger and everything higher in the frame, with the site's QR code at its foot, "Scan to get
+    // the app" and the address (a link in the PDF) under it (Satish, 2026-12-13, mock-up A4: "move the qr to bottom",
+    // "should we add the url too")
+    para([run(W.om, FONT.sa, 13, GOLD)], { spacing: zs({ before: 300, after: 300 }) }),
+    para([img("cover.png", 450, 450, W.cover)]),
     para([run(W.title, FONT.head, EN ? 36 : 42, MAROON)], { spacing: zs({ before: 260, after: 60 }) }),
     para([run(W.kinds, FONT.mr, 14, GOLD)]),
+    para([img("qr.png", 72, 72, W.qr)], { spacing: zs({ before: 420, after: 60 }) }),
+    para([run(W.scan, FONT.mr, 10, GOLD)]),
+    para(
+      [new D.ExternalHyperlink({ link: "https://sankathara-chaturthi.pages.dev/?add", children: [run("sankathara-chaturthi.pages.dev", FONT.mr, 8.5, GOLD)] })],
+      { spacing: zs({ before: 20, after: 0 }) },
+    ),
   ];
   const c = (w, kids, align, pad, under, span) =>
     new D.TableCell({

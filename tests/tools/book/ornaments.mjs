@@ -1,8 +1,9 @@
 // The book's ornaments, drawn from the Home button's Ganesha (#ash in index.html), as the QR code's middle is
 // (tools/qr.mjs): rule.png, Ganesha between two gold lines and dots, under every title and on the contents and
 // closing pages (in place of the lotus, Satish, 2026-12-13: "the lotus on the line can change to the app's home page
-// ganesha", "make the ganesha bigger").
-// Run from tests/: node tools/book/ornaments.mjs, then npm run book (and -- en).
+// ganesha", "make the ganesha bigger"); and qr.png, the site's QR code (#qrm, tools/qr.mjs) for the foot of the cover
+// (Satish, 2026-12-13: "Scan to get the app" under it, and the address).
+// Run from tests/: node tools/book/ornaments.mjs (after node tools/qr.mjs), then npm run book (and -- en).
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
@@ -10,6 +11,8 @@ const HERE = new URL("./", import.meta.url);
 const html = readFileSync(new URL("../../../index.html", import.meta.url), "utf8");
 const ash = /<button type="button" id="ash"[^>]*><svg[^>]*>(.*?)<\/svg>/.exec(html);
 if (!ash) throw new Error("index.html: no Home button (#ash) to take Ganesha from");
+const qr = /<div class="qri">(<svg[\s\S]*?<\/svg>)/.exec(html);
+if (!qr) throw new Error("index.html: no QR code (.qri)");
 const MAROON = "#7b1113",
   GOLD = "#b5873a";
 const ganesha = (x, y, s) =>
@@ -21,11 +24,15 @@ const rule = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="100" v
   ${ganesha(255, 4, 3.75)}</svg>`;
 
 const br = await chromium.launch({ channel: "chrome" });
-for (const [name, svg, w, h] of [["rule.png", rule, 600, 100]]) {
+const code = qr[1].replace('width="100%" height="100%"', 'width="300" height="300"').replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+for (const [name, svg, w, h] of [
+  ["rule.png", rule, 600, 100],
+  ["qr.png", code, 300, 300],
+]) {
   const p = await br.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 4 });
   await p.setContent(`<body style="margin:0;background:transparent">${svg}</body>`);
   await p.screenshot({ path: new URL(name, HERE).pathname, omitBackground: true });
   await p.close();
 }
 await br.close();
-console.log("Written: tools/book/rule.png");
+console.log("Written: tools/book/rule.png, tools/book/qr.png");
