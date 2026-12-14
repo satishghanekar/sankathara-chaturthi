@@ -3,6 +3,9 @@
 // closing pages (in place of the lotus, Satish, 2026-12-13: "the lotus on the line can change to the app's home page
 // ganesha", "make the ganesha bigger"); and qr.png, the site's QR code (#qrm, tools/qr.mjs) for the foot of the cover
 // (Satish, 2026-12-13: "Scan to get the app" under it, and the address).
+// The book's other pictures are not drawn here: seal.png (the temple's logo, taken from the Shivanjali PDF and trimmed to
+// its circle), frame.jpg (the Shivanjali book's red border round a white A4 page, 300 dpi) and temple.jpg (the temple, from
+// its Hindi booklet's back page), all 2026-12-13.
 // Run from tests/: node tools/book/ornaments.mjs (after node tools/qr.mjs), then npm run book (and -- en).
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";

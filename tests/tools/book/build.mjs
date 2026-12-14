@@ -6,7 +6,9 @@
 // names a line, just before the first aarti; no leading spaces. Satish, 2026-12-13 ("make the ganesha bigger and do
 // all of them"): the app's Ganesha, larger, in place of the lotus (ornaments.mjs), the Atharvashirsha's lines no longer
 // stretched edge to edge, the Ashtottara's names in two even columns where they fit the page (the Devanagari book), the
-// footer a little larger with the page number between gold dots, and the cover framed in gold. No closing page.
+// footer a little larger with the page number between gold dots. Later that day the cover and the last page took the
+// Shivanjali books' look (the temple's red border and logo), Aarti Jai Jagdish Hare moved to the last page as on the
+// temple's booklets, with a notes page before it.
 // Run from tests/: npm run book. It writes tools/book/out/book.docx and book.pdf. The English book, the same texts in
 // their everyday English lines (EB Garamond, page numbers in digits): npm run book -- en, book-en.docx and book-en.pdf.
 // The contents' page numbers are read back from the PDF (each text's first page has its large title) and, when they
@@ -45,6 +47,11 @@ const W = EN
       rule: "ornament",
       scan: "Scan to get the app",
       qr: "QR code: the app's address",
+      notes: "Notes",
+      edition: "English",
+      seal: "Bharatiya Hindu Temple, Columbus, Ohio",
+      temple: "Bharatiya Hindu Temple",
+      refrain: "|| Om Jai Jagdish Hare ||",
     }
   : {
       om: "॥ ॐ गं गणपतये नमः ॥",
@@ -58,7 +65,16 @@ const W = EN
       rule: "नक्षी",
       scan: "ॲपसाठी स्कॅन करा",
       qr: "QR कोड: ॲपचा पत्ता",
+      notes: "टिपा",
+      edition: "Marathi",
+      seal: "भारतीय हिंदू मंदिर, कोलंबस, ओहायो",
+      temple: "भारतीय हिंदू मंदिर",
+      refrain: "॥ ॐ जय जगदीश हरे ॥",
     };
+// the temple's details, as on its own books (the Shivanjali book's first page), and the last page's foot line, the
+// same in both books (Satish, 2026-12-13: "January 2027", "keep the donation line")
+const ADDRESS = ["Bharatiya Hindu Temple", "3671 Hyatts Road, Powell, OH 43065", "www.columbushindutemple.org", "bht@bhtohio.org · (740) 369-0717"];
+const FOOT = ["Suggested donation $10", "January 2027", W.edition + " edition"];
 // a line's end marks and a stanza's number, as each language writes them
 const END = EN ? /\s*\|{1,2}\s*$/ : /\s*[।॥]\s*$/;
 const BAR = EN ? "||" : "॥";
@@ -67,6 +83,10 @@ const BAR = EN ? "||" : "॥";
 const ASHTOTTARA = "stotra-vighneshvara-ashtottara-shatanamavali";
 const ids = J("routines.json").evening.texts.filter((x) => x !== ASHTOTTARA);
 ids.splice(ids.indexOf("aarti-sukhkarta"), 0, ASHTOTTARA);
+// Aarti Jai Jagdish Hare, the evening's last, is the book's last page, as on the temple's own booklets (Satish,
+// 2026-12-13), not among the texts inside; the contents list it there
+const BACK = "aarti-jai-jagdish-hare";
+if (ids.at(-1) !== BACK) throw new Error(`the evening no longer ends with ${BACK}: look at the last page`);
 
 const dn = (n) => (EN ? String(n) : String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]));
 const MAROON = "7B1113",
@@ -154,7 +174,7 @@ const PT = { default: 14 };
 // a text that would spill its last lines onto a page of their own has its rows a little closer and the gaps between its
 // verses smaller, the font the same (Satish, 2026-12-11: 33 pages to 29); the English book breaks in other places
 const TIGHT = EN
-  ? { "bhajan-ganapati-aaj-padharo": 0.9, "aarti-shankar": 0.86, "aarti-dattatreya": 0.86, "aarti-vitthal": 0.84, "aarti-jai-jagdish-hare": 0.9 }
+  ? { "bhajan-ganapati-aaj-padharo": 0.9, "aarti-shankar": 0.86, "aarti-dattatreya": 0.86, "aarti-vitthal": 0.84 }
   : {
       "bhajan-gananayakaya": 0.84,
       "stotra-vighneshvara-ashtottara-shatanamavali": 0.84,
@@ -172,11 +192,11 @@ const page = { size: { width: 11906, height: 16838 }, margin };
 
 const printed = []; // every line of the texts printed, checked at the end
 const problems = [];
-const texts = ids.map((id, i) => {
+const all = ids.map((id, i) => {
   const raw = readFileSync(new URL("content/texts/" + id + ".txt", R), "utf8");
   return { id, n: i + 1, t: parseText(raw, id), raw, credit: credit(raw) };
 });
-for (const x of texts) {
+for (const x of all) {
   if (x.id === "bhajan-vande-ganapati") x.t = { ...x.t, title: "वंदे गणपति विघ्नविनाशन" };
   // the CD names Jagjit Singh as the singer, not the lyricist
   if (["bhajan-vande-ganapati", "bhajan-ganapati-bappa-morya"].includes(x.id)) x.credit = [W.singer];
@@ -187,13 +207,19 @@ for (const x of texts) {
 }
 // the English book: every line its English line, every title its English title (the Devanagari kept, src, for the checks)
 if (EN)
-  for (const x of texts)
+  for (const x of all)
     x.t = {
       ...x.t,
       title: x.id === "bhajan-vande-ganapati" ? "Vande Ganapati Vighnavinashan" : x.t.titleEn || x.t.title,
       language: "en",
       blocks: x.t.blocks.map((b) => ({ ...b, lines: b.lines.map((l) => ({ ...l, src: l.orig, orig: l.en })) })),
     };
+
+const texts = all.filter((x) => x.id !== BACK),
+  back = all.find((x) => x.id === BACK);
+// one page for notes between the last text and the last page, so that the last page, printed on both sides, is the
+// back of the last sheet (Satish, 2026-12-13: "option 2", until one more page of something is found)
+const NOTES = 1;
 
 // each line's printed width (twips), measured with the real fonts, so a text's column is centred as one block
 const br = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : { channel: "chrome" });
@@ -433,21 +459,155 @@ for (const x of texts) pieces.set(x, await piece(x));
 await br.close();
 
 const none = { style: D.BorderStyle.NONE, size: 0, color: "auto" };
-function build(starts) {
-  const cover = [
-    // the picture a little larger and everything higher in the frame, with the site's QR code at its foot, "Scan to get
-    // the app" and the address (a link in the PDF) under it (Satish, 2026-12-13, mock-up A4: "move the qr to bottom",
-    // "should we add the url too")
-    para([run(W.om, FONT.sa, 13, GOLD)], { spacing: zs({ before: 300, after: 300 }) }),
-    para([img("cover.png", 450, 450, W.cover)]),
-    para([run(W.title, FONT.head, EN ? 36 : 42, MAROON)], { spacing: zs({ before: 260, after: 60 }) }),
-    para([run(W.kinds, FONT.mr, 14, GOLD)]),
-    para([img("qr.png", 72, 72, W.qr)], { spacing: zs({ before: 420, after: 60 }) }),
-    para([run(W.scan, FONT.mr, 10, GOLD)]),
-    para(
-      [new D.ExternalHyperlink({ link: "https://sankathara-chaturthi.pages.dev/?add", children: [run("sankathara-chaturthi.pages.dev", FONT.mr, 8.5, GOLD)] })],
-      { spacing: zs({ before: 20, after: 0 }) },
+// Shivanjali's red border round the whole page (frame.jpg, A4 at 300 dpi, white inside: a JPEG a third the size of
+// a see-through PNG), behind the words, on the cover and the last
+// page (Satish, 2026-12-13: "take a look at Branding from Shivanjali 1st page")
+const frame = () =>
+  new D.ImageRun({
+    type: "jpg",
+    data: file("frame.jpg"),
+    transformation: { width: 794, height: 1123 },
+    floating: {
+      horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.PAGE, offset: 0 },
+      verticalPosition: { relative: D.VerticalPositionRelativeFrom.PAGE, offset: 0 },
+      behindDocument: true,
+      allowOverlap: true,
+    },
+    altText: { name: "", title: "", description: "" },
+  });
+// a table with no lines, its cells' words at their foot @param {number[]} widths @param {any[][]} cells
+const plain = (widths, cells, align, valign = D.VerticalAlign.BOTTOM) =>
+  new D.Table({
+    borders: D.TableBorders.NONE,
+    width: { size: widths.reduce((a, b) => a + b), type: D.WidthType.DXA },
+    columnWidths: widths,
+    rows: [
+      new D.TableRow({
+        cantSplit: true,
+        children: cells.map(
+          (kids, i) =>
+            new D.TableCell({
+              width: { size: widths[i], type: D.WidthType.DXA },
+              verticalAlign: valign,
+              margins: { top: 0, bottom: 0, left: 0, right: 0 },
+              // paragraphs as they are, or the words and pictures of one paragraph
+              children: kids.every((k) => k instanceof D.Paragraph) ? kids : [para(kids, { alignment: align[i] })],
+            }),
+        ),
+      }),
+    ],
+  });
+
+// the last page (Satish, 2026-12-13, mock-up B): Aarti Jai Jagdish Hare as the temple's booklets print it, each verse on
+// two lines with the refrain at the end of the second, the temple's logo at both top corners, its credit, the temple,
+// and the foot line; in the same red border as the cover
+function lastPage() {
+  const t = back.t,
+    lang = FONT[t.language] || FONT.mr;
+  const strip = (l) =>
+    l.orig
+      .replace(/¦/g, "")
+      .replace(/\s*\/\/\s*/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  const verses = t.blocks.filter((b) => b.kind === "stanza");
+  const out = [
+    para([frame()]),
+    plain(
+      [z(1000), WIDE - 2 * z(1000), z(1000)],
+      [[img("seal.png", 62, 62, W.seal)], [run(W.refrain.replace(/[॥|]/g, "").trim(), lang, 18, MAROON)], [img("seal.png", 62, 62, W.seal)]],
+      [C.LEFT, C.CENTER, C.RIGHT],
+      D.VerticalAlign.CENTER,
     ),
+  ];
+  verses.forEach((b, i) => {
+    // the verse's own lines, the refrain line (the last) left out: it ends the second line instead
+    const own = b.lines.filter((l) => !/^(ॐ जय जगदीश हरे|Om Jai Jagdish Hare)\s*[॥|]+$/.test(l.orig.trim()));
+    for (const l of b.lines) printed.push(l.src || l.orig);
+    own.forEach((l, k) =>
+      out.push(
+        para([run(k === own.length - 1 ? strip(l).replace(END, "") + " " + W.refrain : strip(l), lang, EN ? 8.7 : 10.3)], {
+          spacing: { before: k === 0 && i ? 90 : 0, after: 0, line: EN ? 385 : 405, lineRule: D.LineRuleType.EXACT },
+        }),
+      ),
+    );
+  });
+  out.push(para([run(back.credit[0] || "", FONT.mr, 7.8, GOLD)], { spacing: { before: 40, after: 120 } }));
+  out.push(
+    para([
+      new D.ImageRun({
+        type: "jpg",
+        data: file("temple.jpg"),
+        transformation: { width: 500, height: 209 },
+        altText: { name: W.temple, title: W.temple, description: W.temple },
+      }),
+    ]),
+  );
+  return out;
+}
+
+function build(starts) {
+  // Shivanjali's look (Satish, 2026-12-13, mock-up C): its red border, the temple's logo at the top, the title, the
+  // picture, and at the foot the temple's address, the book's language in the middle and the QR code at the right,
+  // "Scan to get the app" under it a link to the page that adds the app
+  const cover = [
+    para([frame(), img("seal.png", 80, 80, W.seal)], { spacing: { before: 120, after: 0 } }),
+    para([run(W.title, FONT.head, EN ? 30 : 35, MAROON)], { spacing: zs({ before: 40, after: 20 }) }),
+    para([run(W.kinds, FONT.mr, 13, GOLD)], { spacing: zs({ before: 0, after: 200 }) }),
+    para([img("cover.png", 470, 470, W.cover)]),
+  ];
+  const coverFoot = new D.Footer({
+    children: [
+      plain(
+        [3700, WIDE - 7400, 3700],
+        [
+          ADDRESS.map((a, i) => para([run(a, FONT.mr, i ? 8.6 : 10, i ? INK : MAROON)], { alignment: C.LEFT })),
+          [run(W.edition, FONT.mr, 10, MAROON)],
+          [
+            para([img("qr.png", 64, 64, W.qr)], { alignment: C.RIGHT }),
+            para([new D.ExternalHyperlink({ link: "https://sankathara-chaturthi.pages.dev/?add", children: [run(W.scan, FONT.mr, 7.4, GOLD)] })], {
+              alignment: C.RIGHT,
+              spacing: { before: 30, after: 0 },
+            }),
+          ],
+        ],
+        [C.LEFT, C.CENTER, C.RIGHT],
+      ),
+    ],
+  });
+  const backFoot = new D.Footer({
+    children: [
+      plain(
+        [WIDE / 3, WIDE / 3, WIDE / 3],
+        FOOT.map((w) => [run(w, FONT.mr, 9, GOLD)]),
+        [C.LEFT, C.CENTER, C.RIGHT],
+      ),
+    ],
+  });
+  // lines to write on, under the page's own title and ornament
+  const notes = [
+    para([run(W.notes, FONT.head, 26, MAROON)], { spacing: zs({ before: 120, after: 10 }) }),
+    para([img("rule.png", 150, 25, W.rule)], { spacing: zs({ before: 30, after: 70 }) }),
+    // rows of a table, each with a line under it (lines under paragraphs side by side Word joins into one box)
+    new D.Table({
+      borders: D.TableBorders.NONE,
+      width: { size: WIDE, type: D.WidthType.DXA },
+      columnWidths: [WIDE],
+      rows: Array.from(
+        { length: 18 },
+        () =>
+          new D.TableRow({
+            height: { value: 680, rule: D.HeightRule.EXACT },
+            children: [
+              new D.TableCell({
+                width: { size: WIDE, type: D.WidthType.DXA },
+                borders: { top: none, left: none, right: none, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: "D8C9A8" } },
+                children: [para([])],
+              }),
+            ],
+          }),
+      ),
+    }),
   ];
   const c = (w, kids, align, pad, under, span) =>
     new D.TableCell({
@@ -472,7 +632,7 @@ function build(starts) {
           cantSplit: true,
           children: [c(WIDE - z(800), [], C.LEFT, 0, true, 2), c(z(800), [run(W.page, FONT.mr, 11, GOLD)], C.RIGHT, 0, true)],
         }),
-        ...texts.map(
+        ...[...texts, back].map(
           (x, i) =>
             new D.TableRow({
               cantSplit: true,
@@ -531,34 +691,19 @@ function build(starts) {
       },
     },
     sections: [
-      // the cover framed, a thick and a thin gold line round the page, as a pothi's cover is (Satish, 2026-12-13)
-      {
-        properties: {
-          page: {
-            ...page,
-            borders: {
-              pageBorders: { display: D.PageBorderDisplay.ALL_PAGES, offsetFrom: D.PageBorderOffsetFrom.PAGE },
-              ...Object.fromEntries(
-                ["pageBorderTop", "pageBorderBottom", "pageBorderLeft", "pageBorderRight"].map((k) => [
-                  k,
-                  { style: D.BorderStyle.THICK_THIN_MEDIUM_GAP, size: 24, color: "B98A3A", space: 28 },
-                ]),
-              ),
-            },
-          },
-          type,
-        },
-        footers: { default: new D.Footer({ children: [para([])] }) },
-        children: cover,
-      },
+      { properties: { page: { ...page, margin: { ...margin, top: 900, footer: 880, bottom: 2600 } }, type }, footers: { default: coverFoot }, children: cover },
       lined(contents, W.contents),
       ...texts.map((x) => lined(pieces.get(x), [x.t.title, ...x.credit.slice(0, 1)].join(" · "))),
+      ...Array.from({ length: NOTES }, () => lined(notes, W.notes)),
+      { properties: { page: { ...page, margin: { ...margin, top: 900, footer: 880, bottom: 1500 } }, type }, footers: { default: backFoot }, children: last },
     ],
   });
 }
 
+const last = lastPage();
+
 // every line of every text is in the book (the repeated dhrupads and notes aside)
-const want = texts.flatMap((x) => x.t.blocks.filter((b) => b.kind !== "note").flatMap((b) => b.lines.map((l) => l.src || l.orig)));
+const want = all.flatMap((x) => x.t.blocks.filter((b) => b.kind !== "note").flatMap((b) => b.lines.map((l) => l.src || l.orig)));
 const lost = want.filter((w) => !printed.includes(w));
 if (lost.length) problems.push("lines never printed: " + JSON.stringify(lost));
 if (problems.length) {
@@ -570,12 +715,13 @@ if (problems.length) {
 async function startsIn(pdf) {
   const doc = await getDocument({ data: new Uint8Array(readFileSync(pdf)), verbosity: 0 }).promise;
   const out = [];
-  for (let i = 3; i <= doc.numPages; i++) {
+  for (let i = 3; i <= doc.numPages - NOTES - 1; i++) {
     const p = await doc.getPage(i),
       h = p.view[3];
     const tc = await p.getTextContent();
     if (tc.items.some((it) => it.str.trim() && Math.hypot(it.transform[0], it.transform[1]) > 20 && it.transform[5] > h * 0.8)) out.push(i);
   }
+  out.push(doc.numPages);
   return { starts: out, pages: doc.numPages };
 }
 
@@ -587,8 +733,13 @@ for (let pass = 1; pass <= 2; pass++) {
   writeFileSync(docx, await D.Packer.toBuffer(build(starts)));
   execFileSync("bash", [new URL("topdf.sh", HERE).pathname, docx.pathname, pdf.pathname], { stdio: "inherit" });
   const got = await startsIn(pdf);
-  if (got.starts.length !== texts.length) {
-    console.error(`found ${got.starts.length} first pages in the PDF for ${texts.length} texts: look at it`);
+  if (got.starts.length !== texts.length + 1) {
+    console.error(`found ${got.starts.length - 1} first pages in the PDF for ${texts.length} texts: look at it`);
+    process.exit(1);
+  }
+  // printed on both sides, the last page must be the back of the last sheet
+  if (got.pages % 2) {
+    console.error(`${got.pages} pages: an odd number, so the last page would face inwards; change NOTES`);
     process.exit(1);
   }
   if (JSON.stringify(got.starts) === JSON.stringify(starts)) {

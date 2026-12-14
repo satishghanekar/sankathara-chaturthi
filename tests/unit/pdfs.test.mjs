@@ -144,3 +144,23 @@ test("each printed book's cover links to the app (the address under its QR code)
     expect(links, f).toContain("https://sankathara-chaturthi.pages.dev/?add");
   }
 });
+
+// The books end as the temple's booklets do (Satish, 2026-12-13): Aarti Jai Jagdish Hare on the last page, with the
+// temple's photo and the foot line, a page for notes before it so that, printed on both sides, the last page is the back
+// of the last sheet; the contents list the aarti at that page
+test("each printed book ends with Jai Jagdish Hare on the back of its last sheet, listed in the contents", async () => {
+  const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  for (const f of ["sankatahara-chaturthi.pdf", "sankatahara-chaturthi-en.pdf"]) {
+    const data = new Uint8Array(readFileSync(new URL("../../content/pdfs/" + f, import.meta.url)));
+    const doc = await getDocument({ data, isEvalSupported: false }).promise;
+    const words = async (n) => (await (await doc.getPage(n)).getTextContent()).items.map((i) => i.str).join(" ");
+    expect(doc.numPages % 2, f).toBe(0);
+    const last = await words(doc.numPages);
+    for (const w of ["Suggested donation $10", "January 2027", "edition"]) expect(last, f).toContain(w);
+    if (f.endsWith("-en.pdf")) {
+      expect(last).toContain("Om Jai Jagdish Hare");
+      expect(await words(doc.numPages - 1)).toContain("Notes");
+      expect((await words(2)).replace(/\s+/g, " ")).toMatch(new RegExp(`Aarti Jai Jagdish Hare ${doc.numPages}\\b`));
+    }
+  }
+});

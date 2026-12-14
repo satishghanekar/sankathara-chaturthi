@@ -402,6 +402,12 @@ test("a book opened once is marked as saved on this phone @chromium-only", async
   await Promise.all([tab.waitForEvent("download"), tab.goto(href).catch(() => {})]);
   await tab.close();
   await page.bringToFront();
+  // the worker saves the book after handing it over: the page looks again once it has (a slower machine was still
+  // saving it, CI)
+  await page.waitForFunction(
+    async (h) => !!(await (await caches.open(document.querySelector('meta[name="version"]').content)).match(new URL(h, location.href).href)),
+    href,
+  );
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(book.locator('.pst[data-saved="true"]')).toHaveCount(1);
   await expect(book).toHaveAccessibleName(/, (saved on this phone|या फोनवर जतन)$/);
