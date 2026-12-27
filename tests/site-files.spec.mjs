@@ -156,8 +156,9 @@ test("every file carries the Content-Security-Policy: this site only, no inline 
   for (const path of ["./", "sw.js", "js/main.js"]) {
     const csp = (await request.get(path)).headers()["content-security-policy"] || "";
     expect(csp, path).toContain("default-src 'self'");
-    // two exceptions: Cloudflare Web Analytics, which counts visits (2026-12-26), and YouTube's player for Play mode (Satish, 2026-11-26: js/features/youtube.js): its script from
-    // www.youtube.com and the player on youtube-nocookie.com, nothing else from elsewhere
+    // two exceptions: YouTube's player for Play mode (Satish, 2026-11-26: js/features/youtube.js), its script from
+    // www.youtube.com and the player on youtube-nocookie.com, and Cloudflare Web Analytics, which counts visits
+    // (2026-12-26); nothing else from elsewhere
     expect(csp, path).toMatch(/script-src 'self' https:\/\/www\.youtube\.com https:\/\/static\.cloudflareinsights\.com(;|$)/);
     expect(csp, path).toMatch(/connect-src 'self' https:\/\/cloudflareinsights\.com(;|$)/);
     expect(csp, path).toMatch(/frame-src 'self' blob: https:\/\/www\.youtube-nocookie\.com(;|$)/);
