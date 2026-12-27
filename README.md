@@ -8,7 +8,7 @@ The texts our group recites at Sankathara (Sankashti) Chaturthi puja: the Ganapa
 
 ## What the site does
 
-Everything runs on the phone or computer. Nothing is sent anywhere, and the site works offline once opened.
+Everything runs on the phone or computer. Settings and location stay on the device; only visits are counted (Cloudflare Web Analytics). The site works offline once opened.
 
 What a reader sees and can do is described in the site's own **Help** (Share in the top bar → Help, or Settings → About). Its text is in `index.html`, in the `<template id="hlpc">`; keep it up to date with every change a reader can see. Most of the site is Nitya Upasana's code (see *Taking a text from Nitya Upasana* and `npm run sister`); what differs is the card and the evening. In short:
 

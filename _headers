@@ -45,7 +45,10 @@
 # inline; styles may be, because the print view writes its own (a <style> and style attributes, js/features/print.js).
 # One exception (Satish, 2026-11-26): YouTube's player for Play mode (js/features/youtube.js), its script from
 # www.youtube.com and the player itself on youtube-nocookie.com, loaded only after a tap on ▶, never with the page.
+# A second exception (2026-12-26): Cloudflare Web Analytics, which counts visits. Cloudflare Pages adds its script to the
+# page as it serves it (it is not in index.html), from static.cloudflareinsights.com; the counts go to this site's own
+# /cdn-cgi/rum or to cloudflareinsights.com. Help (Privacy) and README.md say so.
 # Links to other sites (Wikipedia, WhatsApp) are ordinary links and not limited by it. tests/serve.mjs sends the same
 # policy, so every test runs under it, and a file it blocks fails the tests (a console error).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src 'self' blob: https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.youtube.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; media-src 'self'; frame-src 'self' blob: https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
